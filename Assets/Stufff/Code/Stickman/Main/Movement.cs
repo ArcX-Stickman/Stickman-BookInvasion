@@ -852,7 +852,7 @@ public class Movement : MonoBehaviour
             {
 
 
-                StartCoroutine(PunchFreeFlow());
+                //StartCoroutine(PunchFreeFlow());
                 if (BackFlip && isInPerfectDodge && !MegaHeal)
                 {
                     PowerfulPunch = true;
@@ -2178,17 +2178,8 @@ public class Movement : MonoBehaviour
 
 
 
-            //BuildUp = true;
             float horizontalInput = Input.GetAxis("Horizontal");
 
-            //if (Checkpoint != ExamHeliID_Checkpoint)
-            //{
-            //    horizontalInput = Input.GetAxis("Horizontal");
-            //}
-            //else
-            //{
-            //    horizontalInput = 1;
-            //}
             bool hasInput = Mathf.Abs(horizontalInput) <= 0.01f;
 
             if (hasInput && !wasMoving && isMoving)
@@ -2222,11 +2213,7 @@ public class Movement : MonoBehaviour
 
                 }
             }
-        //    if (isDashing | isSliding | isJumping | BackFlip && StickHP.MegaCharge >= 1)
-        //         {
-        //             motionBlurHandler.HandleMotionBlur();
 
-        //         }
             if (StickmanGetsKnocked == false && !isInPunchAttach && !BackFlip)
             {
                 if (horizontalInput > 0.01)
@@ -2268,13 +2255,11 @@ public class Movement : MonoBehaviour
 
             if (horizontalInput > 0.01 && !BackFlip)
             {
-                //FacingRight = true;
                 StickDirection = 1;
                 transform.localScale = Vector3.one;
             }
             else if (horizontalInput < -0.01 && !BackFlip)
             {
-                // FacingRight = false;
                 StickDirection = -1;
                 transform.localScale = new Vector3(-1, 1, 1);
 

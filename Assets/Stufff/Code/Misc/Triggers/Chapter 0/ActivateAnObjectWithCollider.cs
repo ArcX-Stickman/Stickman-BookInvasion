@@ -38,6 +38,12 @@ public class ActivateAnObjectWithCollider : MonoBehaviour
 
     public bool StickDisabledWhenObjActivate;
 
+    [Header("QTE")]
+
+    public bool QTE;
+    public QTE_Main mainQTE;
+
+
 
 
     void Start()
@@ -152,6 +158,12 @@ public class ActivateAnObjectWithCollider : MonoBehaviour
             if (WantToDeactiveInsteadOnActivate)
             {
                 TheObject.gameObject.SetActive(false);
+            }
+
+            if (TheObject.activeSelf && QTE)
+            {
+                mainQTE.StartCoroutine(mainQTE.QTE());
+                mainQTE.StartCoroutine(mainQTE.SloMoSetUp());
             }
         }
     }

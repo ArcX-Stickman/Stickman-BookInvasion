@@ -30,6 +30,8 @@ public class Trigger_Animation_BasedOnCollision : MonoBehaviour
     {
         if (collision.CompareTag(CompareTag_Tag))
         {
+            Debug.Log("We touched this is it");
+
             anim.CrossFade(CrossFadeAnimation, 0, 0);
             if(OnlyOnce)
             {
@@ -42,6 +44,8 @@ public class Trigger_Animation_BasedOnCollision : MonoBehaviour
 
     public void ForcedAnim()
     {
+        Debug.Log("We touched this is it");
+
         anim.CrossFade(CrossFadeAnimation, 0, 0);
         if (OnlyOnce)
         {

@@ -903,7 +903,7 @@ public class Embry_Attach : MonoBehaviour
 
             if (PlayerReadyToGattle && StickStickOccuring && Time.time >= LastFX_SSG + FXSSGCD)
             {
-                LastFX_SSG = Time.time;
+                //LastFX_SSG = Time.time;
                  GameObject effect = ObjectPooler.SpawnObj(FXBookNor, EnemyAI.HitMarker.FXPOS.position, Quaternion.identity, ObjectPooler.PoolingType = ObjectPooler.PoolType.Partcles);
             }
 

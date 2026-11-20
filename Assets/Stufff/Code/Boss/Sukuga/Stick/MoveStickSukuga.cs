@@ -42,7 +42,7 @@ public class MoveStickSukuga : MonoBehaviour
 
         if (ThisC.IsTouching(StickC))
         {
-            Debug.Log("TOUCHING VOLUME");
+            //Debug.Log("TOUCHING VOLUME");
 
             if (MustJump)
             {

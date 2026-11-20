@@ -732,12 +732,12 @@ GameObject:
   - component: {fileID: 10545688}
   - component: {fileID: 10545687}
   m_Layer: 0
-  m_Name: Global Volume
+  m_Name: SloMO
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &10545687
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -754,7 +754,7 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: 389df6fb2c073ca4dbe93c1d7384b318, type: 2}
+  sharedProfile: {fileID: 11400000, guid: 6b15e3dc66eea024dac321a31d0c922c, type: 2}
 --- !u!4 &10545688
 Transform:
   m_ObjectHideFlags: 0
@@ -910,6 +910,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &17045226
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2765,6 +2767,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 2.66
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &39453426
 Transform:
   m_ObjectHideFlags: 0
@@ -3063,6 +3067,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.46
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &46140550
 Transform:
   m_ObjectHideFlags: 0
@@ -3482,6 +3488,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &54447894
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3946,6 +3954,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.38
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &63367052
 Transform:
   m_ObjectHideFlags: 0
@@ -4188,6 +4198,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -4559,6 +4572,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.46
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &68061664
 Transform:
   m_ObjectHideFlags: 0
@@ -5361,6 +5376,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -9039,6 +9057,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -9702,6 +9723,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -11103,6 +11127,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -11262,6 +11289,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 1039782613}
   CD: 1.38
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &142206636
 Transform:
   m_ObjectHideFlags: 0
@@ -12292,6 +12321,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &157734832
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12420,6 +12451,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.11
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &157783686
 Transform:
   m_ObjectHideFlags: 0
@@ -12802,6 +12835,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.11
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &165443068
 Transform:
   m_ObjectHideFlags: 0
@@ -15547,6 +15582,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 1039782613}
   CD: 1.46
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &216560308
 Transform:
   m_ObjectHideFlags: 0
@@ -15892,6 +15929,104 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &225395152
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 225395153}
+  - component: {fileID: 225395155}
+  - component: {fileID: 225395154}
+  - component: {fileID: 225395156}
+  m_Layer: 5
+  m_Name: Key
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &225395153
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 225395152}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 3.18, y: 2.94, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 855115919}
+  m_Father: {fileID: 1778071944}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 318.9}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &225395154
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 225395152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 04d8953687cda6b48afe5d5634bc5c9c, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &225395155
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 225395152}
+  m_CullTransparentMesh: 1
+--- !u!95 &225395156
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 225395152}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1362d89b1d25434469205f3f7ea642d6, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &225692455
 GameObject:
   m_ObjectHideFlags: 0
@@ -16512,6 +16647,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.38
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &233865970
 Transform:
   m_ObjectHideFlags: 0
@@ -16642,6 +16779,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.46
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &234033078
 Transform:
   m_ObjectHideFlags: 0
@@ -17401,6 +17540,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!1 &243496673
 GameObject:
   m_ObjectHideFlags: 0
@@ -19022,6 +19163,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -20092,6 +20236,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -20593,6 +20740,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.11
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &287868388
 Transform:
   m_ObjectHideFlags: 0
@@ -22268,6 +22417,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -22546,6 +22698,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &314558055
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -22875,6 +23029,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.38
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &319164132
 Transform:
   m_ObjectHideFlags: 0
@@ -23124,6 +23280,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0.63
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &323074270
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -24031,6 +24189,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -25733,6 +25894,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.46
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &350300928
 Transform:
   m_ObjectHideFlags: 0
@@ -28851,6 +29014,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -30103,6 +30269,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &410767285
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -30263,6 +30431,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.46
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &411343424
 Transform:
   m_ObjectHideFlags: 0
@@ -30952,6 +31122,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.85
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &420923940
 Transform:
   m_ObjectHideFlags: 0
@@ -33242,6 +33414,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &457171309
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -35213,6 +35387,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.38
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &483541825
 Transform:
   m_ObjectHideFlags: 0
@@ -35387,6 +35563,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.46
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &484461703
 Transform:
   m_ObjectHideFlags: 0
@@ -37063,6 +37241,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -37306,6 +37487,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.85
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &501668269
 Transform:
   m_ObjectHideFlags: 0
@@ -38977,6 +39160,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -39652,6 +39838,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &531163274
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -43579,6 +43767,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -43654,6 +43845,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.11
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &569918582
 Transform:
   m_ObjectHideFlags: 0
@@ -46851,6 +47044,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -47377,6 +47573,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -47626,6 +47825,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.85
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &603604919
 Transform:
   m_ObjectHideFlags: 0
@@ -48498,6 +48699,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &611709708
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -48945,6 +49148,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0.02
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &615370157
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -49640,6 +49845,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -50258,7 +50466,7 @@ Transform:
   m_GameObject: {fileID: 625749126}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -436.68896, y: -70.22384, z: -79.02999}
+  m_LocalPosition: {x: 4228.561, y: -5.223837, z: -79.02999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -50304,6 +50512,10 @@ MonoBehaviour:
   Speed: 0
   Speed2: 0
   virtualCamera: {fileID: 0}
+  Stick: {fileID: 0}
+  Targ: {fileID: 0}
+  OriginalSize: 0
+  OGTarg: {fileID: 0}
 --- !u!1 &627382397
 GameObject:
   m_ObjectHideFlags: 0
@@ -51622,6 +51834,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.38
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &648712353
 Transform:
   m_ObjectHideFlags: 0
@@ -51668,6 +51882,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.46
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &648893310
 Transform:
   m_ObjectHideFlags: 0
@@ -52333,6 +52549,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -52759,7 +52978,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &668514096
 Transform:
   m_ObjectHideFlags: 0
@@ -53096,6 +53315,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.11
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &671242369
 Transform:
   m_ObjectHideFlags: 0
@@ -53761,6 +53982,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -54164,6 +54388,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.85
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &682438623
 Transform:
   m_ObjectHideFlags: 0
@@ -54789,6 +55015,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -55452,6 +55681,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -56751,6 +56983,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &707643363
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -57954,6 +58188,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.85
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &720792306
 Transform:
   m_ObjectHideFlags: 0
@@ -59002,6 +59238,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -59433,6 +59672,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &737748738
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -60096,6 +60337,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -60335,6 +60579,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0.1
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &743636311
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -61104,6 +61350,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -62636,6 +62885,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -62961,6 +63213,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &763962912
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -64144,6 +64398,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -65182,6 +65439,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -67360,6 +67620,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0.63
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &818737788
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -67744,6 +68006,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -68306,6 +68571,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -68593,6 +68861,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.38
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &830150074
 Transform:
   m_ObjectHideFlags: 0
@@ -70241,6 +70511,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 1892763493}
   CD: 0.66
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!1 &850337900
 GameObject:
   m_ObjectHideFlags: 0
@@ -70621,6 +70893,140 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &855115918
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 855115919}
+  - component: {fileID: 855115921}
+  - component: {fileID: 855115920}
+  m_Layer: 5
+  m_Name: Text (TMP)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &855115919
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 855115918}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 225395153}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 46.54, y: -1.6}
+  m_SizeDelta: {x: 200, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &855115920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 855115918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: R
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 6be71b8a8819e464b81af149318a6d49, type: 2}
+  m_sharedMaterial: {fileID: -3762089940830012223, guid: 6be71b8a8819e464b81af149318a6d49, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 45
+  m_fontSizeBase: 45
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_enableWordWrapping: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 1
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 37.532516, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &855115921
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 855115918}
+  m_CullTransparentMesh: 1
 --- !u!1 &857178519
 GameObject:
   m_ObjectHideFlags: 0
@@ -70687,6 +71093,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0.23
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &857178522
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -71067,6 +71475,8 @@ GameObject:
   - component: {fileID: 860650656}
   - component: {fileID: 860650657}
   - component: {fileID: 860650655}
+  - component: {fileID: 860650659}
+  - component: {fileID: 860650658}
   m_Layer: 0
   m_Name: parry act
   m_TagString: Untagged
@@ -71122,6 +71532,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 1
   StickDisabledWhenObjActivate: 0
+  QTE: 1
+  mainQTE: {fileID: 1625752868}
 --- !u!61 &860650656
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -71182,6 +71594,47 @@ MonoBehaviour:
   Rigidbody2D: {fileID: 1751690535}
   gravity: 5
   isZero: 0
+--- !u!114 &860650658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 860650653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbf7d259e8960794c874d0b376f4b425, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  HasFinished: 0
+  Ready: 0
+--- !u!114 &860650659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 860650653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8ba19327a44445c1960c3cc348f260e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  StickScript: {fileID: 0}
+  StickHP: {fileID: 0}
+  PlayerGetsOneShot: 0
+  DMG: 0
+  keyCode: 0
+  SloMo: 0
+  DelayOrDuration: 0
+  TutorialKeyInput: {fileID: 0}
+  NeedToDisablePLayer: 0
+  txt: 
+  PlayerBackflip: 0
+  Dash: 0
+  Sliding: 0
+  PopUp: {fileID: 0}
+  WantPopUpAtEnd: 0
 --- !u!1 &863417173
 GameObject:
   m_ObjectHideFlags: 0
@@ -71772,6 +72225,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 1
@@ -71967,6 +72423,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 1039782613}
   CD: 1.11
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &872191856
 Transform:
   m_ObjectHideFlags: 0
@@ -72835,6 +73293,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &890103153
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -74296,6 +74756,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 1892763493}
   CD: 0.36
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!1 &908391265
 GameObject:
   m_ObjectHideFlags: 0
@@ -74622,6 +75084,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -76548,6 +77013,74 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &930980655
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 930980658}
+  - component: {fileID: 930980657}
+  - component: {fileID: 930980656}
+  m_Layer: 0
+  m_Name: EventSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &930980656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930980655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SendPointerHoverToParent: 1
+  m_HorizontalAxis: Horizontal
+  m_VerticalAxis: Vertical
+  m_SubmitButton: Submit
+  m_CancelButton: Cancel
+  m_InputActionsPerSecond: 10
+  m_RepeatDelay: 0.5
+  m_ForceModuleActive: 0
+--- !u!114 &930980657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930980655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_FirstSelected: {fileID: 0}
+  m_sendNavigationEvents: 1
+  m_DragThreshold: 10
+--- !u!4 &930980658
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930980655}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &931593303
 GameObject:
   m_ObjectHideFlags: 0
@@ -84923,6 +85456,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -85082,6 +85618,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.85
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &966705084
 Transform:
   m_ObjectHideFlags: 0
@@ -87403,6 +87941,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -87841,6 +88382,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -88727,6 +89271,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -90210,6 +90757,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1029245796
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -90790,6 +91339,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.46
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1037856388
 Transform:
   m_ObjectHideFlags: 0
@@ -91571,6 +92122,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -92470,6 +93024,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -93209,7 +93766,7 @@ Transform:
   m_GameObject: {fileID: 1058444884}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.5834186, y: 0, z: 0}
+  m_LocalPosition: {x: -6.850424, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -93784,6 +94341,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.11
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1066678057
 Transform:
   m_ObjectHideFlags: 0
@@ -95034,6 +95593,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 2.66
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1077335180
 Transform:
   m_ObjectHideFlags: 0
@@ -95817,6 +96378,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -96595,6 +97159,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -96670,6 +97237,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 2.66
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1096551244
 Transform:
   m_ObjectHideFlags: 0
@@ -96835,6 +97404,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1101993499
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -97822,6 +98393,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1110763422
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -98578,6 +99151,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1120521428
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -98847,6 +99422,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 1892763493}
   CD: 0.58
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!1 &1126153147
 GameObject:
   m_ObjectHideFlags: 0
@@ -98878,6 +99455,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 1039782613}
   CD: 2.66
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1126153149
 Transform:
   m_ObjectHideFlags: 0
@@ -99375,6 +99954,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -100228,6 +100810,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.11
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1133741528
 Transform:
   m_ObjectHideFlags: 0
@@ -101052,6 +101636,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -101882,6 +102469,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.11
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1149851700
 Transform:
   m_ObjectHideFlags: 0
@@ -102379,6 +102968,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -103808,6 +104400,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -105081,6 +105676,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -105156,6 +105754,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 1039782613}
   CD: 2.66
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1177605931
 Transform:
   m_ObjectHideFlags: 0
@@ -107922,6 +108522,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -108168,6 +108771,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 1039782613}
   CD: 1.85
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1219551509
 Transform:
   m_ObjectHideFlags: 0
@@ -108906,6 +109511,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -110796,6 +111404,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -110851,6 +111462,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.11
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1253916191
 Transform:
   m_ObjectHideFlags: 0
@@ -111638,7 +112251,7 @@ Transform:
   m_GameObject: {fileID: 1265215718}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.0797328, y: 0, z: 22.5}
+  m_LocalPosition: {x: -7.9565, y: 0, z: 22.5}
   m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -112975,6 +113588,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -113255,6 +113871,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1280173483
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -113468,6 +114086,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.46
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1286917055
 Transform:
   m_ObjectHideFlags: 0
@@ -113842,6 +114462,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.85
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1294047053
 Transform:
   m_ObjectHideFlags: 0
@@ -114612,6 +115234,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -115414,6 +116039,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -115652,7 +116280,7 @@ Transform:
   m_GameObject: {fileID: 1304726499}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.30713037, y: 1.5399996, z: 126.399994}
+  m_LocalPosition: {x: -13.069441, y: 1.5399996, z: 126.399994}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -116429,6 +117057,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -118526,6 +119157,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.38
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1341829197
 Transform:
   m_ObjectHideFlags: 0
@@ -119319,6 +119952,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -120204,6 +120840,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1366961516
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -121041,6 +121679,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 2.66
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1378862025
 Transform:
   m_ObjectHideFlags: 0
@@ -121857,6 +122497,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1385416556
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -122052,6 +122694,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1387521605
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -122579,6 +123223,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -123106,6 +123753,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -124301,6 +124951,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -125545,6 +126198,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -127822,6 +128478,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 2.66
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1441997916
 Transform:
   m_ObjectHideFlags: 0
@@ -128927,10 +129585,11 @@ Transform:
   m_GameObject: {fileID: 1464526309}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1957, y: -51, z: 80.247475}
+  m_LocalPosition: {x: 2708.25, y: 14, z: 80.247475}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1625752867}
   - {fileID: 140645181}
   - {fileID: 1229170601}
   - {fileID: 459369199}
@@ -129168,6 +129827,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1466175082
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -129580,6 +130241,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.38
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1473643517
 Transform:
   m_ObjectHideFlags: 0
@@ -133013,6 +133676,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -133781,6 +134447,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -133940,6 +134609,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.85
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1518083334
 Transform:
   m_ObjectHideFlags: 0
@@ -134105,6 +134776,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1521160996
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -134644,6 +135317,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 2.66
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1530885229
 Transform:
   m_ObjectHideFlags: 0
@@ -135312,6 +135987,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -136011,6 +136689,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -137908,6 +138589,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 2.66
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1572471736
 Transform:
   m_ObjectHideFlags: 0
@@ -137990,6 +138673,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1572727066
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -139350,6 +140035,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -139955,6 +140643,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -140030,6 +140721,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 1039782613}
   CD: 1.38
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1593661870
 Transform:
   m_ObjectHideFlags: 0
@@ -140179,6 +140872,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 1039782613}
   CD: 1.46
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1594393847
 Transform:
   m_ObjectHideFlags: 0
@@ -140809,6 +141504,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.85
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1604004142
 Transform:
   m_ObjectHideFlags: 0
@@ -141911,6 +142608,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 1039782613}
   CD: 1.85
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1619129261
 Transform:
   m_ObjectHideFlags: 0
@@ -142492,6 +143191,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -142761,8 +143463,11 @@ GameObject:
   - component: {fileID: 1625752859}
   - component: {fileID: 1625752858}
   - component: {fileID: 1625752857}
+  - component: {fileID: 1625752868}
+  - component: {fileID: 1625752869}
+  - component: {fileID: 1625752870}
   m_Layer: 0
-  m_Name: Zygote_PlatEmbrySUK4 (parry)
+  m_Name: Parry Zygote
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -143137,7 +143842,7 @@ MonoBehaviour:
   AdditionalColliders: []
   AutoAddAdditionals: 
   Position: {fileID: 1751690537}
-  Speed: 737.1
+  Speed: 40.8
   GainOverTime_SPEED: 0
   MinDistance: 0.5
   WantToAttachToPlayer: 0
@@ -143178,6 +143883,9 @@ MonoBehaviour:
         m_CallState: 2
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 1
+  QTESTART: 0
+  Main: {fileID: 1625752868}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -143231,12 +143939,162 @@ Transform:
   m_GameObject: {fileID: 1625752856}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4895, y: -78, z: 61.03}
+  m_LocalPosition: {x: 0, y: 0, z: 0.27}
   m_LocalScale: {x: 2.9821422, y: 3.1283832, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1464526312}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1625752868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1625752856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 126b2ed96dcc80e45bcc193d5e1aca66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Started: 0
+  KeyCodes: 72000000
+  KeysUI:
+  - {fileID: 225395152}
+  ClickerManagerQTE: {fileID: 1778071945}
+  ForceTimed: 0
+  Duration: 1.25
+  CurrentDuration: 0
+  WinQTE: 0
+  finished: 0
+  AudioP: {fileID: 1070857112}
+  QTEButtonPOP: {fileID: 8300000, guid: 326bae8a961ea4a49a1824e47157979e, type: 3}
+  Fail: {fileID: 8300000, guid: 44db15f42eb951e4a94fb328fdc4487b, type: 3}
+  Slider: {fileID: 0}
+  TimeManager: {fileID: 1625752870}
+  GraphicsSloMo: {fileID: 10545687}
+  SloMoSpeed: 1
+--- !u!82 &1625752869
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1625752856}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: 82efc1c297a0f884395f376594ebe057, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &1625752870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1625752856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bc72d1e7949f9545a900fff251590ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  slomoRate: 0.36
+  slomoDelay: 0
+  AudioP: {fileID: 0}
+  SlowChase: {fileID: 0}
+  FlashslomoRate: 0
+  Stickman: {fileID: 0}
+  IsFlash: 0
+  SloMoFX: {fileID: 0}
+  PauseChecker: {fileID: 0}
+  In_SloMo: 0
+  WantAudioSame: 0
+  StickManager: {fileID: 0}
+  ForceMusicSame: 0
 --- !u!1 &1626983403
 GameObject:
   m_ObjectHideFlags: 0
@@ -144311,6 +145169,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -145370,6 +146231,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0.09
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1647331632
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -146439,6 +147302,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -147049,6 +147915,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -148710,6 +149579,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -152205,6 +153077,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -153221,6 +154096,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -154133,7 +155011,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1751690530}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a550c037f6380f54187a13aa1b7e7178, type: 3}
   m_Name: 
@@ -154232,7 +155110,7 @@ Transform:
   m_GameObject: {fileID: 1751690530}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1957, y: -51, z: 90.247475}
+  m_LocalPosition: {x: 2708.25, y: 14, z: 90.247475}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -154246,7 +155124,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1751690530}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bdbdcef6291ac5a48b2de451a287305d, type: 3}
   m_Name: 
@@ -154353,6 +155231,10 @@ MonoBehaviour:
   Speed: 45.08
   Speed2: 16.96
   virtualCamera: {fileID: 625749127}
+  Stick: {fileID: 0}
+  Targ: {fileID: 0}
+  OriginalSize: 0
+  OGTarg: {fileID: 0}
 --- !u!114 &1751690544
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -154732,6 +155614,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -156375,6 +157260,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -156881,6 +157769,122 @@ Transform:
   - {fileID: 522182557}
   m_Father: {fileID: 225692456}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1778071940
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1778071944}
+  - component: {fileID: 1778071943}
+  - component: {fileID: 1778071942}
+  - component: {fileID: 1778071941}
+  - component: {fileID: 1778071945}
+  m_Layer: 5
+  m_Name: QTE
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1778071941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1778071940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &1778071942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1778071940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_UiScaleMode: 0
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 800, y: 600}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &1778071943
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1778071940}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!224 &1778071944
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1778071940}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 225395153}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!114 &1778071945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1778071940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29d48a93ef649f44e842ef9cf2c124f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SFX: []
 --- !u!1 &1779588408
 GameObject:
   m_ObjectHideFlags: 0
@@ -157867,6 +158871,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -157977,6 +158984,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1790746046
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -158137,6 +159146,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.11
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1794556625
 Transform:
   m_ObjectHideFlags: 0
@@ -158714,6 +159725,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -159262,6 +160276,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -159729,6 +160746,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.46
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1807120040
 Transform:
   m_ObjectHideFlags: 0
@@ -160634,6 +161653,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.38
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1820772300
 Transform:
   m_ObjectHideFlags: 0
@@ -163403,6 +164424,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -163681,6 +164705,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1863558396
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -164581,6 +165607,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -165823,6 +166852,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -166349,6 +167381,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -166503,7 +167538,7 @@ Transform:
   m_GameObject: {fileID: 1885711077}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.5566146, y: -0.34999993, z: 0}
+  m_LocalPosition: {x: -6.3386397, y: -0.34999993, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -168009,6 +169044,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -168277,6 +169315,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -171801,6 +172842,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -173074,6 +174118,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.85
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1958042426
 Transform:
   m_ObjectHideFlags: 0
@@ -173631,6 +174677,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 1.38
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1965081185
 Transform:
   m_ObjectHideFlags: 0
@@ -174886,6 +175934,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 2.66
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &1989835865
 Transform:
   m_ObjectHideFlags: 0
@@ -175727,6 +176777,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 0.02
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &2000775826
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -175863,6 +176915,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &2002958097
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -176633,6 +177687,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -177134,6 +178191,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 2.66
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &2015345630
 Transform:
   m_ObjectHideFlags: 0
@@ -177550,6 +178609,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 1039782613}
   CD: 1.11
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &2017866474
 Transform:
   m_ObjectHideFlags: 0
@@ -178844,6 +179905,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -179136,6 +180200,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -179639,6 +180706,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &2055901972
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -181318,6 +182387,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -182544,6 +183616,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -183945,6 +185020,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -184547,6 +185625,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -185633,6 +186714,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -186857,6 +187941,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 2
@@ -187647,6 +188734,9 @@ MonoBehaviour:
       m_Calls: []
   Transformer: {fileID: 0}
   WaitTilTranformerUnfroze: 0
+  QTEType: 0
+  QTESTART: 0
+  Main: {fileID: 0}
   MessyDistance: 0
   XYRange: 1.5
   ZRange: 12.82
@@ -188388,6 +189478,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Obj: {fileID: 869025464}
   CD: 2.66
+  AudioP: {fileID: 0}
+  AudioClip: {fileID: 0}
 --- !u!4 &2146705334
 Transform:
   m_ObjectHideFlags: 0
@@ -188576,9 +189668,10 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1039782625}
-  - {fileID: 1625752867}
   - {fileID: 1658629491}
   - {fileID: 941717400}
   - {fileID: 1349001095}
   - {fileID: 1026437994}
   - {fileID: 433911033}
+  - {fileID: 1778071944}
+  - {fileID: 930980658}

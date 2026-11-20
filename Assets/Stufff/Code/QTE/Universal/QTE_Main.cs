@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 public class QTE_Main : MonoBehaviour
@@ -20,82 +21,86 @@ public class QTE_Main : MonoBehaviour
     public AudioClip QTEButtonPOP;
     public AudioClip Fail;
     public Slider Slider;
+    public TimeManager TimeManager;
+    public Volume GraphicsSloMo;
+    public float SloMoSpeed;
+
     /// remembner arjun you gotta remeber that you can only use this script by starting the
     /// QTE by reference
     public IEnumerator QTE()
     {
+        if (Started) yield break;
+        Started = true;
+        Debug.Log("Started QTE");
         CurrentDuration = 0;
         finished = false;
         WinQTE = false;
 
+        if (KeyCodes == null || KeyCodes.Length == 0)
+        {
+            Debug.LogError("QTE has no KeyCodes assigned on " + gameObject.name);
+            WinQTE = true;
+            finished = true;
+            Started = false;
+            yield break;
+        }
+
         int index = 0;
         List<KeyCode> playerInput = new List<KeyCode>();
 
-        // Use the inspector sequence instead of hardcoded sequence
         KeyCode[] qteSequence = KeyCodes;
+        int keyCount = Mathf.Min(KeysUI.Length, qteSequence.Length);
 
-        // Setup UI ONCE
-        for (int i = 0; i < KeysUI.Length && i < qteSequence.Length; i++)
+        for (int i = 0; i < keyCount; i++)
         {
             yield return new WaitForSecondsRealtime(0.01f);
 
-            AudioP.PlayOneShot(QTEButtonPOP);
+            if (AudioP != null && QTEButtonPOP != null) AudioP.PlayOneShot(QTEButtonPOP);
 
             KeysUI[i].SetActive(true);
 
             Animator anim = KeysUI[i].GetComponent<Animator>();
-            anim.CrossFade("Keynorm", 0, 0);
+            if (anim != null) anim.CrossFade("Keynorm", 0, 0);
 
-            TextMeshProUGUI text = KeysUI[i].GetComponentInChildren<TextMeshProUGUI>();
-            text.gameObject.SetActive(true);
-            text.text = qteSequence[i].ToString();
+            TextMeshProUGUI text = KeysUI[i].GetComponentInChildren<TextMeshProUGUI>(true);
+            if (text != null)
+            {
+                text.gameObject.SetActive(true);
+                text.text = qteSequence[i].ToString();
+            }
         }
 
         while (CurrentDuration <= Duration)
         {
             CurrentDuration += Time.unscaledDeltaTime;
 
-            // SUCCESS
-            if (index >= qteSequence.Length)
-            {
-                WinQTE = true;
-                finished = true;
-                yield break;
-            }
-
-            // CORRECT INPUT
             if (Input.GetKeyDown(qteSequence[index]))
             {
                 playerInput.Add(qteSequence[index]);
 
                 Animator anim = KeysUI[index].GetComponent<Animator>();
                 TextMeshProUGUI text =
-                    KeysUI[index].GetComponentInChildren<TextMeshProUGUI>();
+                    KeysUI[index].GetComponentInChildren<TextMeshProUGUI>(true);
 
-                text.gameObject.SetActive(false);
-                anim.CrossFade("KeyCrackFX", 0, 0);
+                if (text != null) text.gameObject.SetActive(false);
+                if (anim != null) anim.CrossFade("KeyCrackFX", 0, 0);
 
-                AudioP.PlayOneShot(ClickerManagerQTE.ClickSFX());
+                if (AudioP != null && ClickerManagerQTE != null)
+                    AudioP.PlayOneShot(ClickerManagerQTE.ClickSFX());
 
                 index++;
+                Debug.Log("Correct key, index now " + index + " / " + keyCount);
             }
-            // WRONG INPUT
             else if (Input.anyKeyDown)
             {
-                bool correctKeyPressed = Input.GetKeyDown(qteSequence[index]);
-
-                if (!correctKeyPressed)
-                {
-                    AudioP.PlayOneShot(Fail);
-
-                    WinQTE = false;
-                    finished = true;
-
-                    yield break;
-                }
+                if (AudioP != null && Fail != null) AudioP.PlayOneShot(Fail);
+                Debug.Log("QTE FAILED: wrong key");
+                WinQTE = false;
+                finished = true;
+                Started = false;
+                yield break;
             }
 
-            // TIMER BAR
             if (Slider != null)
             {
                 Slider.value = Mathf.Lerp(
@@ -105,13 +110,38 @@ public class QTE_Main : MonoBehaviour
                 );
             }
 
+            if (index >= keyCount)
+            {
+                Debug.Log("QTE WON");
+                WinQTE = true;
+                finished = true;
+                Started = false;
+                yield break;
+            }
+
             yield return null;
         }
 
-        // TIME OUT
-        AudioP.PlayOneShot(Fail);
-
+        if (AudioP != null && Fail != null) AudioP.PlayOneShot(Fail);
+        Debug.Log("QTE FAILED: timeout");
         WinQTE = false;
         finished = true;
+        Started = false;
+    }
+
+    public IEnumerator SloMoSetUp()
+    {
+        TimeManager.SloMO();
+        while (!finished) 
+        {
+            GraphicsSloMo.blendDistance += 1 * Time.fixedUnscaledDeltaTime;
+            yield return null;
+        }
+        while (GraphicsSloMo.blendDistance < 0)
+        {
+            GraphicsSloMo.blendDistance -= 6 * Time.fixedUnscaledDeltaTime;
+            yield return null;
+        }
+        yield break;
     }
 }

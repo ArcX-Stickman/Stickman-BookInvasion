@@ -804,7 +804,16 @@ public class BookAI : MonoBehaviour
         GameObject Projectile = ObjectPooler.SpawnObj(MiniProjectile, AimPoint.position, Quaternion.identity, ObjectPooler.PoolType.GamObjects);
         lastthrownProjectile = Projectile.GetComponent<Projectiles>();
 
-        Vector2 shootDirection = (transform.localScale.x > 0) ? Vector2.right : Vector2.left;
+        Vector2 shootDirection;
+
+        if (transform.localScale.x > 0)
+        {
+            shootDirection = Vector2.right;
+        }
+        else
+        {
+            shootDirection = Vector2.left;
+        }
         Projectile.GetComponent<Projectiles>().SetDirection(shootDirection);
         Projectile.GetComponent<Projectiles>().Accelerating = true;
         Projectile.GetComponent<Projectiles>().isOG = false;
@@ -814,23 +823,6 @@ public class BookAI : MonoBehaviour
 
 
 
-
-        // ----------------------------------------------Extra stuff------------------------------------------------------------------
-
-
-
-
-
-
-
-
-
-        // -------------------------------------------- QTES -------------------------------------------------------------------------
-
-        if (GN_F_T != null)  // this is for the Geology neuro QTE in the begginign of the game
-        {
-            GN_F_T.ProjectilesList.Add(Projectile.GetComponent<Projectiles>());
-        }
 
     }
 
