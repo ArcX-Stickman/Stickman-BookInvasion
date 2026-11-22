@@ -62,7 +62,9 @@ public class MoveToPositionV2 : MonoBehaviour
 
     [Header("QTE")]
     public bool QTEType;
-    public bool QTESTART;
+    // Runtime-only: never saved, so a stale checkmark can't stop the QTE from starting
+    [System.NonSerialized] public bool QTESTART;
+    [Tooltip("Must be on a persistent object (e.g. 'QTE Manager'), NOT this projectile, or the QTE dies when this is destroyed.")]
     public QTE_Main Main;
     private bool InvokerStarted;
     private bool WaitingOnQTE;
@@ -179,7 +181,14 @@ public class MoveToPositionV2 : MonoBehaviour
 
             if (Main != null)
             {
-                // Main owns these, so they survive if this trap is destroyed
+                // Coroutines run on Main's GameObject. They only survive this trap being
+                // destroyed if Main lives on a DIFFERENT object.
+                if (Main.gameObject == gameObject || Main.transform.IsChildOf(transform))
+                {
+                    Debug.LogWarning("QTE_Main is on the projectile '" + gameObject.name +
+                                     "'. Destroying it will kill the QTE. Move QTE_Main to a manager object.", this);
+                }
+
                 Main.StartCoroutine(Main.QTE());
                 Main.StartCoroutine(Main.SloMoSetUp());
             }
@@ -228,6 +237,9 @@ public class MoveToPositionV2 : MonoBehaviour
     public void TrapsAndMore(Vector3 positionBeforeMove, Vector3 positionAfterMove)
     {
         if (TrapSuk == null || TrapSuk.DMGed || OnceTr) return;
+
+        // QTE projectiles: no damage while the QTE is running, and none if the player won it
+        if (QTEType && Main != null && (!Main.finished || Main.WinQTE)) return;
 
         Transform hitTarget = null;
         bool hitPlayer = false;

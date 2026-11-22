@@ -22,7 +22,7 @@ public class TimeManager : MonoBehaviour
     /// </summary>
     private void Start()
     {
-        SloMoFX.gameObject.SetActive(false);
+        if (SloMoFX != null) SloMoFX.SetActive(false);
     }
     private void Update()
     {
@@ -31,17 +31,22 @@ public class TimeManager : MonoBehaviour
 
         if (Time.timeScale == 1)
         {
-            SloMoFX.gameObject.SetActive(false);
+            if (SloMoFX != null) SloMoFX.SetActive(false);
             In_SloMo = false;
             WantAudioSame = false;
         }
 
-        if (!IsFlash && !StickManager.isInPerfectDodge)
+        bool perfectDodge = StickManager != null && StickManager.isInPerfectDodge;
+        // slomoDelay <= 0 would divide by zero and instantly cancel slow-mo
+        if (!IsFlash && !perfectDodge && slomoDelay > 0f)
         {
             Time.timeScale += (1f / slomoDelay) * Time.unscaledDeltaTime;
             Time.timeScale = Mathf.Clamp(Time.timeScale, 0.1f, 1f); 
-            AudioP.pitch += (1f / slomoDelay) * Time.unscaledDeltaTime;
-            AudioP.pitch = Mathf.Clamp(AudioP.pitch, 0.5f, 1f);
+            if (AudioP != null)
+            {
+                AudioP.pitch += (1f / slomoDelay) * Time.unscaledDeltaTime;
+                AudioP.pitch = Mathf.Clamp(AudioP.pitch, 0.5f, 1f);
+            }
             if(SlowChase != null && !ForceMusicSame)
             {
                 SlowChase.pitch += (1f / slomoDelay) * Time.unscaledDeltaTime;
@@ -70,19 +75,19 @@ public class TimeManager : MonoBehaviour
         Time.fixedDeltaTime = Time.timeScale * 0.02f;
         if (!WantAudioSame && !ForceMusicSame)
         {
-            AudioP.pitch = 0.5f;
-            SlowChase.pitch = 0.5f;
+            if (AudioP != null) AudioP.pitch = 0.5f;
+            if (SlowChase != null) SlowChase.pitch = 0.5f;
 
 
         }
-        SloMoFX.gameObject.SetActive(true);
+        if (SloMoFX != null) SloMoFX.SetActive(true);
     }
 
     public void RevertSpeed()
     {
         Time.timeScale = 1;
         Time.fixedDeltaTime = Time.timeScale * 0.02f;
-        AudioP.pitch = 1;
+        if (AudioP != null) AudioP.pitch = 1;
 
     }
 
@@ -93,7 +98,7 @@ public class TimeManager : MonoBehaviour
         if (Waiting) return;
         Time.timeScale = 0.05f;
         Time.fixedDeltaTime = Time.timeScale * 0.02f;
-        AudioP.pitch = 1;
+        if (AudioP != null) AudioP.pitch = 1;
         StartCoroutine(Wait(duration));
     }
 
@@ -103,7 +108,7 @@ public class TimeManager : MonoBehaviour
         yield return new WaitForSecondsRealtime(duration);
         Time.timeScale = 1;
         Time.fixedDeltaTime = Time.timeScale * 0.02f;
-        AudioP.pitch = 1;
+        if (AudioP != null) AudioP.pitch = 1;
         Waiting = false;
 
     }

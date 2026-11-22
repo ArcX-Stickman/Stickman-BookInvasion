@@ -8,7 +8,8 @@ using UnityEngine.UI;
 
 public class QTE_Main : MonoBehaviour
 {
-    public bool Started;
+    [Header("Pattern Type")]
+    [System.NonSerialized] public bool Started;
     public KeyCode[] KeyCodes;
     public GameObject[] KeysUI;
     public ClickerManagerQTE ClickerManagerQTE;
@@ -24,6 +25,102 @@ public class QTE_Main : MonoBehaviour
     public TimeManager TimeManager;
     public Volume GraphicsSloMo;
     public float SloMoSpeed;
+    public GameObject[] ActivateObjectsOnQTESucess;
+    public GameObject[] DeactivateObjectsOnQTESucess;
+    public float DelayBeforeEnd;
+
+    [Header("Spam Type")]
+    public bool Spam;
+    public int MaxSpams;
+    public AudioClip SpamAudio;
+    public bool PitchWanted;
+    public bool PitchMinToMax;
+    public int CurrentSpams;
+    public string Anim; // YO ARCX this is a ANIM BOOOOOOLLLLLLLL ZEHAHAHAHAH
+    public Animator Animator;
+    public float delayforPause;
+    public bool SpamWin;
+    public KeyCode SpamKey;
+    public float delayPress;
+    public float LastPress;
+    public int PunishMentDecrease;
+    public string VictoryAnim;
+    public string pressAnim;
+    public Animator KeyboardAnim;
+    public string KeyBreakAnim;
+    public AudioSource KeyBoardAudioP;
+    private void Awake()
+    {
+        Started = false;
+        finished = false;
+        WinQTE = false;
+        CurrentDuration = 0;
+    }
+
+
+    public void Update()
+    {
+        if(!Spam) return;
+        if(CurrentSpams <= 0)
+        {
+            CurrentSpams = 0;
+        }
+
+        if (Input.GetKeyDown(SpamKey) && Time.time >= LastPress + delayPress)
+        {
+            if(KeyboardAnim != null)
+            {
+                KeyboardAnim.SetTrigger(pressAnim);
+            }
+            LastPress = Time.time;
+            Animator.SetBool(Anim,true);
+            if(KeyBoardAudioP != null)
+            {
+                KeyBoardAudioP.PlayOneShot(SpamAudio);
+                if (PitchWanted)
+                {
+                    KeyBoardAudioP.pitch = UnityEngine.Random.Range(0.7f, 1.3f);
+                }
+                if (PitchMinToMax)
+                {
+                    KeyBoardAudioP.pitch += 0.1f;
+                }
+            }
+            CurrentSpams++;
+        }
+       
+        if(!Input.GetKeyDown(SpamKey) && Time.time >= LastPress + delayforPause && Input.anyKeyDown || Time.time >= LastPress + DelayBeforeEnd && !Input.GetKeyDown(SpamKey))
+        {
+            Animator.SetBool(Anim, false);
+            CurrentSpams -= PunishMentDecrease;
+            if(KeyBoardAudioP != null)
+            {
+                KeyBoardAudioP.pitch -= 0.1f;
+                if(KeyBoardAudioP.pitch < 0.93f)
+                {
+                    KeyBoardAudioP.pitch = 0.93f;
+                }
+            }
+            //LastPress = Time.time;
+
+        }
+
+        if (CurrentSpams < MaxSpams) return;
+
+        if(VictoryAnim != "" && VictoryAnim != " ")
+        {
+            Animator.SetTrigger(VictoryAnim);
+            if(KeyBreakAnim != "" && KeyBreakAnim != " ")
+            {
+                KeyboardAnim.CrossFade(KeyBreakAnim, 0, 0);
+            }
+            SpamWin = true;
+            Spam = false;
+        }
+
+
+
+    }
 
     /// remembner arjun you gotta remeber that you can only use this script by starting the
     /// QTE by reference
@@ -116,6 +213,22 @@ public class QTE_Main : MonoBehaviour
                 WinQTE = true;
                 finished = true;
                 Started = false;
+                yield return new WaitForSecondsRealtime(DelayBeforeEnd);
+                if(ActivateObjectsOnQTESucess.Length > 0)
+                {
+                    for (int i = 0; i < ActivateObjectsOnQTESucess.Length; i++)
+                    {
+                        ActivateObjectsOnQTESucess[i].gameObject.SetActive(true);
+                    }
+                }
+                if (DeactivateObjectsOnQTESucess.Length > 0)
+                {
+                    for (int i = 0; i < DeactivateObjectsOnQTESucess.Length; i++)
+                    {
+                        DeactivateObjectsOnQTESucess[i].gameObject.SetActive(false);
+                    }
+                }
+
                 yield break;
             }
 
@@ -131,15 +244,20 @@ public class QTE_Main : MonoBehaviour
 
     public IEnumerator SloMoSetUp()
     {
-        TimeManager.SloMO();
+        Debug.Log("SloMo Set");
+        if (TimeManager != null) TimeManager.SloMO();
+        if (GraphicsSloMo == null) yield break;
+        GraphicsSloMo.gameObject.SetActive(true);
         while (!finished) 
         {
-            GraphicsSloMo.blendDistance += 1 * Time.fixedUnscaledDeltaTime;
+            GraphicsSloMo.weight += 15 * Time.fixedUnscaledDeltaTime;
             yield return null;
+
         }
-        while (GraphicsSloMo.blendDistance < 0)
+        Debug.Log("Zehahah");
+        while (GraphicsSloMo.weight > 0)
         {
-            GraphicsSloMo.blendDistance -= 6 * Time.fixedUnscaledDeltaTime;
+            GraphicsSloMo.weight -= 7 * Time.fixedUnscaledDeltaTime;
             yield return null;
         }
         yield break;

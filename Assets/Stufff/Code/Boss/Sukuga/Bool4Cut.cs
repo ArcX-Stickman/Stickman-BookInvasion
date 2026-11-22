@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Video;
 using System;
+
 public class Bool4Cut : MonoBehaviour
 {
     public VideoPlayer player;
@@ -11,20 +12,38 @@ public class Bool4Cut : MonoBehaviour
     public bool CUT;
     public GameObject CUTS;
 
-    void Update()
+    void OnEnable()
     {
-
-        double VidDur = Math.Round(player.length, 1);
-
-        timerThing = player.time;
-        if (player.time + 0.1f >= VidDur)
-        {
-            CUTS.gameObject.SetActive(false);
-            CUT = true;
-            this.enabled = false;
-
-        }
-
+        player.loopPointReached += OnVideoEnd;
     }
 
+    void OnDisable()
+    {
+        player.loopPointReached -= OnVideoEnd;
+    }
+
+    void Update()
+    {
+        if (!player.isPrepared || player.length <= 0)
+            return;
+
+        VidDur = player.length;       
+        timerThing = player.time;
+
+        if (player.time + 0.1 >= VidDur)
+            EndCutscene();
+    }
+
+    void OnVideoEnd(VideoPlayer vp)
+    {
+        EndCutscene();
+    }
+
+    void EndCutscene()
+    {
+        if (CUT) return;
+        CUTS.gameObject.SetActive(false);
+        CUT = true;
+        this.enabled = false;
+    }
 }

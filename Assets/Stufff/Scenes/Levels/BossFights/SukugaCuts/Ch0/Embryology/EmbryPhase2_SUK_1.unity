@@ -1637,7 +1637,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &212340922
 Transform:
   m_ObjectHideFlags: 0
@@ -10012,7 +10012,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 1be8a2de6ebe76644b321aa63e4eb145, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 340c42b47878b8d459b6077a72fb9e3b, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.817
   m_Pitch: 1
@@ -31607,7 +31607,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1588766339
 Transform:
   m_ObjectHideFlags: 0
@@ -37947,7 +37947,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 126b2ed96dcc80e45bcc193d5e1aca66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Started: 0
   KeyCodes: 71000000
   KeysUI:
   - {fileID: 101818626}
@@ -37961,6 +37960,31 @@ MonoBehaviour:
   QTEButtonPOP: {fileID: 8300000, guid: 6b0a2c69ba82f2648b15f2dd71cc598c, type: 3}
   Fail: {fileID: 8300000, guid: 44db15f42eb951e4a94fb328fdc4487b, type: 3}
   Slider: {fileID: 0}
+  TimeManager: {fileID: 0}
+  GraphicsSloMo: {fileID: 0}
+  SloMoSpeed: 0
+  ActivateObjectsOnQTESucess: []
+  DeactivateObjectsOnQTESucess: []
+  DelayBeforeEnd: 0
+  Spam: 0
+  MaxSpams: 0
+  SpamAudio: {fileID: 0}
+  PitchWanted: 0
+  PitchMinToMax: 0
+  CurrentSpams: 0
+  Anim: 
+  Animator: {fileID: 0}
+  delayforPause: 0
+  SpamWin: 0
+  SpamKey: 0
+  delayPress: 0
+  LastPress: 0
+  PunishMentDecrease: 0
+  VictoryAnim: 
+  pressAnim: 
+  KeyboardAnim: {fileID: 0}
+  KeyBreakAnim: 
+  KeyBoardAudioP: {fileID: 0}
 --- !u!114 &1785410598
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -10,8 +10,9 @@ public class ClickerManagerQTE : MonoBehaviour
 
     public AudioClip ClickSFX()
     {
-        AudioClip rnd = SFX[UnityEngine.Random.Range(0, SFX.Length)];
-        return rnd;
+        // Empty SFX list used to throw IndexOutOfRange and kill the whole QTE
+        if (SFX == null || SFX.Length == 0) return null;
+        return SFX[UnityEngine.Random.Range(0, SFX.Length)];
 
     }
 }
