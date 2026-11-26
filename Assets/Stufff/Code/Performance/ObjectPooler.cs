@@ -21,17 +21,18 @@ public class ObjectPooler : MonoBehaviour
     public static PoolType PoolingType;
     private void Awake()
     {
+        ObjectPools.Clear(); 
         SetUpEmpties();
     }
     private void SetUpEmpties()
     {
         objectPoolEmptyHolder = new GameObject("Pooled Objects");
-       
+
         particlesystemEmpty = new GameObject("Partcles FX");
         particlesystemEmpty.transform.SetParent(objectPoolEmptyHolder.transform);
 
         gameObjectEmpty = new GameObject("GameObjects");
-        gameObjectEmpty.transform.SetParent(gameObjectEmpty.transform);
+        gameObjectEmpty.transform.SetParent(objectPoolEmptyHolder.transform); 
 
     }
     public static GameObject SpawnObj(GameObject objectWeWant, Vector3 SpawnPOS, Quaternion spawnRotation, PoolType poolType = PoolType.Misc)
@@ -39,15 +40,17 @@ public class ObjectPooler : MonoBehaviour
         PooledObjectStuff pool = ObjectPools.Find(p => p.LookupString == objectWeWant.name);
 
         // YOOOO IT DONT EXIST ;-;
-        if(pool == null)
+        if (pool == null)
         {
             pool = new PooledObjectStuff() { LookupString = objectWeWant.name };
             ObjectPools.Add(pool);
         }
 
+        pool.InactiveObjects.RemoveAll(o => o == null); 
+
         //check if sum in the pool
         GameObject SpawnableObj = null;
-        foreach(GameObject obj in pool.InactiveObjects)
+        foreach (GameObject obj in pool.InactiveObjects)
         {
             if (obj != null)
             {
@@ -56,13 +59,13 @@ public class ObjectPooler : MonoBehaviour
             }
         }
 
-        if(SpawnableObj == null)
+        if (SpawnableObj == null)
         {
             // if nothing then make sum
             GameObject parentObj = SetParent(poolType);
-            SpawnableObj = Instantiate(objectWeWant,SpawnPOS,spawnRotation);
+            SpawnableObj = Instantiate(objectWeWant, SpawnPOS, spawnRotation);
 
-            if(parentObj != null)
+            if (parentObj != null)
             {
                 SpawnableObj.transform.SetParent(parentObj.transform);
             }
@@ -83,14 +86,15 @@ public class ObjectPooler : MonoBehaviour
 
     public static void ReturnObjectToPool(GameObject obj)
     {
-        string No_more_Clone = obj.name.Substring(0,obj.name.Length-7); // gotta get rid of the (clone) thing at the end
+        string No_more_Clone = obj.name.EndsWith("(Clone)") ? obj.name.Substring(0, obj.name.Length - 7) : obj.name; // gotta get rid of the (clone) thing at the end
         PooledObjectStuff pool = ObjectPools.Find(p => p.LookupString == No_more_Clone);
-        if(pool == null)
+        if (pool == null)
         {
-            Debug.LogWarning("Ayo Sums Wrong Over Here Dat Object Aint Pooled Buddy Fix This!!"+ obj.name);
+            Debug.LogWarning("Ayo Sums Wrong Over Here Dat Object Aint Pooled Buddy Fix This!!" + obj.name, obj); 
         }
         else
         {
+            if (!obj.activeSelf) return; 
             obj.SetActive(false);
             pool.InactiveObjects.Add(obj);
         }
@@ -98,7 +102,7 @@ public class ObjectPooler : MonoBehaviour
 
     private static GameObject SetParent(PoolType poolType)
     {
-        switch(poolType)
+        switch (poolType)
         {
             case PoolType.Partcles:
                 return particlesystemEmpty;
@@ -107,12 +111,12 @@ public class ObjectPooler : MonoBehaviour
                 return gameObjectEmpty;
                 break;
             case PoolType.Misc:
-                return null;    
+                return null;
             default:
                 return null;
         }
     }
-  
+
 }
 
 public class PooledObjectStuff
