@@ -20,6 +20,7 @@ public class LoadingSystem : MonoBehaviour
     public GameObject Player;
     public GameObject Level1;
     public GameObject Level2;
+    public MainMenu Menu;
 
     private void Update()
     {
@@ -30,6 +31,15 @@ public class LoadingSystem : MonoBehaviour
     }
     public void LoadGameScene()
     {
+       if(Menu != null)
+        {
+            Menu.Click();
+        }
+       StartCoroutine(LoadGameThingyMajingy());
+    }
+    public IEnumerator LoadGameThingyMajingy()
+    {
+        yield return new WaitForSecondsRealtime(1);
         if (ForTitle)
         {
             JustForASound.Click();
@@ -46,7 +56,7 @@ public class LoadingSystem : MonoBehaviour
             PauseManager.AudioOFF();
             PauseManager.NoHUD = true;
             PauseManager.Pause();
-            if(Level1 != null)
+            if (Level1 != null)
             {
                 Destroy(Level1);
 
@@ -59,7 +69,7 @@ public class LoadingSystem : MonoBehaviour
         }
 
         LoadingScreen.SetActive(true);
-       
+
 
         StartCoroutine(LoadScene());
     }

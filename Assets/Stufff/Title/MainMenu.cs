@@ -18,7 +18,9 @@ public class MainMenu : MonoBehaviour
     public bool DesktopGo;
     public GameObject ResetButton;
     public GameObject Settings_Menu;
-
+    public AudioSource AudioP;
+    public AudioClip ClickSFX;
+    public AudioClip PopUp;
     // UI stuff
     public Image BlackSqaure;
     public TextMeshProUGUI Text1;
@@ -62,26 +64,44 @@ public class MainMenu : MonoBehaviour
 
         Selection1.gameObject.SetActive(false);
         Selection2.gameObject.SetActive(false);
-        float temp2 = 23123123;
-        while(BlackSqaure.color.a >= 0 && Text1.color.a >= 0 || Text1.color.a >= 0 || BlackSqaure.color.a >= 0)
+        float temp = BlackSqaure.color.a;
+        float temp2 = Text1.color.a;
+        while (temp > 0 || temp2 > 0)
         {
-            float temp = BlackSqaure.color.a;
-            temp -= 10 * Time.fixedUnscaledDeltaTime;
-            BlackSqaure.color = new Color(0,0,0,temp);
+            temp = Mathf.MoveTowards(temp, 0, 10 * Time.unscaledDeltaTime);  
+            BlackSqaure.color = new Color(0, 0, 0, temp);
 
-            temp2 = Text1.color.a;
-            temp2 -= 10 * Time.fixedUnscaledDeltaTime;
-            Text1.color = new Color(255, 255, 255, temp2);
-            Text2.color = new Color(255, 255, 255, temp2);
+            temp2 = Mathf.MoveTowards(temp2, 0, 10 * Time.unscaledDeltaTime);
+            Text1.color = new Color(1, 1, 1, temp2);
+            Text2.color = new Color(1, 1, 1, temp2);
 
             yield return null;
         }
 
-        yield return WaitSec(0.5f);
+        yield return new WaitForSecondsRealtime(0.5f);
+        AudioP.PlayOneShot(PopUp);
 
         Settings_Menu.gameObject.SetActive(true);
+    }
 
-        
+
+    public void ByeSettings()
+    {
+        StartCoroutine(HideShowSettings());
+    }
+    public IEnumerator HideShowSettings()
+    {
+        // Click();
+
+        AudioP.PlayOneShot(ClickSFX);
+
+        BlackSqaure.color = new Color(0, 0, 0, 1);   
+        Text1.color = new Color(1, 1, 1, 1);
+        Text2.color = new Color(1, 1, 1, 1);
+        Selection1.gameObject.SetActive(true);
+        Selection2.gameObject.SetActive(false);
+        Settings_Menu.gameObject.SetActive(false);
+        yield break;
     }
 
     public IEnumerator WaitSec(float seconds)

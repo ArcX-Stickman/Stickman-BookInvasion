@@ -7775,6 +7775,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &38132267
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -17504,6 +17506,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &69162843
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -432114,6 +432118,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &245245675
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -490576,6 +490582,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &468912710
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -735501,6 +735509,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &535924085
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -754518,6 +754528,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &584393815
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -764094,6 +764106,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &603885612
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -789765,6 +789779,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &656375154
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -797967,6 +797983,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &704961651
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -798957,6 +798975,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!1 &711885902
 GameObject:
   m_ObjectHideFlags: 0
@@ -807827,6 +807847,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &729055649
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -830013,6 +830035,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &833928992
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -841672,6 +841696,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &902134171
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -853850,6 +853876,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &932328363
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -882595,42 +882623,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 141647923}
     m_Modifications:
-    - target: {fileID: 1194648061050179017, guid: 4659172573340414180baf5c25f7901d, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1194648061050179017, guid: 4659172573340414180baf5c25f7901d, type: 3}
-      propertyPath: m_RenderingLayerMask
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2853181125609080215, guid: 4659172573340414180baf5c25f7901d, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 228098103}
-    - target: {fileID: 2853181125609080215, guid: 4659172573340414180baf5c25f7901d, type: 3}
-      propertyPath: light2D
-      value: 
-      objectReference: {fileID: 1569978264}
-    - target: {fileID: 2853181125609080215, guid: 4659172573340414180baf5c25f7901d, type: 3}
-      propertyPath: currentDistance
-      value: 5208.778
-      objectReference: {fileID: 0}
-    - target: {fileID: 5788544121806258766, guid: 4659172573340414180baf5c25f7901d, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6372262030999221668, guid: 4659172573340414180baf5c25f7901d, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1788.8999
-      objectReference: {fileID: 0}
-    - target: {fileID: 6372262030999221668, guid: 4659172573340414180baf5c25f7901d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 19.099976
-      objectReference: {fileID: 0}
-    - target: {fileID: 9199532475735974469, guid: 4659172573340414180baf5c25f7901d, type: 3}
-      propertyPath: m_Name
-      value: Containment_tube (Teal) 2
-      objectReference: {fileID: 0}
     - target: {fileID: 6372262030999221668, guid: 5885e0ad9e146464b8080626a0c53db2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3715.5
@@ -882670,6 +882662,42 @@ PrefabInstance:
     - target: {fileID: 6372262030999221668, guid: 5885e0ad9e146464b8080626a0c53db2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1194648061050179017, guid: 4659172573340414180baf5c25f7901d, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1194648061050179017, guid: 4659172573340414180baf5c25f7901d, type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2853181125609080215, guid: 4659172573340414180baf5c25f7901d, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 228098103}
+    - target: {fileID: 2853181125609080215, guid: 4659172573340414180baf5c25f7901d, type: 3}
+      propertyPath: light2D
+      value: 
+      objectReference: {fileID: 1569978264}
+    - target: {fileID: 2853181125609080215, guid: 4659172573340414180baf5c25f7901d, type: 3}
+      propertyPath: currentDistance
+      value: 5208.778
+      objectReference: {fileID: 0}
+    - target: {fileID: 5788544121806258766, guid: 4659172573340414180baf5c25f7901d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6372262030999221668, guid: 4659172573340414180baf5c25f7901d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1788.8999
+      objectReference: {fileID: 0}
+    - target: {fileID: 6372262030999221668, guid: 4659172573340414180baf5c25f7901d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 19.099976
+      objectReference: {fileID: 0}
+    - target: {fileID: 9199532475735974469, guid: 4659172573340414180baf5c25f7901d, type: 3}
+      propertyPath: m_Name
+      value: Containment_tube (Teal) 2
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: -6684274852317989507, guid: 4659172573340414180baf5c25f7901d, type: 3}
@@ -931485,6 +931513,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1080424277
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -954047,6 +954077,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1186357393
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1040098,6 +1040130,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1228237145
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1067137,6 +1067171,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1322272481
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1087562,6 +1087598,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1380775502
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1089857,6 +1089895,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1396574978
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1095960,6 +1096000,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1410718932
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1114718,42 +1114760,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 141647923}
     m_Modifications:
-    - target: {fileID: -8174607175938762651, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 228098103}
-    - target: {fileID: -8174607175938762651, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: light2D
-      value: 
-      objectReference: {fileID: 1383770774}
-    - target: {fileID: -8174607175938762651, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: currentDistance
-      value: 5085.6035
-      objectReference: {fileID: 0}
-    - target: {fileID: 922606989167505577, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 922606989167505577, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: m_RenderingLayerMask
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1099648253866163606, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: m_Name
-      value: Containment_tube (Orange) (2)
-      objectReference: {fileID: 0}
-    - target: {fileID: 1292328036669578267, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1664.1001
-      objectReference: {fileID: 0}
-    - target: {fileID: 1292328036669578267, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -11.600006
-      objectReference: {fileID: 0}
-    - target: {fileID: 5456025735930624022, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6372262030999221668, guid: 5885e0ad9e146464b8080626a0c53db2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3715.5
@@ -1114792,6 +1114798,42 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6372262030999221668, guid: 5885e0ad9e146464b8080626a0c53db2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8174607175938762651, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 228098103}
+    - target: {fileID: -8174607175938762651, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: light2D
+      value: 
+      objectReference: {fileID: 1383770774}
+    - target: {fileID: -8174607175938762651, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: currentDistance
+      value: 5085.6035
+      objectReference: {fileID: 0}
+    - target: {fileID: 922606989167505577, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 922606989167505577, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1099648253866163606, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: m_Name
+      value: Containment_tube (Orange) (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1292328036669578267, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1664.1001
+      objectReference: {fileID: 0}
+    - target: {fileID: 1292328036669578267, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -11.600006
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456025735930624022, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
@@ -1115122,42 +1115164,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 141647923}
     m_Modifications:
-    - target: {fileID: 3361925072440373440, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: m_Name
-      value: Containment_tube (Green) (2)
-      objectReference: {fileID: 0}
-    - target: {fileID: 4494543282061125695, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 2114.8003
-      objectReference: {fileID: 0}
-    - target: {fileID: 4494543282061125695, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 19.099976
-      objectReference: {fileID: 0}
-    - target: {fileID: 5197806207803727685, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 228098103}
-    - target: {fileID: 5197806207803727685, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: light2D
-      value: 
-      objectReference: {fileID: 1330693828}
-    - target: {fileID: 5197806207803727685, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: currentDistance
-      value: 5534.372
-      objectReference: {fileID: 0}
-    - target: {fileID: 6611719434615390147, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6611719434615390147, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: m_RenderingLayerMask
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6795530431893850058, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6372262030999221668, guid: 5885e0ad9e146464b8080626a0c53db2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3715.5
@@ -1115196,6 +1115202,42 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6372262030999221668, guid: 5885e0ad9e146464b8080626a0c53db2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3361925072440373440, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: m_Name
+      value: Containment_tube (Green) (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4494543282061125695, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2114.8003
+      objectReference: {fileID: 0}
+    - target: {fileID: 4494543282061125695, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 19.099976
+      objectReference: {fileID: 0}
+    - target: {fileID: 5197806207803727685, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 228098103}
+    - target: {fileID: 5197806207803727685, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: light2D
+      value: 
+      objectReference: {fileID: 1330693828}
+    - target: {fileID: 5197806207803727685, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: currentDistance
+      value: 5534.372
+      objectReference: {fileID: 0}
+    - target: {fileID: 6611719434615390147, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6611719434615390147, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6795530431893850058, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
@@ -1142489,6 +1142531,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1571709731
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1144350,6 +1144394,8 @@ MonoBehaviour:
   WantDelayForActivation: 1
   Delay: 2.5
   StickDisabledWhenObjActivate: 1
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!1 &1583843122 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 866922624584500355, guid: 30007465c798928469890ac29812bfc2, type: 3}
@@ -1151066,6 +1151112,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1616625410
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1875712,6 +1875760,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!114 &1789532930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1887909,6 +1887959,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1819155178
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1902415,6 +1902467,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1856699263
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1902648,6 +1902702,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1857591457
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1909682,6 +1909738,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1897198035
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1913033,42 +1913091,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 141647923}
     m_Modifications:
-    - target: {fileID: -8174607175938762651, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 228098103}
-    - target: {fileID: -8174607175938762651, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: light2D
-      value: 
-      objectReference: {fileID: 1472532646}
-    - target: {fileID: -8174607175938762651, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: currentDistance
-      value: 5171.9893
-      objectReference: {fileID: 0}
-    - target: {fileID: 922606989167505577, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 922606989167505577, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: m_RenderingLayerMask
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1099648253866163606, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: m_Name
-      value: Containment_tube (Orange) (3)
-      objectReference: {fileID: 0}
-    - target: {fileID: 1292328036669578267, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1750.6001
-      objectReference: {fileID: 0}
-    - target: {fileID: 1292328036669578267, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -11.600006
-      objectReference: {fileID: 0}
-    - target: {fileID: 5456025735930624022, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6372262030999221668, guid: 5885e0ad9e146464b8080626a0c53db2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3715.5
@@ -1913107,6 +1913129,42 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6372262030999221668, guid: 5885e0ad9e146464b8080626a0c53db2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8174607175938762651, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 228098103}
+    - target: {fileID: -8174607175938762651, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: light2D
+      value: 
+      objectReference: {fileID: 1472532646}
+    - target: {fileID: -8174607175938762651, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: currentDistance
+      value: 5171.9893
+      objectReference: {fileID: 0}
+    - target: {fileID: 922606989167505577, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 922606989167505577, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1099648253866163606, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: m_Name
+      value: Containment_tube (Orange) (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1292328036669578267, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1750.6001
+      objectReference: {fileID: 0}
+    - target: {fileID: 1292328036669578267, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -11.600006
+      objectReference: {fileID: 0}
+    - target: {fileID: 5456025735930624022, guid: 6987f89da5ebdc14692aeb0a7849ff22, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
@@ -1914451,7 +1914509,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1918000495
 Transform:
   m_ObjectHideFlags: 0
@@ -1914499,7 +1914557,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -1242.3154, y: -76.898056}
+  m_Offset: {x: -1078.9785, y: 9.750198}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1914510,7 +1914568,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 441.8672, y: 147.7648}
+  m_Size: {x: 868.1367, y: 321.0613}
   m_EdgeRadius: 0
 --- !u!114 &1918000497
 MonoBehaviour:
@@ -2277796,6 +2277854,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &1989776264
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2295411,42 +2295471,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 141647923}
     m_Modifications:
-    - target: {fileID: 3361925072440373440, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: m_Name
-      value: Containment_tube (Green) (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 4494543282061125695, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 2200.7397
-      objectReference: {fileID: 0}
-    - target: {fileID: 4494543282061125695, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -11.730011
-      objectReference: {fileID: 0}
-    - target: {fileID: 5197806207803727685, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 228098103}
-    - target: {fileID: 5197806207803727685, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: light2D
-      value: 
-      objectReference: {fileID: 1612440091}
-    - target: {fileID: 5197806207803727685, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: currentDistance
-      value: 5621.5977
-      objectReference: {fileID: 0}
-    - target: {fileID: 6611719434615390147, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6611719434615390147, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: m_RenderingLayerMask
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6795530431893850058, guid: 4846695946c15454a84df098b55e0375, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6372262030999221668, guid: 5885e0ad9e146464b8080626a0c53db2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3715.5
@@ -2295485,6 +2295509,42 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6372262030999221668, guid: 5885e0ad9e146464b8080626a0c53db2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3361925072440373440, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: m_Name
+      value: Containment_tube (Green) (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4494543282061125695, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2200.7397
+      objectReference: {fileID: 0}
+    - target: {fileID: 4494543282061125695, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -11.730011
+      objectReference: {fileID: 0}
+    - target: {fileID: 5197806207803727685, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 228098103}
+    - target: {fileID: 5197806207803727685, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: light2D
+      value: 
+      objectReference: {fileID: 1612440091}
+    - target: {fileID: 5197806207803727685, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: currentDistance
+      value: 5621.5977
+      objectReference: {fileID: 0}
+    - target: {fileID: 6611719434615390147, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6611719434615390147, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6795530431893850058, guid: 4846695946c15454a84df098b55e0375, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
@@ -3176425,6 +3176485,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!114 &2112748718
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3176458,6 +3176520,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!114 &2112748719
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3176491,6 +3176555,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &2112748720
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3176569,6 +3176635,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!1 &2112851837
 GameObject:
   m_ObjectHideFlags: 0
@@ -3179616,6 +3179684,8 @@ MonoBehaviour:
   WantDelayForActivation: 0
   Delay: 0
   StickDisabledWhenObjActivate: 0
+  QTE: 0
+  mainQTE: {fileID: 0}
 --- !u!61 &2129908635
 BoxCollider2D:
   m_ObjectHideFlags: 0
