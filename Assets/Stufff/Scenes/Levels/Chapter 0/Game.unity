@@ -487415,11 +487415,6 @@ Transform:
   - {fileID: 158062195}
   m_Father: {fileID: 5808485197653165165}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &452908821 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 487919722333995525, guid: 16c5ad142ddc143629eeca5c25ea3beb, type: 3}
-  m_PrefabInstance: {fileID: 3862825859296504788}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &453030333 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4165825909707262624, guid: 30007465c798928469890ac29812bfc2, type: 3}
@@ -742788,7 +742783,7 @@ GameObject:
   m_Component:
   - component: {fileID: 549428800}
   m_Layer: 0
-  m_Name: Embry
+  m_Name: Embry Stuff Battlefiel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -742807,6 +742802,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1522269828}
   - {fileID: 1169198786}
   - {fileID: 647674343}
   - {fileID: 1150782274}
@@ -754652,7 +754648,7 @@ Transform:
   m_GameObject: {fileID: 585559092}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 10696, y: -1189, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -754715,7 +754711,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7fc11dbed626cc45b983038172ce296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  RenderObj: {fileID: 452908821}
+  group: {fileID: 1095078473}
 --- !u!1 &585836660 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5849163790301701890, guid: 9bcd4829af56acf44bbd517362682a28, type: 3}
@@ -796923,11 +796919,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!1 &697084679 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6841062759565870147, guid: 30007465c798928469890ac29812bfc2, type: 3}
-  m_PrefabInstance: {fileID: 7554430980677323348}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &697451776 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5912029773047660855, guid: 30007465c798928469890ac29812bfc2, type: 3}
@@ -831770,7 +831761,6 @@ Transform:
   - {fileID: 2067482565}
   - {fileID: 678455482}
   - {fileID: 1366460260}
-  - {fileID: 1522269828}
   m_Father: {fileID: 293707435}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &840495897 stripped
@@ -853751,7 +853741,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -2.4948432, y: -2.1402874}
+  m_Offset: {x: -2.4948435, y: 10.214996}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -853762,7 +853752,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 10.904596, y: 5.973778}
+  m_Size: {x: 10.904596, y: 30.684345}
   m_EdgeRadius: 0
 --- !u!114 &931830918
 MonoBehaviour:
@@ -934296,7 +934286,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1095078474}
   m_Layer: 0
-  m_Name: Lab
+  m_Name: Lab Main
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1071861,7 +1071851,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 63d0c6f861994524098ff38cde266b1b, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.614
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -1128830,7 +1128820,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1522269827}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1128843,7 +1128833,7 @@ Transform:
   - {fileID: 1062665086}
   - {fileID: 1919386125}
   - {fileID: 1263916658}
-  m_Father: {fileID: 840373707}
+  m_Father: {fileID: 549428800}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1523687466
 PrefabInstance:
@@ -1135937,7 +1135927,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7fc11dbed626cc45b983038172ce296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  RenderObj: {fileID: 1441519789}
+  group: {fileID: 1441519789}
 --- !u!1001 &1560610318
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1179730,7 +1179720,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7fc11dbed626cc45b983038172ce296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  RenderObj: {fileID: 697084679}
+  group: {fileID: 1893335440}
 --- !u!1 &1708261117
 GameObject:
   m_ObjectHideFlags: 0
@@ -1912045,7 +1912035,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -1619.9641, y: -76.898056}
+  m_Offset: {x: -1633.2224, y: -76.898056}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1912056,7 +1912046,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 520.68555, y: 147.7648}
+  m_Size: {x: 499.65515, y: 147.7648}
   m_EdgeRadius: 0
 --- !u!114 &1906867274
 MonoBehaviour:
@@ -1912070,7 +1912060,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7fc11dbed626cc45b983038172ce296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  RenderObj: {fileID: 1906867271}
+  group: {fileID: 1366460259}
 --- !u!4 &1907245708 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6372262030999221668, guid: 4659172573340414180baf5c25f7901d, type: 3}
@@ -1914509,7 +1914499,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1918000495
 Transform:
   m_ObjectHideFlags: 0
@@ -1914532,7 +1914522,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1918000494}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -1914557,7 +1914547,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -1078.9785, y: 9.750198}
+  m_Offset: {x: -1026.706, y: 9.750198}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1914568,7 +1914558,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 868.1367, y: 321.0613}
+  m_Size: {x: 763.5922, y: 321.0613}
   m_EdgeRadius: 0
 --- !u!114 &1918000497
 MonoBehaviour:
@@ -1914577,12 +1914567,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1918000494}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f7fc11dbed626cc45b983038172ce296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  RenderObj: {fileID: 549428799}
+  group: {fileID: 647674342}
 --- !u!1 &1918657936
 GameObject:
   m_ObjectHideFlags: 0
@@ -2292507,7 +2292497,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -107.19275, y: 3.1358986}
+  m_Offset: {x: -18.739014, y: -11.536499}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -2292518,7 +2292508,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1197.429, y: 229.54987}
+  m_Size: {x: 1380.5664, y: 296.41553}
   m_EdgeRadius: 0
 --- !u!114 &2017078340
 MonoBehaviour:
@@ -2292532,7 +2292522,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7fc11dbed626cc45b983038172ce296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  RenderObj: {fileID: 192693601}
+  group: {fileID: 192693601}
 --- !u!1 &2019528817
 GameObject:
   m_ObjectHideFlags: 0

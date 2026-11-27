@@ -1,113 +1,40 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class CullAreaOrRender : MonoBehaviour
 {
+    [SerializeField] private GameObject group;
+    private Transform[] children;
+    private bool visible = true;
 
-
-
-    public GameObject RenderObj;
-
-
-    private GameObject[] CullList;
-
-    private GameObject[] RenderList;
-
-    private bool Rendering;
-    private bool Culled;
-
-
-    // Update is called once per frame
-
+    private void Awake()
+    {
+        children = new Transform[group.transform.childCount];
+        for (int i = 0; i < children.Length; i++)
+            children[i] = group.transform.GetChild(i);
+    }
 
     private void Start()
     {
-
-        CullList = new GameObject[RenderObj.transform.childCount];
-
-        for (int i = 0; i < RenderObj.transform.childCount; i++)
-        {
-            CullList[i] = RenderObj.transform.GetChild(i).gameObject;
-        }
-
-
-
-        RenderList = new GameObject[RenderObj.transform.childCount];
-
-        for (int i = 0; i < RenderObj.transform.childCount; i++)
-        {
-            RenderList[i] = RenderObj.transform.GetChild(i).gameObject;
-        }
-
-        Culling();
-
+        var col = GetComponent<BoxCollider2D>();
+        bool playerInside = Physics2D.OverlapBox(col.bounds.center, col.bounds.size, 0f)
+            is Collider2D hit && hit.CompareTag("Player");
+        SetVisible(playerInside);
     }
 
-
-
-
-
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        
-        if (collision.CompareTag("Player"))
-        {
-            if(!Rendering || Culled)
-            {
-                Render();
-            }
-        }
+        if (other.CompareTag("Player")) SetVisible(true);
     }
 
-    private void OnTriggerExit2D(Collider2D collision)
+    private void OnTriggerExit2D(Collider2D other)
     {
-        if (collision.CompareTag("Player"))
-        {
-            if (Rendering || !Culled)
-            {
-                Culling();
-            }
-        }
+        if (other.CompareTag("Player")) SetVisible(false);
     }
 
-
-
-    private void Culling()
+    private void SetVisible(bool on)
     {
-        Culled = true;
-
-        if (CullList.Length > 0)
-        {
-            foreach (GameObject obj in CullList)
-            {
-                obj.gameObject.SetActive(false);
-            }
-        }
-        else
-        {
-            RenderObj.gameObject.SetActive(false);
-        }
-        
+        if (on == visible) return; 
+        visible = on;
+        foreach (var t in children) t.gameObject.SetActive(on);
     }
-
-    private void Render()
-    {
-        Rendering = true;
-
-        if (RenderList.Length > 0)
-        {
-            foreach (GameObject obj in RenderList)
-            {
-                obj.gameObject.SetActive(true);
-            }
-        }
-        else
-        {
-            RenderObj.gameObject.SetActive(false);
-        }
-
-    }
-
-
 }

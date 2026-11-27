@@ -32,7 +32,7 @@ public class StickCloseUpSuk : MonoBehaviour
     public AudioClip[] PunchMiss;
     public AudioClip[] PunchHit;
     public AudioClip StaminaOut;
-    private bool inPunchVoidAnim;
+    public bool inPunchVoidAnim;
     public LayerMask WhatsTheBookLayer;
     public float RayDistance;
     public AudioSource PunchAudioP;
@@ -334,7 +334,12 @@ public class StickCloseUpSuk : MonoBehaviour
     {
         InPunch = false;
     }
+    public bool ExtraAnimKeyForStuffIDk;
 
+    public void ExtraAnimBOOOOOOOOOLLLL()
+    {
+        ExtraAnimKeyForStuffIDk = true;
+    }
     private bool CheckIfGrounded()
     {
 
@@ -376,18 +381,38 @@ public class StickCloseUpSuk : MonoBehaviour
 
     }
 
+    public bool FinisherKicky;
+    public bool QuitScriptAfterFInisher;
+    public void KickFinisher()
+    {
+        FinisherKicky = true;
+        if(QuitScriptAfterFInisher)
+        {
+            this.enabled = false;
+        }
+    }
+
+
     public int punchIndex;
     public void Punch()
     {
         // put stuff for prediticing enemy
 
-        if (Grounded)
+        if (Grounded && !FinisherKickNeeded)
         {
             PunchAnim();
+        }
+        if (FinisherKickNeeded) 
+        {
+            StickAnim.CrossFade("KickFinisherVer", 0, 0);
+            FinisherKickNeeded = false;
         }
 
 
     }
+
+    public bool FinisherKickNeeded;
+
     public float RumbleA;
     public void Move()
     {

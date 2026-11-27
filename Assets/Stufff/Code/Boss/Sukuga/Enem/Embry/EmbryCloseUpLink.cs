@@ -22,7 +22,7 @@ public class EmbryCloseUpLink : MonoBehaviour
     public Transform EnemyDMG_FX_POS;
     public Transform PLayerDMG_FX_;
     public AudioClip Miss;
-
+    public int MaxPunches;
     public float Zoom;
     private float OG_CAMSIZE;
 
@@ -42,6 +42,7 @@ public class EmbryCloseUpLink : MonoBehaviour
     public float DisMove;
     public float MoveSpeed;
     public AudioSource FootSteps;
+    public AudioClip KickSmashPLayer;
 
     // Start is called before the first frame update
     void Start()
@@ -56,10 +57,59 @@ public class EmbryCloseUpLink : MonoBehaviour
         OG_CAMSIZE = CameraSukugaCuts.virtualCamera.m_Lens.FieldOfView;
     }
 
-
+    private bool FightFin;
+    public bool BroCooked;
     // Update is called once per frame
     void Update()
     {
+
+
+
+
+        if(Punches >= MaxPunches)
+        {
+            StickCloseUpSuk.QuitScriptAfterFInisher = true;
+
+            if ( !StickCloseUpSuk.IFrame && StickCloseUpSuk.DisEnemy <= StickCloseUpSuk.MinDisEnemy && Time.time >= IFram + IFramLast)
+            {
+                if (BroCooked)
+                {
+                    return;
+                }
+                FightFin = true;
+                StickCloseUpSuk.FinisherKickNeeded = true;
+                
+            }
+            if(StickCloseUpSuk.FinisherKickNeeded && StickCloseUpSuk.ExtraAnimKeyForStuffIDk)
+            {
+                if (BroCooked)
+                {
+                    return;
+                }
+                Debug.Log("Lowk Confuzzled");
+                Anim.SetBool("Confused", true);
+                Anim.CrossFade("Confused", 0, 0);
+            }
+            if(FightFin && StickCloseUpSuk.InPunch && StickCloseUpSuk.FinisherKickNeeded == true && StickCloseUpSuk.FinisherKicky && StickCloseUpSuk.DisEnemy <= StickCloseUpSuk.MinDisEnemy)
+            {
+                StickCloseUpSuk.Speed = 0;
+                StickCloseUpSuk.OGSpeed = 0;
+                if(BroCooked)
+                {
+                    return ;
+                }
+                IFramLast = Time.time;
+                AudioP.pitch = UnityEngine.Random.Range(0.9f, 1.3f);
+                Punches += 1;
+                AudioP.PlayOneShot(KickSmashPLayer);
+                Anim.CrossFade("Finished", 0, 0);
+                BroCooked = true;
+            }
+          
+           
+        }
+
+        if(FightFin) return;
         EmbrySukugaCut.HP = HP;
 
         if(StickCloseUpSuk.DisEnemy <= StickCloseUpSuk.MinDisEnemy && StickCloseUpSuk.Attack)
@@ -171,6 +221,7 @@ public class EmbryCloseUpLink : MonoBehaviour
 
     // public Transform HandPosStick;
     public float VelocityShakeCam;
+   
     public void PunchSFX()
     {
         if (!StickCloseUpSuk.IFrame && StickCloseUpSuk.DisEnemy <= StickCloseUpSuk.MinDisEnemy && Time.time >= IFram + IFramLast)

@@ -152,8 +152,10 @@ public class EmbrySukugaCut : MonoBehaviour
 
     public bool CloseUpFinished;
     public GameObject CloseUp;
+    public GameObject CloseUpInver;
     public GameObject LongShot;
     public Transform StickPosEndClose;
+    public Transform StickPosEndCloseIN;
     public CameraSukugaCuts CSC_1;
     public GameObject FlyStickCut;
     private IEnumerator CloseUpThing()
@@ -163,20 +165,21 @@ public class EmbrySukugaCut : MonoBehaviour
 
         if(transform.localScale.x > 0)
         {
-            CloseUp.transform.localScale = Vector3.one;
+            CloseUp.gameObject.SetActive(true);
+            StickManager.gameObject.transform.position = StickPosEndClose.transform.position;
+
         }
         else
         {
-            CloseUp.transform.localScale = new Vector3(-1,1,1);
-            FlyStickCut .transform.localScale = new Vector3(-1,1,1);
+            CloseUpInver.gameObject.SetActive(true);
+            StickManager.gameObject.transform.position = StickPosEndCloseIN.transform.position;
 
         }
 
-        CloseUp.gameObject.SetActive(true);
 
 
 
-        StickManager.gameObject.transform.position = StickPosEndClose.transform.position;
+       
 
         LongShot.gameObject.SetActive(false);
 
