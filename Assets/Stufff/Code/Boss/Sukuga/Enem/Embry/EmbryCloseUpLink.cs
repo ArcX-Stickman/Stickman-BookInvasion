@@ -217,6 +217,42 @@ public class EmbryCloseUpLink : MonoBehaviour
         yield break;
 
     }
+    public void PuntAttack()
+    {
+
+       
+        if ((StickCloseUpSuk.DisEnemy <= StickCloseUpSuk.MinDisEnemy && !StickCloseUpSuk.InBackflip && StickCloseUpSuk.Grounded))
+        {
+           
+            AudioP.PlayOneShot(SFX);
+            int kickk = 40;
+            StickCloseUpSuk.Health = Mathf.Max(StickCloseUpSuk.Health - kickk, 1);
+            ShakeCam(CamShake * 1.4f, true);
+            CameraSukugaCuts cameraSukugaCuts = CameraSukugaCuts;
+            if (cameraSukugaCuts != null)
+            {
+                /// cameraSukugaCuts.ZoomAnim(Zoom);
+                StartCoroutine(CameraSukugaCuts.Zoom(Zoom, true, GapForCamZoom, StickCloseUpSuk.transform, true));
+
+            }
+
+        }
+        else if (StickCloseUpSuk.DisEnemy <= StickCloseUpSuk.MinDisEnemy + 6 && !StickCloseUpSuk.InBackflip && !StickCloseUpSuk.Grounded && StickCloseUpSuk.StickAnim.GetBool("Jump"))
+        {
+
+            AudioP.PlayOneShot(Miss);
+            ShakeCam(CamShake * 2.3f, true);
+
+            CameraSukugaCuts cameraSukugaCuts = CameraSukugaCuts;
+            if (cameraSukugaCuts != null)
+            {
+                /// cameraSukugaCuts.ZoomAnim(Zoom);
+                StartCoroutine(CameraSukugaCuts.Zoom(Zoom, true, GapForCamZoom, StickCloseUpSuk.transform, true));
+
+            }
+
+        }
+    }
 
 
     // public Transform HandPosStick;

@@ -9436,7 +9436,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &445287908
 Transform:
   m_ObjectHideFlags: 0
@@ -24963,7 +24963,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1061806114
 Transform:
   m_ObjectHideFlags: 0
@@ -31482,11 +31482,11 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.01
-  far clip plane: 394
-  field of view: 66.18
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 60
   orthographic: 0
-  orthographic size: 18.6
+  orthographic size: 5
   m_Depth: 3.29
   m_CullingMask:
     serializedVersion: 2
@@ -31511,7 +31511,7 @@ Transform:
   m_GameObject: {fileID: 1348948667}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.5549927, y: -1.414978, z: -1.8177624}
+  m_LocalPosition: {x: 1061.69, y: -784.1233, z: -5.748762}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44100,7 +44100,7 @@ Transform:
   m_GameObject: {fileID: 2117915825}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 67.98012, y: -1048.9075, z: -10}
+  m_LocalPosition: {x: 43.019886, y: 17.67669, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
