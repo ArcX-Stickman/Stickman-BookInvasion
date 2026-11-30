@@ -34,6 +34,8 @@ public class EmbryCloseUpLink : MonoBehaviour
     // AI
     public bool FirstPhaseAI;
     public int Punches;
+    public float TimeForNoPunch;
+    public AudioClip StaggerSFX;
 
 
     //Movement stuff
@@ -43,6 +45,13 @@ public class EmbryCloseUpLink : MonoBehaviour
     public float MoveSpeed;
     public AudioSource FootSteps;
     public AudioClip KickSmashPLayer;
+    public Transform CamFinisher;
+    public Transform CamStaggerAnim;
+
+
+    public Transform EmbryHandPoint;
+    public Transform StickHandPoint;
+    public Vector3 MidPoint;
 
     // Start is called before the first frame update
     void Start()
@@ -60,13 +69,31 @@ public class EmbryCloseUpLink : MonoBehaviour
     private bool FightFin;
     public bool BroCooked;
     // Update is called once per frame
+    private bool IframeFinInitial;
     void Update()
     {
+        if(StickCloseUpSuk.In_IFrame)
+        {
+            if (IframeFinInitial)
+            {
+                return;
+            }
+            Anim.CrossFade("EmbryIFRAMESTILL",0,0);
+            IframeFinInitial = true;
+            return;
+        }
+        if (StickCloseUpSuk.HeavyPunchActive && !AlrDidPunchAnimCam)
+        {
+            Cam.Targ = CamStaggerAnim.transform;
+            AlrDidPunchAnimCam = true;
+        }
+        if (AlrDidPunchAnimCam && !StickCloseUpSuk.HeavyPunchActive && Punches < MaxPunches)
+        {
+            Cam.Targ = CamStaggerAnim.transform;
+            AlrDidPunchAnimCam = false;
+        }
 
-
-
-
-        if(Punches >= MaxPunches)
+        if (Punches >= MaxPunches)
         {
             StickCloseUpSuk.QuitScriptAfterFInisher = true;
 
@@ -80,14 +107,17 @@ public class EmbryCloseUpLink : MonoBehaviour
                 StickCloseUpSuk.FinisherKickNeeded = true;
                 
             }
-            if(StickCloseUpSuk.FinisherKickNeeded && StickCloseUpSuk.ExtraAnimKeyForStuffIDk)
+            if (StickCloseUpSuk.FinisherKickNeeded && StickCloseUpSuk.ExtraAnimKeyForStuffIDk && !confusedStarted)
             {
+                confusedStarted = true;
                 if (BroCooked)
                 {
                     return;
                 }
                 Debug.Log("Lowk Confuzzled");
                 Anim.SetBool("Confused", true);
+                Cam.Targ = CamFinisher.transform;
+
                 Anim.CrossFade("Confused", 0, 0);
             }
             if(FightFin && StickCloseUpSuk.InPunch && StickCloseUpSuk.FinisherKickNeeded == true && StickCloseUpSuk.FinisherKicky && StickCloseUpSuk.DisEnemy <= StickCloseUpSuk.MinDisEnemy)
@@ -99,25 +129,37 @@ public class EmbryCloseUpLink : MonoBehaviour
                     return ;
                 }
                 IFramLast = Time.time;
+
+                StartCoroutine(ShakeExgaerate(2, 1.2f));
+                //StartCoroutine(CameraSukugaCuts.Zoom(Zoom-2.5f, true, GapForCamZoom, StickCloseUpSuk.transform, true));
+
+
                 AudioP.pitch = UnityEngine.Random.Range(0.9f, 1.3f);
                 Punches += 1;
                 AudioP.PlayOneShot(KickSmashPLayer);
+                GameObject FX = Instantiate(ParryFX, EnemyDMG_FX_POS.position, Quaternion.identity);
+
                 Anim.CrossFade("Finished", 0, 0);
                 BroCooked = true;
             }
-          
+
            
+
+
         }
 
         if(FightFin) return;
         EmbrySukugaCut.HP = HP;
 
-        if(StickCloseUpSuk.DisEnemy <= StickCloseUpSuk.MinDisEnemy && StickCloseUpSuk.Attack)
+        if (!StickCloseUpSuk.Attack) hitThisSwing = false;
+
+        if (StickCloseUpSuk.DisEnemy <= StickCloseUpSuk.MinDisEnemy && StickCloseUpSuk.Attack && !hitThisSwing)
         {
+            hitThisSwing = true;
             PunchSFX();
         }
 
-        if(FirstPhaseAI)
+        if (FirstPhaseAI)
         {
             FirstPhase();
 
@@ -153,7 +195,10 @@ public class EmbryCloseUpLink : MonoBehaviour
 
         }
 
+        //MidPoint = (EmbryHandPoint.position + StickHandPoint.position) / 2f;
+
     }
+    private bool AlrDidPunchAnimCam;
     public float MaxTimeAFK;
     public void MoveTowardsStick()
     {
@@ -170,7 +215,7 @@ public class EmbryCloseUpLink : MonoBehaviour
         }
 
     }
-
+    private bool hitThisSwing;
     public float QuickDrawCD;
     private float LastQuickDraw;
 
@@ -258,6 +303,8 @@ public class EmbryCloseUpLink : MonoBehaviour
     // public Transform HandPosStick;
     public float VelocityShakeCam;
    
+    
+   
     public void PunchSFX()
     {
         if (!StickCloseUpSuk.IFrame && StickCloseUpSuk.DisEnemy <= StickCloseUpSuk.MinDisEnemy && Time.time >= IFram + IFramLast)
@@ -267,6 +314,11 @@ public class EmbryCloseUpLink : MonoBehaviour
             AudioP.pitch = UnityEngine.Random.Range(0.9f, 1.3f);
 
             Punches += 1;
+            if (Punches + 1 >= MaxPunches)
+            {
+                StickCloseUpSuk.NextShallBeHold();
+
+            }
             AudioClip rnd = StickCloseUpSuk.PunchHit[UnityEngine.Random.Range(0, StickCloseUpSuk.PunchHit.Length)];
             AudioP.PlayOneShot(rnd);
 
@@ -274,15 +326,38 @@ public class EmbryCloseUpLink : MonoBehaviour
 
             if (StickCloseUpSuk.Attack)
             {
-                HP -= 1;
-                Anim.SetTrigger("Hurt");
-                GameObject FX = Instantiate(EnemyDamageFX, EnemyDMG_FX_POS.position, Quaternion.identity);
+
+                if (Punches >= MaxPunches && StickCloseUpSuk.HeavyPunchActive)
+                {
+                    HP -= 1;
+                    GameObject FX1 = Instantiate(ParryFX, EnemyDMG_FX_POS.position, Quaternion.identity);
+                    AudioP.PlayOneShot(StaggerSFX);
+                    Anim.CrossFade("EmbryPunchStaggerBreak", 0, 0);
+                    StickCloseUpSuk.ClearHold();
+                    GameObject FX = Instantiate(EnemyDamageFX, EnemyDMG_FX_POS.position, Quaternion.identity);
+                    StickCloseUpSuk.CallNoCanPunch(TimeForNoPunch);
+
+                    //StartCoroutine(CameraSukugaCuts.Zoom(45, true, GapForCamZoom * 1.2f, GetComponent<CinemachineImpulseSource>(), CamShake));
+                    AudioP.PlayOneShot(StaggerSFX);
+
+                    StartCoroutine(ShakeExgaerate(3, 1.2f));
+                    Cam.Targ = Cam.OGTarg.transform;
 
 
-                StartCoroutine(CameraSukugaCuts.Zoom(45, true, GapForCamZoom * 1.2f, GetComponent<CinemachineImpulseSource>(), CamShake));
+                }
+                else
+                {
+                    HP -= 1;
+                    Anim.SetTrigger("Hurt");
+                    GameObject FX = Instantiate(EnemyDamageFX, EnemyDMG_FX_POS.position, Quaternion.identity);
 
+
+                    StartCoroutine(CameraSukugaCuts.Zoom(45, true, GapForCamZoom * 1.2f, GetComponent<CinemachineImpulseSource>(), CamShake));
+
+
+                    ShakeCam(CamShake);
+                }
                 
-                ShakeCam(CamShake);
 
             }
 
@@ -294,11 +369,30 @@ public class EmbryCloseUpLink : MonoBehaviour
 
     }
 
+    public IEnumerator ShakeExgaerate(float time, float intnsity)
+    {
+    
+        float curTi = 0;
+        while (curTi <= time)
+        {
+            curTi += 1;
+            ShakeCam(CamShake * intnsity);
+            yield return new WaitForSecondsRealtime(0.001f);
+            yield return null;
+        }
+        yield break;
+    }
+
+    private bool confusedStarted;
     public AnimationClip[] AnimCLipsHurtStick;
 
     public void StickHurtAnimPLay(int i)
     {
-        if(StickCloseUpSuk.DisEnemy <= StickCloseUpSuk.MinDisEnemy && !StickCloseUpSuk.InBackflip && StickCloseUpSuk.Grounded)
+        if (CheckForParry())
+        {
+            return;
+        }
+        if(StickCloseUpSuk.DisEnemy <= StickCloseUpSuk.MinDisEnemy && !StickCloseUpSuk.InBackflip && StickCloseUpSuk.Grounded && !CheckForParry())
         {
             GameObject FX = Instantiate(PlayerDamageFX, PLayerDMG_FX_.transform.position, Quaternion.identity);
 
@@ -312,10 +406,38 @@ public class EmbryCloseUpLink : MonoBehaviour
 
     
     public float GapForCamZoom;
+    public AudioClip ParrySFX;
+    public GameObject ParryFX;
+    public Transform HandPointMidPoint;
+    public void Parried()
+    {
+        // yo thats so coool
+        Debug.Log("He parried!!!");
+        StickCloseUpSuk.Stamina += 5.7f; // idk i though this number looked cool
+        StickCloseUpSuk.Health += 4.5f;
+
+        GameObject FX = Instantiate(ParryFX, EnemyDMG_FX_POS.position, Quaternion.identity);
+
+        AudioP.PlayOneShot(ParrySFX);
+        TimeScale_MOD Mod = FindAnyObjectByType<TimeScale_MOD>();
+        ShakeCam(CamShake);
+        Mod.SloMO(1,0.2f);
+        //Punches += 2;
+        return;
+
+
+    }
+
     public void Attack(float DMG)
     {
+       
         if((StickCloseUpSuk.DisEnemy <= StickCloseUpSuk.MinDisEnemy && !StickCloseUpSuk.InBackflip  && StickCloseUpSuk.Grounded))
         {
+            if (CheckForParry())
+            {
+                Parried();
+                return;
+            }
             AudioP.PlayOneShot(SFX);
             StickCloseUpSuk.Health -= DMG;
             ShakeCam(CamShake * 1.4f, true);
@@ -347,9 +469,15 @@ public class EmbryCloseUpLink : MonoBehaviour
 
     public void Attack_HURT(string name)
     {
+        // exact frame in animation when attack hits
+        if (CheckForParry())
+        {
+            Parried();
+            return;
+        }
 
         // make sure its liteeraly same frame as dmg frame
-        if ((StickCloseUpSuk.DisEnemy <= StickCloseUpSuk.MinDisEnemy && !StickCloseUpSuk.InBackflip))
+        if ((StickCloseUpSuk.DisEnemy <= StickCloseUpSuk.MinDisEnemy && !StickCloseUpSuk.InBackflip) && !CheckForParry())
         {
             StickCloseUpSuk.StickAnim.CrossFade(name, 0, 0);
 
@@ -397,7 +525,13 @@ public class EmbryCloseUpLink : MonoBehaviour
     }
 
 
-  
+    private float parryWindow = 0.2f;
+
+    public bool CheckForParry()
+    {
+        float sincePress = Time.time - StickCloseUpSuk.LastPunchTimePressed;
+        return sincePress <= parryWindow && !StickCloseUpSuk.isSpamming && DisMove <= 82.47009f; /// got this numebr from copy paste in game
+    }
 
 
     public CameraSukugaCuts Cam;

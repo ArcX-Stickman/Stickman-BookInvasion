@@ -6,12 +6,7 @@ using UnityEngine.UI;
 
 public class StickCloseUpSuk : MonoBehaviour
 {
-
-
-
-
-
-    [Header("vars")]
+   [Header("vars")]
     public StickCinematicVer_BossFight StickSUK_OG;
     public Rigidbody2D rb;
     public float Speed;
@@ -83,6 +78,13 @@ public class StickCloseUpSuk : MonoBehaviour
 
     public bool AnimForBackflipKey; // make anim forced backflip when back when animation plays after duck thats when player backflips
 
+
+    // I frame stuff
+    public GameObject IFrameBG;
+    public bool In_IFrame;
+    public GameObject IFrameVideo;
+
+
     void Start()
     {
         OGSpeed = Speed;
@@ -101,10 +103,26 @@ public class StickCloseUpSuk : MonoBehaviour
 
 
 
-        StickAnim.CrossFade("StickFarPunchFirstHeavy", 0, 0);
+       
+
+    }
+    public void NOMoreIFrame()
+    {
+        In_IFrame = false;
+    }
+    public void IFrameManageBG()
+    {
+        //IFrameBG.gameObject.SetActive(true);
+        In_IFrame = true;
+
 
     }
 
+    public void TurnOnIFrameVideo()
+    {
+        In_IFrame = true;
+        IFrameVideo.gameObject.SetActive(true );
+    }
 
     private void OnEnable()
     {
@@ -224,6 +242,10 @@ public class StickCloseUpSuk : MonoBehaviour
         yield break;
     }
 
+    public float TimePressedPunch;
+    public float TimeExpectedNextPunch;
+    public float LastPunchTimePressed;
+    public bool isSpamming;
     public void InputManager()
     {
         if (Input.GetKeyDown(KeyCode.Space) && CanJump && Grounded && CheckIfGrounded())
@@ -236,8 +258,18 @@ public class StickCloseUpSuk : MonoBehaviour
 
         if (Input.GetButtonDown("Fire2") && Time.time >= MeleeCD + LastMelee)
         {
-
+            float SpamChecker = Time.time;
+            if(SpamChecker < TimeExpectedNextPunch)
+            {
+                isSpamming = true;
+            }
+            else
+            {
+                isSpamming = false;
+            }
             LastMelee = Time.time;
+            LastPunchTimePressed = Time.time;
+            TimeExpectedNextPunch = LastPunchTimePressed + 0.5f; // i do this to check spam detecgtion
             if (!StickAnim.GetBool("Spam"))
             {
                 Punch();
@@ -247,6 +279,12 @@ public class StickCloseUpSuk : MonoBehaviour
             {
                 Spammer();
             }
+        }
+        else if (Input.GetButtonDown("Fire2"))
+        {
+            LastPunchTimePressed = Time.time;
+            TimeExpectedNextPunch = Time.time + MeleeCD;
+
         }
 
         if (Input.GetKeyDown(KeyCode.Q) && Grounded && !InBackflip && Stamina >= 8 || Input.GetKeyDown(KeyCode.Q) && !Grounded && !InBackflip && Stamina >= 8)
@@ -265,9 +303,21 @@ public class StickCloseUpSuk : MonoBehaviour
         }
     }
 
+    public bool HeldPunchATKBool;
+
+    public void HeldBOOlTRue_ANIMBOOL()
+    {
+        HeldPunchATKBool = true;
+    }
+
     private void Spammer()
     {
 
+        if (HoldPunchFromShallBeHoldWhatIsthisNAMEEEE || FinisherKickNeeded)
+        {
+            Punch();
+            return;
+        }
         if (StaminaSlider.gameObject.activeSelf)
         {
             StaminaSlider.gameObject.SetActive(false);
@@ -397,7 +447,7 @@ public class StickCloseUpSuk : MonoBehaviour
     public void Punch()
     {
         // put stuff for prediticing enemy
-
+      
         if (Grounded && !FinisherKickNeeded)
         {
             PunchAnim();
@@ -565,9 +615,18 @@ public class StickCloseUpSuk : MonoBehaviour
         }
 
 
-        if (Grounded && !KickAnim && Stamina > MinStaminaForMelee + 0.2f) // 0.2f isjust a lil balance thing
+        if (HoldPunchFromShallBeHoldWhatIsthisNAMEEEE && Grounded && Stamina >= MinStaminaForMelee)
         {
+            Debug.Log("yup Namee");
+            StickAnim.CrossFade("PunchHoldWithAtkBool_STICK_SUK", 0, 0);
+            PunchA = true;
+            HeavyPunchActive = true;
+            inPunchVoidAnim = false;
+            return;
+        }
 
+        if (Grounded && !KickAnim && Stamina >= MinStaminaForMelee)
+        {
             switch (punchIndex)
             {
 
@@ -584,14 +643,15 @@ public class StickCloseUpSuk : MonoBehaviour
                     break;
 
                 case 2:
-                    StickAnim.CrossFade("Kick", 0, 0);
-                    KickA = true;
+                    StickAnim.CrossFade("Punch", 0, 0);
+                    PunchA = true;
                     break;
                 default:
                     StickAnim.CrossFade("Punch", 0, 0);
                     PunchA = true;
                     break;
             }
+
         }
         else if (Stamina < MinStaminaForMelee)
         {
@@ -619,7 +679,7 @@ public class StickCloseUpSuk : MonoBehaviour
         Stamina -= MinStaminaForMelee;
     }
 
-
+    public bool HeavyPunchActive;
     private void PunchMiss_SFX()
     {
         AudioClip rnd = PunchMiss[UnityEngine.Random.Range(0, PunchMiss.Length)];
@@ -689,6 +749,7 @@ public class StickCloseUpSuk : MonoBehaviour
         {
             PunchA = false;
             KickA = false;
+            HeavyPunchActive = false;
         }
     }
 
@@ -712,6 +773,20 @@ public class StickCloseUpSuk : MonoBehaviour
     }
 
     public bool InBackflip;
+    private bool HoldPunchFromShallBeHoldWhatIsthisNAMEEEE;
+    public void NextShallBeHold()
+    {
+        // basically a hold punch animtion used for staggers
+        HoldPunchFromShallBeHoldWhatIsthisNAMEEEE = true;
+        
+
+    }
+
+    public void ClearHold()
+    {
+        HoldPunchFromShallBeHoldWhatIsthisNAMEEEE = false;
+    }
+
     public IEnumerator Backflip()
     {
 
@@ -984,6 +1059,24 @@ public class StickCloseUpSuk : MonoBehaviour
     private float DistanceFromSum(Transform p)
     {
         return Vector3.Distance(transform.position, p.position);
+    }
+    private float noPunchUntil;
+    public void CallNoCanPunch(float tim)
+    {
+        noPunchUntil = Mathf.Max(noPunchUntil, Time.time + tim);
+    }
+    public IEnumerator NoCanPunch(float time)
+    {
+        float tempCD = MeleeCD;
+        float currTime = 0;
+        while (currTime < time)
+        {
+            MeleeCD = int.MaxValue;
+            currTime += Time.deltaTime;
+            yield return null;
+        }
+        MeleeCD = tempCD;
+        yield break;
     }
 
 }
