@@ -25,6 +25,7 @@ public class StickCinematicUniversal : MonoBehaviour
     [ReadOnly] public float LastMeleeCD;
     public int PunchIndex;
     public bool inAttack;
+    [ReadOnly] public float PressedPunch;
     public float DMG;
 
     [Header("Combat Moveset")]
@@ -116,6 +117,7 @@ public class StickCinematicUniversal : MonoBehaviour
         }
         if (Input.GetButtonDown("Fire2"))
         {
+            PressedPunch = Time.time;
             MeleeAttack();
         }
     }

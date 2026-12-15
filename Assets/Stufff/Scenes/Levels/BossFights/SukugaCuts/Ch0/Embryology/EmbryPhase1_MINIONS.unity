@@ -872,6 +872,88 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &835665452
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 835665454}
+  - component: {fileID: 835665453}
+  m_Layer: 0
+  m_Name: Light 2D
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &835665453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 835665452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ComponentVersion: 1
+  m_LightType: 4
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.5
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Intensity: 0.56
+  m_LightVolumeIntensity: 1
+  m_LightVolumeIntensityEnabled: 0
+  m_ApplyToSortingLayers: d132ca20833ddb647f42a69411a8eb1733488c529df1a78b3b17efff0000000015a98714a14ef06e07c65813571b71c323f59f62a7d0f91abb238d17af92d4d693a06bfd
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowIntensityEnabled: 0
+  m_ShadowIntensity: 0.75
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 1
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+--- !u!4 &835665454
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 835665452}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 148.60458, y: 27.575144, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &883149203 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 647475818741801136, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
@@ -974,7 +1056,7 @@ MonoBehaviour:
   rb: {fileID: 883149207}
   Grounded: 0
   Distance: 0
-  MinDis: 125.2
+  MinDis: 136
   PlayerPos: {fileID: 979434970}
   anim: {fileID: 883149204}
   DeadAnim: Ded
@@ -989,7 +1071,7 @@ MonoBehaviour:
   ParryType: 0
   ParryWindow: 0
   ParryDecay: 0
-  ParryTime: 0.8
+  ParryTime: 0.29
   inDodge: 0
   JumpType: 0
   JumpHeight: 108.5
@@ -1028,10 +1110,13 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 45b68a2bffc93214694dac89c175367f, type: 3}
   AudioMixer: {fileID: 436594973}
   ParrySFX: {fileID: 8300000, guid: b08c7503e1cfd2348860447d5073e8cc, type: 3}
+  HoldAnim: 0
   inAttack: 0
   Parried: 0
+  ParryTimeFreeze: 1.12
   CheckAfterTimes_GuardAI: 3
   PlayerPunchTimesList: []
+  Opening: 0
 --- !u!82 &883149209
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1251,7 +1336,7 @@ Transform:
   m_GameObject: {fileID: 968636548}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 13.8, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1274,13 +1359,13 @@ MonoBehaviour:
   - m_Script
   m_LockStageInInspector: 
   m_StreamingVersion: 20170927
-  m_Priority: 10
+  m_Priority: 15
   m_StandbyUpdate: 2
   m_LookAt: {fileID: 0}
   m_Follow: {fileID: 0}
   m_Lens:
     FieldOfView: 60
-    OrthographicSize: 143.81192
+    OrthographicSize: 127.95
     NearClipPlane: -1681
     FarClipPlane: 3859.6
     Dutch: 0
@@ -1732,6 +1817,7 @@ MonoBehaviour:
   LastMeleeCD: -0.72
   PunchIndex: 0
   inAttack: 0
+  PressedPunch: 0
   DMG: 1
   RequestUpPunch: 0
   MeleeAttacks: []
@@ -2313,7 +2399,7 @@ Camera:
   far clip plane: 3859.6
   field of view: 60
   orthographic: 1
-  orthographic size: 143.81192
+  orthographic size: 127.95
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -2338,7 +2424,7 @@ Transform:
   m_GameObject: {fileID: 1152438213}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 13.799995, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3047,6 +3133,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: -0.4861927
       objectReference: {fileID: 0}
+    - target: {fileID: 4996354854244721981, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
     - target: {fileID: 5802938161548145216, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
       propertyPath: anim
       value: 
@@ -3147,3 +3237,4 @@ SceneRoots:
   - {fileID: 1473632903}
   - {fileID: 957104985}
   - {fileID: 3268892091235822325}
+  - {fileID: 835665454}
