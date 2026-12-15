@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Collections;
 using UnityEngine;
 
 public class StickCinematicUniversal : MonoBehaviour
@@ -21,7 +22,7 @@ public class StickCinematicUniversal : MonoBehaviour
     [Header("Combat Values")]
 
     public float MeleeCD;
-    [SerializeField] private float LastMeleeCD;
+    [ReadOnly] public float LastMeleeCD;
     public int PunchIndex;
     public bool inAttack;
     public float DMG;

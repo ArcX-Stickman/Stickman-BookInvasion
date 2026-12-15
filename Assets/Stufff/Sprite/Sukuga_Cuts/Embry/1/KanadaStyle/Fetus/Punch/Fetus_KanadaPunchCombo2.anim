@@ -24,13 +24,13 @@ AnimationClip:
       value: {fileID: 21300000, guid: 31273a2c6497d124f8e681a7df0c547b, type: 3}
     - time: 0.16666667
       value: {fileID: 21300000, guid: b444fe96d3f6f5243b89b4a0de1c7084, type: 3}
-    - time: 0.5833333
+    - time: 0.33333334
       value: {fileID: 21300000, guid: ac8f5609b7a9ab247a3b60e1e84b7b5e, type: 3}
-    - time: 0.75
+    - time: 0.5
+      value: {fileID: 21300000, guid: 69b3c5cdb565b1449aa9cd468114a380, type: 3}
+    - time: 0.5833333
       value: {fileID: 21300000, guid: 69b3c5cdb565b1449aa9cd468114a380, type: 3}
     - time: 0.8333333
-      value: {fileID: 21300000, guid: 69b3c5cdb565b1449aa9cd468114a380, type: 3}
-    - time: 1.0833334
       value: {fileID: 21300000, guid: 69b3c5cdb565b1449aa9cd468114a380, type: 3}
     attribute: m_Sprite
     path: Fetus
@@ -65,7 +65,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1.1666667
+    m_StopTime: 0.9166666
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -86,7 +86,14 @@ AnimationClip:
   m_HasMotionFloatCurves: 0
   m_Events:
   - time: 0
-    functionName: InAttack
+    functionName: NoAttack
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0.25
+    functionName: AudioPlayPunchWhoosh
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
@@ -99,28 +106,28 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.5
-    functionName: AudioPlayPunchWhoosh
+  - time: 0.41666666
+    functionName: InAttack
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.6666667
+  - time: 0.5
     functionName: DamagePlayer
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 12
     intParameter: 0
     messageOptions: 0
-  - time: 0.8333333
+  - time: 0.5833333
     functionName: NoAttack
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 1.0833334
+  - time: 0.8333333
     functionName: NoAttack
     data: 
     objectReferenceParameter: {fileID: 0}

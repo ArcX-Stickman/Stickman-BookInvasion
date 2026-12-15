@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.Rendering;
 
 public class UniversalEnemyScript : MonoBehaviour
 {
@@ -59,7 +60,7 @@ public class UniversalEnemyScript : MonoBehaviour
     public float LastGrounded;
     public float Buffer;
     public int RNG;
-    private float IFram = 1;
+    private float IFram = 2f;
     private float LastIFrame;
 
     [SerializeField] private float LastJump;
@@ -69,6 +70,7 @@ public class UniversalEnemyScript : MonoBehaviour
     public int RNG_Decrease;
     public StickMath Math;
     public bool RbVelocityMinusFix;
+    public bool GuardBased;
 
     [Header("Audiuo")]
     public AudioSource AudioP_Alt;
@@ -95,13 +97,18 @@ public class UniversalEnemyScript : MonoBehaviour
         AttackManager();
         Movement();
         ParryManager();
+        if (GuardBased)
+        {
+
+            GuardBasedAI();
+        }
 
 
     }
 
     public void AttackManager()
     {
-        if(Time.time >= MeleeCD + LastMelee && PlayerDetector.CollisionCheck("Player"))
+        if (Time.time >= MeleeCD + LastMelee && PlayerDetector.CollisionCheck("Player") && Stick.StickAnim.speed > 0)
         {
             LastMelee = Time.time;
             MeleeAttack();
@@ -128,23 +135,30 @@ public class UniversalEnemyScript : MonoBehaviour
 
     public void InAttack()
     {
+        if (Stick.StickAnim.speed < 0)
+        {
+            Stick.StickAnim.speed = 1;
+        }
         inAttack = true;
     }
 
     public void NoAttack()
     {
+        if (Stick.StickAnim.speed < 0)
+        {
+            Stick.StickAnim.speed = 1;
+        }
+
         inAttack = false;
     }
 
     public void DamagePlayer(float DMG)
     {
-        if (PlayerDetector.CollisionCheck("Player") && !Stick.inBackflip && Stick.Grounded)
+        if (PlayerDetector.CollisionCheck("Player") && !Stick.inBackflip && Stick.Grounded && !Parried)
         {
             Stick.Health -= DMG;
             AnimationClip anim = Stick.HurtAnims[UnityEngine.Random.Range(0, Stick.HurtAnims.Length)];
             Stick.StickAnim.CrossFade(anim.name, 0, 0);
-
-
         }
     }
 
@@ -176,43 +190,85 @@ public class UniversalEnemyScript : MonoBehaviour
 
     public void HealthManager()
     {
-        if(Health <= 0)
+        if (Health <= 0)
         {
             anim.CrossFade(DeadAnim, 0, 0);
 
         }
-        
-        
+
+
     }
     public void DodgeManager()
     {
-        
-        if (Stick.inAttack && Stick.PunchNorHitBox.CollisionCheck("Book") )
+        if (Time.time >= LastJump + JumpCD && RNG_Generator() && !Parried && !inAttack && ParryWindow <= 0.001 && PlayerDetector.CollisionCheck("Player") && Stick.inAttack)
         {
-            if (Time.time >= LastJump + JumpCD && RNG_Generator())
+            LastIFrame = Time.time;
+            Jump();
+            LastJump = Time.time;
+            if (RNG_Decrease > 0)
             {
+                RNG -= RNG_Decrease;
+
+            }
+
+        }
+        if (Stick.inAttack && Stick.PunchNorHitBox.CollisionCheck("Book"))
+        {
+            if (Time.time >= LastJump + JumpCD && RNG_Generator() && !Parried && !inAttack && ParryWindow <= 0.001 && Stick.StickAnim.speed > 0)
+            {
+                LastIFrame = Time.time;
                 Jump();
                 LastJump = Time.time;
                 if (RNG_Decrease > 0)
                 {
                     RNG -= RNG_Decrease;
-                   
+
                 }
 
             }
+            else if (Time.time >= MeleeCD + LastMelee && PlayerDetector.CollisionCheck("Player"))
+            {
+                // Debug.Log("tried parry");
+                LastIFrame = Time.time;
+                MeleeAttack();
+                LastMelee = Time.time;
+            }
             else if (!inDodge && Grounded && IFram + LastIFrame <= Time.time)
             {
-                LastIFrame = Time.time;
-                Health -= Stick.DMG;
+                if (Time.time >= MeleeCD + LastMelee && PlayerDetector.CollisionCheck("Player") && Stick.StickAnim.speed < 0)
+                {
+                    LastIFrame = Time.time;
+                    MeleeAttack();
+                    LastMelee = Time.time;
+                }
+                else if (!inAttack && !Parried && CanBeHit() && Stick.StickAnim.speed < 0 && PlayerHitCorrectly(Time.time) && !GuardBased)
+                {
+                    LastIFrame = Time.time;
+                    Health -= Stick.DMG;
+                    Debug.Log("Damage here");
+                }
+
 
 
             }
 
 
         }
-        
+
 
     }
+
+    public bool PlayerHitCorrectly(float Time)
+    {
+        float Fin = Mathf.Abs(Time - Stick.LastMeleeCD);
+        Debug.Log("FIN : " + Fin);
+        if (Fin <= 0.5f)
+        {
+            return true;
+        }
+        return false;
+    }
+
     public void InDodge()
     {
         inDodge = true;
@@ -223,32 +279,56 @@ public class UniversalEnemyScript : MonoBehaviour
     }
     public void ParryWindowAnim()
     {
+        LastParryWindow = Time.time;
         ParryWindow = ParryTime;
+    }
+    public bool Parried;
+    private float LastParryWindow;
+
+    public bool CanBeHit()
+    {
+        if (inDodge || Time.time < LastIFrame + IFram || Parried)
+        {
+            return false;
+        }
+        return true;
     }
     public void ParryManager()
     {
-        if(ParryWindow > 0)
+        if(Stick.StickAnim.speed <= 0)
+        {
+            LastIFrame = Time.time; // prevents a spam boolean
+        }
+        if (ParryWindow > 0)
         {
             ParryWindow -= Time.deltaTime;
-            if(Stick.inAttack && Stick.PunchNorHitBox.CollisionCheck(Stick.PunchNorHitBox.Tag) && Time.time >= LastIFrame + IFram)
+            if (Stick.inAttack && Stick.PunchNorHitBox.CollisionCheck(Stick.PunchNorHitBox.Tag) && Time.time >= LastIFrame + IFram)
             {
                 LastIFrame = Time.time;
                 Debug.Log("Parried");
                 AudioMixer.PlayAudio(AudioP, ParrySFX);
+                Stick.StickAnim.speed = 0;
+                Stick.inAttack = false;
+                Parried = true;
+                LastJump = Time.time;
             }
         }
-        else if(ParryWindow < 0)
+        else if (ParryWindow < 0)
         {
             ParryWindow = 0;
+            Parried = false;
+            Stick.StickAnim.speed = 1;
+
+
         }
     }
 
     public void Jump()
     {
-        if (!Grounded || inDodge) return;   
+        if (!Grounded || inDodge || inAttack) return;
         lastJumpTime = Time.time;
         inDodge = true;
-        Grounded = false;                  
+        Grounded = false;
         anim.SetBool(JumpDodge, true);
         rb.velocity = new Vector2(rb.velocity.x, JumpSpeed);
         rb.AddForce(Vector2.up * JumpHeight, ForceMode2D.Impulse);
@@ -256,16 +336,17 @@ public class UniversalEnemyScript : MonoBehaviour
 
     public void Movement()
     {
-        Grounded =  Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, GroundWhat) && !inDodge;
+        Grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, GroundWhat) && !inDodge;
 
         if (inDodge || inAttack) return;
         Distance = (Math.DistanceCalc(transform.position, PlayerPos.position));
         anim.SetBool("Move", (Distance > MinDis));
         if (Distance > MinDis)
         {
-           Vector3 temp =  Math.MovePositionToTarget(transform.position, PlayerPos.position, Speed, rb);
+            Vector3 Playertemp = new Vector3(PlayerPos.position.x, transform.position.y, transform.position.z);
+            Vector3 temp = Math.MovePositionToTarget(transform.position, Playertemp, Speed, rb);
             Vector2 finalV = new Vector2(temp.x, rb.velocity.y);
-           rb.velocity = finalV;
+            rb.velocity = finalV;
             // grrrrrr
         }
     }
@@ -274,12 +355,12 @@ public class UniversalEnemyScript : MonoBehaviour
     public bool RNG_Generator()
     {
         int RandomNum = UnityEngine.Random.Range(0, 100);
-       // Debug.Log(RandomNum + "nummm");
+        // Debug.Log(RandomNum + "nummm");
         if (RandomNum <= RNG)
         {
             return true;
         }
-       
+
         return false;
     }
 
@@ -289,25 +370,85 @@ public class UniversalEnemyScript : MonoBehaviour
         Gizmos.color = Grounded ? Color.green : Color.red;
         Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
     }
+    public int CheckAfterTimes_GuardAI;
+    [SerializeField] private List<float> PlayerPunchTimesList;
+    private float Tick = 0.5f;
+    private float LastBuffer;
+    public void GuardBasedAI()
+    {
+        if (!PlayerDetector.CollisionCheck("Player") || Stick.StickAnim.speed <= 0) return;
 
-    //private void OnCollisionEnter2D(Collision2D collision)
-    //{
-    //    if (collision.gameObject.CompareTag("Ground"))
-    //    {
-    //        groundContacts++;
-    //        LastGrounded = Time.time;
-    //        Grounded = true;
-    //    }
-    //}
+        if (Stick.PunchNorHitBox.CollisionCheck("Book") && !inAttack && !inDodge && Stick.inAttack && !Parried && PlayerHitCorrectly(Time.time))
+        {
+            Debug.Log("Jus u twin");
+            Health = 0; // if and only if the enemy is vunerable he can be damage
+        }
+        else
+        {
+            Health = int.MaxValue;
 
-    //private void OnCollisionExit2D(Collision2D collision)
-    //{
-    //    if (collision.gameObject.CompareTag("Ground"))
-    //    {
-    //        groundContacts = Mathf.Max(0, groundContacts - 1);
-    //        Grounded = groundContacts > 0;
-    //    }
-    //}
+        }
 
+        if (Stick.inAttack && Tick + LastBuffer <= Time.time)
+        {
+            LastBuffer = Time.time;
+            float timey = Mathf.Abs(Stick.LastMeleeCD - LastParryWindow);
+            PlayerPunchTimesList.Add(timey);
+        }
+        if (PlayerPunchTimesList.Count > CheckAfterTimes_GuardAI && PlayerHitCorrectly(Time.time) && Stick.PunchNorHitBox.CollisionCheck("Book") && Stick.StickAnim.speed > 0 && !Parried && !inAttack && !inDodge)
+        {
+            if (GuardBasedAIDefeated())
+            {
+                Health = 0;
+            }
+        }
+
+    }
+
+    public bool GuardBasedAIDefeated()
+    {
+        float sum = 0;
+        foreach (var item in PlayerPunchTimesList)
+        {
+            if (item <= ParryTime + 0.5f)
+            {
+                sum++;
+            }
+
+        }
+        if (sum / PlayerPunchTimesList.Count > 0.80)
+        {
+            return true;
+        }
+        return false;
+
+        Debug.Log("yo sum " + sum);
+        if (sum <= ParryTime + 0.5f)
+        {
+            return true;
+        }
+        PlayerPunchTimesList.Clear();
+
+
+        //private void OnCollisionEnter2D(Collision2D collision)
+        //{
+        //    if (collision.gameObject.CompareTag("Ground"))
+        //    {
+        //        groundContacts++;
+        //        LastGrounded = Time.time;
+        //        Grounded = true;
+        //    }
+        //}
+
+        //private void OnCollisionExit2D(Collision2D collision)
+        //{
+        //    if (collision.gameObject.CompareTag("Ground"))
+        //    {
+        //        groundContacts = Mathf.Max(0, groundContacts - 1);
+        //        Grounded = groundContacts > 0;
+        //    }
+        //}
+
+    }
 }
 

@@ -90,13 +90,6 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0
-    functionName: NotAttack
-    data: 
-    objectReferenceParameter: {fileID: 0}
-    floatParameter: 0
-    intParameter: 0
-    messageOptions: 0
   - time: 0.083333336
     functionName: InAttack
     data: 
@@ -106,6 +99,13 @@ AnimationClip:
     messageOptions: 0
   - time: 0.16666667
     functionName: ForceTimeStamp_MeleeCD
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0.16666667
+    functionName: NotAttack
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

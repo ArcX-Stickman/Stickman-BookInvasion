@@ -282,7 +282,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 184641293}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 14c8dc36c8cb2534eb888e06267b7c9e, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -914,7 +914,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -13.774815, y: -9.607265}
+  m_Offset: {x: -13.774815, y: -6.616061}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -925,7 +925,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 40.37217, y: 74.65062}
+  m_Size: {x: 40.37217, y: 68.66821}
   m_EdgeRadius: 0
 --- !u!50 &883149207
 Rigidbody2D:
@@ -966,7 +966,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 880a464812c355b459bc1e0c006a7e1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Health: 3.07
+  Health: 1
   Speed: 224.1
   MaxSpeed: 0
   OG_SPEED: 0
@@ -974,7 +974,7 @@ MonoBehaviour:
   rb: {fileID: 883149207}
   Grounded: 0
   Distance: 0
-  MinDis: 155
+  MinDis: 125.2
   PlayerPos: {fileID: 979434970}
   anim: {fileID: 883149204}
   DeadAnim: Ded
@@ -982,14 +982,14 @@ MonoBehaviour:
   PunchAnims:
   - Fetus_KanadaPunchCombo
   - Fetus_KanadaPunchCombo2
-  MeleeCD: 1.66
+  MeleeCD: 1.18
   LastMelee: 0
   DMG: 5.66
   AttackCount: 0
   ParryType: 0
   ParryWindow: 0
   ParryDecay: 0
-  ParryTime: 0.2
+  ParryTime: 0.8
   inDodge: 0
   JumpType: 0
   JumpHeight: 108.5
@@ -1002,12 +1002,13 @@ MonoBehaviour:
   PlayerDetector: {fileID: 1933534688}
   LastGrounded: -3.04
   Buffer: 0.28
-  RNG: 0
+  RNG: 100
   LastJump: -1.57
-  JumpCD: 1
+  JumpCD: 2.75
   RNG_Decrease: 16
   Math: {fileID: 888957316}
   RbVelocityMinusFix: 1
+  GuardBased: 1
   AudioP_Alt: {fileID: 452101257}
   AudioP: {fileID: 883149209}
   PunchWhoosh_Miss:
@@ -1028,6 +1029,9 @@ MonoBehaviour:
   AudioMixer: {fileID: 436594973}
   ParrySFX: {fileID: 8300000, guid: b08c7503e1cfd2348860447d5073e8cc, type: 3}
   inAttack: 0
+  Parried: 0
+  CheckAfterTimes_GuardAI: 3
+  PlayerPunchTimesList: []
 --- !u!82 &883149209
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2507,7 +2511,7 @@ Transform:
   m_GameObject: {fileID: 1555773537}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.246, y: -4.863, z: 0}
+  m_LocalPosition: {x: -0.246, y: -4.46, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2803,7 +2807,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 2048
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -2820,7 +2824,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -1.196382, y: 0.62115407}
+  m_Offset: {x: -3.9327645, y: 0.62115383}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -2831,7 +2835,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 3.3927636, y: 9.530514}
+  m_Size: {x: 8.865527, y: 9.530514}
   m_EdgeRadius: 0
 --- !u!1 &1968740044
 GameObject:
@@ -3060,12 +3064,20 @@ PrefabInstance:
       value: Jump
       objectReference: {fileID: 0}
     - target: {fileID: 7411044380637886965, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7411044380637886965, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7411044380637886965, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
       propertyPath: m_LocalPosition.x
       value: 342.5
       objectReference: {fileID: 0}
     - target: {fileID: 7411044380637886965, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -31.3
+      value: -44.5
       objectReference: {fileID: 0}
     - target: {fileID: 7411044380637886965, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
       propertyPath: m_LocalPosition.z
