@@ -300,8 +300,19 @@ public class UniversalEnemyScript : MonoBehaviour
         }
         return true;
     }
+
+    public int TimesParried;
+    public int GuardModeMaxParry;
     public void ParryManager()
     {
+        if(Stick.PunchNorHitBox.CollisionCheck("Book") && TimesParried >= GuardModeMaxParry && Stick.PressedPunch > Time.time - 0.2f && Stick.Grounded && GuardBased && Stick.DisableKick) // why the actual hell is this so damn long
+        {
+            Stick.PunchIndex = 3;
+            //Stick.DisableKick = false;
+            Stick.StickAnim.CrossFade("Kick", 0, 0);
+
+            return; // nah nah nah we cant be doin all this
+        }
         if(Stick.StickAnim.speed <= 0)
         {
             LastIFrame = Time.time; // prevents a spam boolean
@@ -311,6 +322,10 @@ public class UniversalEnemyScript : MonoBehaviour
             ParryWindow -= Time.deltaTime;
             if (Stick.inAttack && Stick.PunchNorHitBox.CollisionCheck(Stick.PunchNorHitBox.Tag) && Time.time >= LastIFrame + IFram && !Parried)
             {
+                if(GuardBased && TimesParried >= GuardModeMaxParry)
+                {
+                    return;
+                }
                 LastIFrame = Time.time;
                 Debug.Log("Parried");
                 AudioMixer.PlayAudio(AudioP, ParrySFX);
@@ -319,6 +334,7 @@ public class UniversalEnemyScript : MonoBehaviour
                 ParryWindow = 0;
                 Stick.inAttack = false;
                 Parried = true;
+                TimesParried++;
                 //LastJump = Time.time;
             }
         }
@@ -390,6 +406,7 @@ public class UniversalEnemyScript : MonoBehaviour
 
     void OnDrawGizmosSelected()
     {
+        // Unity Crap
         if (groundCheck == null) return;
         Gizmos.color = Grounded ? Color.green : Color.red;
         Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
@@ -401,10 +418,13 @@ public class UniversalEnemyScript : MonoBehaviour
     public void GuardBasedAI()
     {
         if (!PlayerDetector.CollisionCheck("Player")) return;
-
+        if(Stick.PunchNorHitBox.CollisionCheck("Book") && TimesParried >= GuardModeMaxParry && Stick.inAttack)
+        {
+            Debug.Log("He cooked fr");
+            Health = 0;
+        }
         if (Stick.PunchNorHitBox.CollisionCheck("Book") && Opening && Stick.inAttack)
         {
-            Debug.Log("Jus u twin");
             Health = 0; // if and only if the enemy is vunerable he can be damage
         }
         //else
@@ -416,6 +436,8 @@ public class UniversalEnemyScript : MonoBehaviour
 
 
         // Scraped system too overcomplicated and made my head go Rasen-BOOM
+
+
         //if (Stick.PressedPunch > Time.time - 1)
         //{
         //    Stick.PressedPunch = 0;
@@ -449,6 +471,9 @@ public class UniversalEnemyScript : MonoBehaviour
             return true;
         }
         PlayerPunchTimesList.Clear();
+
+
+
 
         return false;
 

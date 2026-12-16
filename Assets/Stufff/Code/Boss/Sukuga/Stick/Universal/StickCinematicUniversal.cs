@@ -32,6 +32,7 @@ public class StickCinematicUniversal : MonoBehaviour
 
     public bool RequestUpPunch;
     public Animator[] MeleeAttacks;
+    public bool DisableKick;
 
     [Header("HitBox")]
 
@@ -164,7 +165,16 @@ public class StickCinematicUniversal : MonoBehaviour
                     break; 
 
                 case 2:
-                    StickAnim.CrossFade("Kick", 0.2f, 0);
+                    if (!DisableKick)
+                    {
+                        StickAnim.CrossFade("Kick", 0.2f, 0);
+
+                    }
+                    else
+                    {
+                        StickAnim.CrossFade("Punch", 0.2f, 0);
+
+                    }
                     break;
                 default:
                     StickAnim.CrossFade("Punch", 0, 0);
@@ -173,6 +183,48 @@ public class StickCinematicUniversal : MonoBehaviour
             PunchIndex += 1;
         }
        
+
+        if (PunchIndex > 2)
+        {
+            PunchIndex = 0;
+
+        }
+        return;
+    }
+
+    public void MeleeAnimation(bool forced)
+    {
+        if (forced)
+        {
+            switch (PunchIndex)
+            {
+                case 0:
+                    StickAnim.CrossFade("Punch", 0, 0);
+                    break;
+
+                case 1:
+                    StickAnim.CrossFade("Punch2", 0, 0);
+                    break;
+
+                case 2:
+                    if (!DisableKick)
+                    {
+                        StickAnim.CrossFade("Kick", 0.2f, 0);
+
+                    }
+                    else
+                    {
+                        StickAnim.CrossFade("Punch", 0.2f, 0);
+
+                    }
+                    break;
+                default:
+                    StickAnim.CrossFade("Punch", 0, 0);
+                    break;
+            }
+            PunchIndex += 1;
+        }
+
 
         if (PunchIndex > 2)
         {
