@@ -453,7 +453,7 @@ public class Paleontology : MonoBehaviour
 
             // ig it works dont change this PLS future Arjun ik ur stupid
 
-            float enemySpeed = rb.velocity.x;
+            float enemySpeed = rb.linearVelocity.x;
 
 
             float distance = Vector2.Distance(ThrowPoint.position, PlayerPOS.position);
@@ -469,7 +469,7 @@ public class Paleontology : MonoBehaviour
             float velocityY = Mathf.Sqrt(2 * arcHeight * Mathf.Abs(Physics2D.gravity.y));
 
 
-            rb.velocity = new Vector2(velocityX, velocityY);
+            rb.linearVelocity = new Vector2(velocityX, velocityY);
 
 
             rb.AddTorque(570f);

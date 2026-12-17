@@ -33,7 +33,7 @@ public class AnimationForStickMove : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (Mathf.Abs(rb.velocity.x) >= SpeedMin)
+        if (Mathf.Abs(rb.linearVelocity.x) >= SpeedMin)
         {
             animator.SetBool(AnimBool, true);
         }

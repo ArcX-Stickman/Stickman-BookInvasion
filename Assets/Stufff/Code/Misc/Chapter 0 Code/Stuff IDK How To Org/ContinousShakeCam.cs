@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,7 +7,7 @@ public class ContinousShakeCam : MonoBehaviour
 {
     public static ContinousShakeCam Instance;
     public float shakeforce;
-    public CinemachineImpulseSource ImpulseSource;
+    public Unity.Cinemachine.CinemachineImpulseSource ImpulseSource;
 
     public float ShakeCD;
     private float LastShake = 0;
@@ -32,7 +32,7 @@ public class ContinousShakeCam : MonoBehaviour
         }
     }
 
-    public void ShakeDatCam(CinemachineImpulseSource inpulseSource)
+    public void ShakeDatCam(Unity.Cinemachine.CinemachineImpulseSource inpulseSource)
     {
         inpulseSource.GenerateImpulseWithForce(shakeforce);
     }

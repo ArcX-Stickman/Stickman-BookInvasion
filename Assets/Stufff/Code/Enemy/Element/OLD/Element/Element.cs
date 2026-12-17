@@ -155,7 +155,7 @@ public class Element : MonoBehaviour
 
         float velocityX = velocity * Mathf.Cos(angleRad);
         float velocityY = velocity * Mathf.Sin(angleRad);
-        rb.velocity = new Vector2(direction.x * velocityX, velocityY);
+        rb.linearVelocity = new Vector2(direction.x * velocityX, velocityY);
     }
 
     public void OnTriggerEnter2D(Collider2D collision)

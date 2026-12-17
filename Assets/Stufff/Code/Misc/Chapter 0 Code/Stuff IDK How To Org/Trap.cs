@@ -261,7 +261,7 @@ public class Trap : MonoBehaviour
 
         if (PlayerManager.SafePosition != Vector3.zero)
         {
-            PlayerManager.rb.velocity = Vector2.zero;
+            PlayerManager.rb.linearVelocity = Vector2.zero;
             StopCoroutine(PlayerManager.Slide());
             SendRespawnToUI_Script(PlayerManager.SafePosition);
             //PlayerManager.transform.position = PlayerManager.SafePosition;

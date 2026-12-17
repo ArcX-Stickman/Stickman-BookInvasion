@@ -511,13 +511,13 @@ public class Embryology : MonoBehaviour
             Vector2 direction = (PlayerPOS.position - AimPoint.position).normalized;
             GameObject projectile = Instantiate(Projectile, AimPoint.position, Quaternion.identity);
             Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
-            float enemySpeed = rb.velocity.x;
+            float enemySpeed = rb.linearVelocity.x;
             float distance = Vector2.Distance(AimPoint.position, PlayerPOS.position);
             float baseThrowSpeed = ProjectileSpeed;
             float velocityX = direction.x * baseThrowSpeed + enemySpeed;
             float arcHeight = Random.Range(0.4f, 0.9f);
             float velocityY = Mathf.Atan(2 * arcHeight * Mathf.Abs(Physics2D.gravity.y));
-            rb.velocity = new Vector2(velocityX, velocityY);
+            rb.linearVelocity = new Vector2(velocityX, velocityY);
             rb.AddTorque(570f);
 
 
@@ -573,7 +573,7 @@ public class Embryology : MonoBehaviour
             Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
 
 
-            float enemySpeed = rb.velocity.x;
+            float enemySpeed = rb.linearVelocity.x;
 
 
             float distance = Vector2.Distance(AimPoint.position, PlayerPOS.position);
@@ -592,7 +592,7 @@ public class Embryology : MonoBehaviour
             float velocityY = Mathf.Sqrt(2 * arcHeight * Mathf.Abs(Physics2D.gravity.y));
 
 
-            rb.velocity = new Vector2(velocityX, velocityY);
+            rb.linearVelocity = new Vector2(velocityX, velocityY);
 
 
             rb.AddTorque(570f);

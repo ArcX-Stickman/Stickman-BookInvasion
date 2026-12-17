@@ -245,13 +245,13 @@ public class Scientist : MonoBehaviour
         GameObject projectile = Instantiate(Beaker, AimPoint.position, Quaternion.identity);
         Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
 
-        float enemySpeed = rb.velocity.x;
+        float enemySpeed = rb.linearVelocity.x;
         float baseThrowSpeed = ProjectileSpeed;
         float velocityX = direction.x * baseThrowSpeed + enemySpeed;
         float arcHeight = 0.5f;
         float velocityY = Mathf.Sqrt(2 * arcHeight * Mathf.Abs(Physics2D.gravity.y));
 
-        rb.velocity = new Vector2(velocityX, velocityY);
+        rb.linearVelocity = new Vector2(velocityX, velocityY);
         rb.AddTorque(570f);
     }
 }

@@ -1940,7 +1940,7 @@ public class BookAI : MonoBehaviour
     public bool StickmanCharging()
     {
         bool StickRunAnim = StickManager.StickAnim.GetBool("Walking");
-        if (Math.Abs(StickManager.rb.velocity.x) == StickManager.MaxSpeed && StickAnimsChargeChecker() && StickManager.rb.velocity.y <= 0)
+        if (Math.Abs(StickManager.rb.linearVelocity.x) == StickManager.MaxSpeed && StickAnimsChargeChecker() && StickManager.rb.linearVelocity.y <= 0)
         {
             return true;
         }
@@ -2275,7 +2275,7 @@ public class BookAI : MonoBehaviour
 
             Debug.Log("Finishing up the timer part in Knockback ");
 
-            rb.velocity = new Vector2(KnockBackValueDeathX * dir, KnockBackValueDeathY);
+            rb.linearVelocity = new Vector2(KnockBackValueDeathX * dir, KnockBackValueDeathY);
             timer += Time.deltaTime;
             yield return null;
         }
@@ -2457,8 +2457,8 @@ public class BookAI : MonoBehaviour
         while (timer < 1.7f)
         {
 
-            float horizontalMomentum = rb.velocity.x;
-            rb.velocity = new Vector2(horizontalMomentum, 130);
+            float horizontalMomentum = rb.linearVelocity.x;
+            rb.linearVelocity = new Vector2(horizontalMomentum, 130);
             StartCoroutine(StickManager.CameraScript.ShakeCamGroundFeeling(IntensityCamShake, 0.2f));
             IntensityCamShake -= 18 * Time.deltaTime;
 

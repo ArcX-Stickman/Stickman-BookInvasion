@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class CameraPlayerCam : NetworkBehaviour
 {
-    public Cinemachine.CinemachineVirtualCamera vCam;
+    public Unity.Cinemachine.CinemachineVirtualCamera vCam;
 
     // Update is called once per frame
     void Update()

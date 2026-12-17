@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -22,6 +23,7 @@ public class UniversalEnemyScript : MonoBehaviour
     public float Distance;
     public float MinDis;
     public Transform PlayerPos;
+    public float FlinchDisPlayer;
 
     [Header("Animations")]
     public Animator anim;
@@ -165,6 +167,11 @@ public class UniversalEnemyScript : MonoBehaviour
             Stick.Health -= DMG;
             AnimationClip anim = Stick.HurtAnims[UnityEngine.Random.Range(0, Stick.HurtAnims.Length)];
             Stick.StickAnim.CrossFade(anim.name, 0, 0);
+            return;
+        }
+        if(FlinchDisPlayer >= Distance)
+        {
+            Stick.StickAnim.SetTrigger("Flinch");
         }
     }
 
@@ -301,8 +308,23 @@ public class UniversalEnemyScript : MonoBehaviour
         return true;
     }
 
+    public void UnFreezePlayer()
+    {
+        if(FrozePlayerWho == this)
+        {
+            FrozePlayerWho = null; // this just prevents any other enemy from unfreezing
+        }
+        else
+        {
+            return;
+        }
+        Stick.Speed = Stick.MaxSpeed;
+
+    }
+
     public int TimesParried;
     public int GuardModeMaxParry;
+    public GameObject ParryFX;
     public void ParryManager()
     {
         if(Stick.PunchNorHitBox.CollisionCheck("Book") && TimesParried >= GuardModeMaxParry && Stick.PressedPunch > Time.time - 0.2f && Stick.Grounded && GuardBased && Stick.DisableKick) // why the actual hell is this so damn long
@@ -326,6 +348,7 @@ public class UniversalEnemyScript : MonoBehaviour
                 {
                     return;
                 }
+                GameObject FX = Instantiate(ParryFX, Stick.Handpoint4FX.position, Quaternion.identity);
                 LastIFrame = Time.time;
                 Debug.Log("Parried");
                 AudioMixer.PlayAudio(AudioP, ParrySFX);
@@ -335,6 +358,8 @@ public class UniversalEnemyScript : MonoBehaviour
                 Stick.inAttack = false;
                 Parried = true;
                 TimesParried++;
+                Stick.Speed = 0;
+                FrozePlayerWho = this;
                 //LastJump = Time.time;
             }
         }
@@ -347,6 +372,7 @@ public class UniversalEnemyScript : MonoBehaviour
         }
     }
     [SerializeField]private float ParryTimeFreeze;
+    private UniversalEnemyScript FrozePlayerWho;
     public IEnumerator ParryFunc()
     {
         Stick.StickAnim.SetBool("Hold", true);
@@ -370,7 +396,7 @@ public class UniversalEnemyScript : MonoBehaviour
         inDodge = true;
         Grounded = false;
         anim.SetBool(JumpDodge, true);
-        rb.velocity = new Vector2(rb.velocity.x, JumpSpeed);
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, JumpSpeed);
         rb.AddForce(Vector2.up * JumpHeight, ForceMode2D.Impulse);
     }
 
@@ -385,8 +411,8 @@ public class UniversalEnemyScript : MonoBehaviour
         {
             Vector3 Playertemp = new Vector3(PlayerPos.position.x, transform.position.y, transform.position.z);
             Vector3 temp = Math.MovePositionToTarget(transform.position, Playertemp, Speed, rb);
-            Vector2 finalV = new Vector2(temp.x, rb.velocity.y);
-            rb.velocity = finalV;
+            Vector2 finalV = new Vector2(temp.x, rb.linearVelocity.y);
+            rb.linearVelocity = finalV;
             // grrrrrr
         }
     }

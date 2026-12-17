@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Cinemachine;
+
 
 public class CameraSukugaCuts : MonoBehaviour
 {
@@ -9,7 +9,7 @@ public class CameraSukugaCuts : MonoBehaviour
     public float Speed;
     public float Speed2;
 
-    public CinemachineVirtualCamera virtualCamera;
+    public Unity.Cinemachine.CinemachineVirtualCamera virtualCamera;
     public static CameraSukugaCuts instance;
     public GameObject Stick;
     public Transform Targ;
@@ -26,7 +26,7 @@ public class CameraSukugaCuts : MonoBehaviour
         OriginalSize = virtualCamera.m_Lens.FieldOfView;
     }
 
-    public void CameraShake(CinemachineImpulseSource source, float intensity)
+    public void CameraShake(Unity.Cinemachine.CinemachineImpulseSource source, float intensity)
     {
 
         if (source == null)
@@ -108,7 +108,7 @@ public class CameraSukugaCuts : MonoBehaviour
     }
 
 
-    public IEnumerator Zoom(float targetSize, bool reverse, float gap, CinemachineImpulseSource impulseSource, float impulseVel)
+    public IEnumerator Zoom(float targetSize, bool reverse, float gap, Unity.Cinemachine.CinemachineImpulseSource impulseSource, float impulseVel)
     {
         if (virtualCamera == null)
             yield break;
@@ -232,7 +232,7 @@ public class CameraSukugaCuts : MonoBehaviour
        
         // minus is speed btw
 
-        CinemachineVirtualCamera CVM = GetComponent<CinemachineVirtualCamera>();
+        Unity.Cinemachine.CinemachineVirtualCamera CVM = GetComponent<Unity.Cinemachine.CinemachineVirtualCamera>();
 
         while (CVM.m_Lens.FieldOfView > Max)
         {
@@ -298,7 +298,7 @@ public class CameraSukugaCuts : MonoBehaviour
         SpeicalShake = true;
 
         var vcam = virtualCamera;
-        var transposer = vcam.GetCinemachineComponent<CinemachineFramingTransposer>();
+        var transposer = vcam.GetCinemachineComponent<Unity.Cinemachine.CinemachineFramingTransposer>();
 
         Vector3 originalOffset = transposer.m_TrackedObjectOffset;
 

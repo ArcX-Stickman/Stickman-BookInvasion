@@ -95,7 +95,7 @@ public class BioChem : MonoBehaviour
                 StickManager.StickAnim.SetBool("Cart", false);
                 StickManager.inSlipperyState = true;
                 BioChem_Anim.SetTrigger("Drop");
-                StickManager.rb.velocity = Vector2.zero;
+                StickManager.rb.linearVelocity = Vector2.zero;
                 StickHP.MegaCharge = 0;
 
 

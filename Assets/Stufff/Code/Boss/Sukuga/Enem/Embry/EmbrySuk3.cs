@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using System.Collections;
 using UnityEditor;
 using UnityEngine;
@@ -582,7 +582,7 @@ public class EmbrySuk3 : MonoBehaviour
     public void AnimShake(float sha)
     {
         CameraSukugaCuts cameraCuts = FindAnyObjectByType<CameraSukugaCuts>();
-        CinemachineImpulseSource impulseSource = GetComponent<CinemachineImpulseSource>();
+        Unity.Cinemachine.CinemachineImpulseSource impulseSource = GetComponent<Unity.Cinemachine.CinemachineImpulseSource>();
 
         if (cameraCuts == null || impulseSource == null)
         {

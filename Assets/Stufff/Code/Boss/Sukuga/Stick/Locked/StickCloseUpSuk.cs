@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -67,7 +67,7 @@ public class StickCloseUpSuk : MonoBehaviour
 
     public float OGSpeed;
 
-    [SerializeField] private CinemachineImpulseSource CinemachineImpulseSource;
+    [SerializeField] private Unity.Cinemachine.CinemachineImpulseSource CinemachineImpulseSource;
     [SerializeField] private ContinousShakeCam ShakeCamManager;
     public CameraShakeBasics Basics;
     public bool ShakeCamOnMove;
@@ -470,7 +470,7 @@ public class StickCloseUpSuk : MonoBehaviour
         horizontalInput = Input.GetAxis("Horizontal");
         float horizontalInputT = Input.GetAxis("Horizontal");
         StickAnim.SetBool("Move", horizontalInput != 0);
-        if (rb.velocity != (Vector2.zero) && CheckIfGrounded() || rb.velocity != Vector2.zero && Grounded)
+        if (rb.linearVelocity != (Vector2.zero) && CheckIfGrounded() || rb.linearVelocity != Vector2.zero && Grounded)
         {
             if (Basics != null && ShakeCamOnMove)
             {
@@ -483,7 +483,7 @@ public class StickCloseUpSuk : MonoBehaviour
             Footsteps.enabled = false;
         }
 
-        rb.velocity = new Vector2(horizontalInput * Speed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(horizontalInput * Speed, rb.linearVelocity.y);
 
         if (horizontalInputT > 0.01)
         {
@@ -515,7 +515,7 @@ public class StickCloseUpSuk : MonoBehaviour
     public float accelGain;
     public IEnumerator Acceleration()
     {
-        if (rb.velocity == Vector2.zero)
+        if (rb.linearVelocity == Vector2.zero)
         {
             yield return null;
         }
@@ -523,12 +523,12 @@ public class StickCloseUpSuk : MonoBehaviour
 
         while (Speed < OGSpeed)
         {
-            if (rb.velocity == Vector2.zero)
+            if (rb.linearVelocity == Vector2.zero)
             {
                 yield return null;
             }
 
-            if (rb.velocity != Vector2.zero)
+            if (rb.linearVelocity != Vector2.zero)
             {
                 Speed = Mathf.MoveTowards(Speed, OGSpeed, accelGain * Time.deltaTime);
             }
@@ -568,7 +568,7 @@ public class StickCloseUpSuk : MonoBehaviour
         Stamina -= 3;
         PunchAudioP.PlayOneShot(JumpSfx);
 
-        rb.velocity = new Vector2(rb.velocity.x, JumpForce);
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, JumpForce);
         StartCoroutine(WaitForGroundedSFX());
     }
 
@@ -814,7 +814,7 @@ public class StickCloseUpSuk : MonoBehaviour
         {
             horizontalMomentum = horizontalMomentum * -1;
         }
-        rb.velocity = new Vector2(transform.localScale.x * ((horizontalMomentum)), BackFlipForce);
+        rb.linearVelocity = new Vector2(transform.localScale.x * ((horizontalMomentum)), BackFlipForce);
         float flipTime = 0.5f;
         float elapsedTime = 0f;
         while (flipTime > elapsedTime)
@@ -822,11 +822,11 @@ public class StickCloseUpSuk : MonoBehaviour
 
             if (transform.localScale.x > 0)
             {
-                rb.velocity = new Vector2(-Mathf.Abs(-horizontalMomentum), rb.velocity.y);
+                rb.linearVelocity = new Vector2(-Mathf.Abs(-horizontalMomentum), rb.linearVelocity.y);
             }
             else
             {
-                rb.velocity = new Vector2(Mathf.Abs(horizontalMomentum), rb.velocity.y);
+                rb.linearVelocity = new Vector2(Mathf.Abs(horizontalMomentum), rb.linearVelocity.y);
             }
             elapsedTime += Time.deltaTime;
             yield return null;
@@ -873,7 +873,7 @@ public class StickCloseUpSuk : MonoBehaviour
         {
             horizontalMomentum = horizontalMomentum * -1;
         }
-        rb.velocity = new Vector2(transform.localScale.x * ((horizontalMomentum)), BackFlipForce);
+        rb.linearVelocity = new Vector2(transform.localScale.x * ((horizontalMomentum)), BackFlipForce);
         float flipTime = 0.5f;
         float elapsedTime = 0f;
         while (flipTime > elapsedTime)
@@ -881,11 +881,11 @@ public class StickCloseUpSuk : MonoBehaviour
 
             if (transform.localScale.x > 0)
             {
-                rb.velocity = new Vector2(-Mathf.Abs(-horizontalMomentum), rb.velocity.y);
+                rb.linearVelocity = new Vector2(-Mathf.Abs(-horizontalMomentum), rb.linearVelocity.y);
             }
             else
             {
-                rb.velocity = new Vector2(Mathf.Abs(horizontalMomentum), rb.velocity.y);
+                rb.linearVelocity = new Vector2(Mathf.Abs(horizontalMomentum), rb.linearVelocity.y);
             }
             elapsedTime += Time.deltaTime;
             yield return null;
@@ -924,7 +924,7 @@ public class StickCloseUpSuk : MonoBehaviour
         {
             horizontalMomentum = horizontalMomentum * -1;
         }
-        rb.velocity = new Vector2(transform.localScale.x * ((horizontalMomentum)), y);
+        rb.linearVelocity = new Vector2(transform.localScale.x * ((horizontalMomentum)), y);
         float flipTime = 0.5f;
         float elapsedTime = 0f;
         while (flipTime > elapsedTime)
@@ -932,11 +932,11 @@ public class StickCloseUpSuk : MonoBehaviour
 
             if (transform.localScale.x > 0)
             {
-                rb.velocity = new Vector2(-Mathf.Abs(-horizontalMomentum), rb.velocity.y);
+                rb.linearVelocity = new Vector2(-Mathf.Abs(-horizontalMomentum), rb.linearVelocity.y);
             }
             else
             {
-                rb.velocity = new Vector2(Mathf.Abs(horizontalMomentum), rb.velocity.y);
+                rb.linearVelocity = new Vector2(Mathf.Abs(horizontalMomentum), rb.linearVelocity.y);
             }
             elapsedTime += Time.deltaTime;
             yield return null;

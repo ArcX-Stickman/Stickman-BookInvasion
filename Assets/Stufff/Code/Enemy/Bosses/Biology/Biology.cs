@@ -406,7 +406,7 @@ public class Biology : MonoBehaviour
             Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
 
             
-            float enemySpeed = BiologyEnemyGameobject.velocity.x;
+            float enemySpeed = BiologyEnemyGameobject.linearVelocity.x;
 
            
             float distance = Vector2.Distance(ThrowPoint.position, StickmanPOS.position);
@@ -422,7 +422,7 @@ public class Biology : MonoBehaviour
             float velocityY = Mathf.Sqrt(2 * arcHeight * Mathf.Abs(Physics2D.gravity.y));
 
            
-            rb.velocity = new Vector2(velocityX, velocityY);
+            rb.linearVelocity = new Vector2(velocityX, velocityY);
 
            
             rb.AddTorque(50f); 

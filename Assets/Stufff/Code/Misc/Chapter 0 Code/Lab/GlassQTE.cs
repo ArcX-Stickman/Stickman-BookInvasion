@@ -10,8 +10,8 @@ public class GlassQTE : MonoBehaviour
     public Movement Stickman;
     public GameObject ParticlesGlass;
     public CameraScript CameraScript;
-    public Cinemachine.CinemachineVirtualCamera StickCam; // <--- Thats the default cam
-    public Cinemachine.CinemachineVirtualCamera QTE_Cam;
+    public Unity.Cinemachine.CinemachineVirtualCamera StickCam; // <--- Thats the default cam
+    public Unity.Cinemachine.CinemachineVirtualCamera QTE_Cam;
 
     // make cam size --> 0.555 screen y 
     void OnEnable()

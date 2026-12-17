@@ -7,7 +7,7 @@ AnimationClip:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: FetusIDLE_Kanada
-  serializedVersion: 7
+  serializedVersion: 8
   m_Legacy: 0
   m_Compressed: 0
   m_UseHighQualityCurve: 1
@@ -49,6 +49,7 @@ AnimationClip:
       isPPtrCurve: 1
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     pptrCurveMapping:
     - {fileID: 21300000, guid: 0b2764400529ddf4fb23e6ce6dcafc49, type: 3}
     - {fileID: 21300000, guid: affceeaddef9b2f41be826b1383908b3, type: 3}
@@ -95,6 +96,13 @@ AnimationClip:
     messageOptions: 0
   - time: 0
     functionName: ResetPlayerAnim
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0
+    functionName: UnFreezePlayer
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

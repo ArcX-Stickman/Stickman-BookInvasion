@@ -14,7 +14,7 @@ public class Deactivate_Player_Script : MonoBehaviour
             Stick.ResetAllAnimationStates();
             Stick.enabled = false;
             Stick.enabled = false;
-            Stick.rb.velocity = Vector3.zero;
+            Stick.rb.linearVelocity = Vector3.zero;
             StickMoveGlitch.enabled = false;
             Stick.GrassBlades.gameObject.SetActive(false);
             Stick.FootP.mute = true;

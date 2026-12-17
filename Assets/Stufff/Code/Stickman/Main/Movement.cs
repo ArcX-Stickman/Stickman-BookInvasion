@@ -518,7 +518,7 @@ public class Movement : MonoBehaviour
                 _combinedForce += new Vector2(inputDirection * inputForce, 0f);
             }
 
-            rb.velocity = _combinedForce;
+            rb.linearVelocity = _combinedForce;
 
             yield return new WaitForFixedUpdate();
         }
@@ -563,13 +563,13 @@ public class Movement : MonoBehaviour
         }
         else if (!Grounded && !BackFlip)
         {
-            if (rb.velocity.y > 0.1f)
+            if (rb.linearVelocity.y > 0.1f)
             {
                 StickAnim.SetBool("Jump",true);
                 StickAnim.SetBool("Airborne", false);
 
             }
-            else if (rb.velocity.y < -0.1f && !BackFlip && !isDashing && !Shooting && !PunchBool && !Grounded)
+            else if (rb.linearVelocity.y < -0.1f && !BackFlip && !isDashing && !Shooting && !PunchBool && !Grounded)
             {
                 StickAnim.SetBool("Airborne", true);
                 StickAnim.SetBool("Jump", false);
@@ -1121,7 +1121,7 @@ public class Movement : MonoBehaviour
         // dead
         if (StickHP.PlayerHP <= 0)
         {
-            rb.velocity = new Vector2(0,rb.velocity.y);
+            rb.linearVelocity = new Vector2(0,rb.linearVelocity.y);
             if (TutTXT != null)
             {
                 TutTXT.gameObject.SetActive(false);
@@ -1175,7 +1175,7 @@ public class Movement : MonoBehaviour
 
         if (PunchBool && !isInPunchAttach && !isInPerfectDodge)
         {
-            rb.velocity = new Vector2(0, rb.velocity.y);
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             StopFootsteps();
         }
 
@@ -1558,13 +1558,13 @@ public class Movement : MonoBehaviour
             Vector2 direction = (EmbryPOS.position - CounterAimPoint.position).normalized;
             GameObject projectile = Instantiate(EmbryProjectile, CounterAimPoint.position, Quaternion.identity);
             Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
-            float enemySpeed = rb.velocity.x;
+            float enemySpeed = rb.linearVelocity.x;
             float distance = Vector2.Distance(CounterAimPoint.position, EmbryPOS.position);
             float baseThrowSpeed = 100;
             float velocityX = direction.x * baseThrowSpeed + enemySpeed;
             float arcHeight = 0.5f;
             float velocityY = Mathf.Sqrt(2 * arcHeight * Mathf.Abs(Physics2D.gravity.y));
-            rb.velocity = new Vector2(velocityX, velocityY);
+            rb.linearVelocity = new Vector2(velocityX, velocityY);
             //rb.AddTorque(570f);  // fix this later tooo many visual bugs that make it not gucci :/
         }
 
@@ -1657,7 +1657,7 @@ public class Movement : MonoBehaviour
         isJumping = true;
         JumpDodge = true;
 
-        if (rb.velocity.magnitude > 5.1f && MaxSpeed >= 40 && StickHP.MegaCharge > 1)
+        if (rb.linearVelocity.magnitude > 5.1f && MaxSpeed >= 40 && StickHP.MegaCharge > 1)
         {
             motionBlurHandler.HandleMotionBlur();
         }
@@ -1710,8 +1710,8 @@ public class Movement : MonoBehaviour
                 {
                     JumpForce = 50; // this is how we limit the jump to not make it crazy
                 }
-                float horizontalMomentum = rb.velocity.x;
-                rb.velocity = new Vector2(horizontalMomentum, JumpForce);
+                float horizontalMomentum = rb.linearVelocity.x;
+                rb.linearVelocity = new Vector2(horizontalMomentum, JumpForce);
 
                 Grounded = false;
             }
@@ -1721,7 +1721,7 @@ public class Movement : MonoBehaviour
     private void ManageJumpGravity()
     {
         if(isDashing) return;
-        if (rb.velocity.y < 0 && !Grounded && !isDashing)
+        if (rb.linearVelocity.y < 0 && !Grounded && !isDashing)
         {
             rb.gravityScale = FallGravity;
             StartCoroutine(ManageFallGravity());
@@ -1821,7 +1821,7 @@ public class Movement : MonoBehaviour
         while (TimeMax > TimeDuration)
         {
             TimeDuration += Time.deltaTime;
-            rb.velocity = new Vector2(transform.localScale.x * (-1 * (horizontalMomentum)), 0);
+            rb.linearVelocity = new Vector2(transform.localScale.x * (-1 * (horizontalMomentum)), 0);
 
         }
         // Vector3 MoveDirec = new Vector3(horizontalMomentum, 0f, 0f) * Time.deltaTime;
@@ -1930,7 +1930,7 @@ public class Movement : MonoBehaviour
     public IEnumerator AccelerateSpeed(float MSpeed, float time)
     {
         if (Speed == MSpeed) yield break;
-        while (Speed != MSpeed && rb.velocity.x > 0)
+        while (Speed != MSpeed && rb.linearVelocity.x > 0)
         {
             Speed = Mathf.Lerp(MaxSpeed, MSpeed, time);
             yield return null;
@@ -2170,7 +2170,7 @@ public class Movement : MonoBehaviour
     {
         if (HeCanMove == true && StickmanGetsKnocked == false)
         {
-            isMoving = Mathf.Abs(rb.velocity.x) > 0.1f && CheckIfGrounded();
+            isMoving = Mathf.Abs(rb.linearVelocity.x) > 0.1f && CheckIfGrounded();
 
            
 
@@ -2192,11 +2192,9 @@ public class Movement : MonoBehaviour
             // movement crap right heere
 
 
-            rb.velocity = new Vector2(horizontalInput * Speed, rb.velocity.y);
-            FacingRight = transform.localScale.x >= 1 ? true : false;
-            float targetspeed = horizontalInput * Speed;
+            
 
-            if(Grounded && FootP.gameObject.activeSelf && rb.velocity.x > 0 && FootP.clip == GrassFootSFX||Grounded && FootP.gameObject.activeSelf && rb.velocity.x < 0 && FootP.clip == GrassFootSFX )
+            if(Grounded && FootP.gameObject.activeSelf && rb.linearVelocity.x > 0 && FootP.clip == GrassFootSFX||Grounded && FootP.gameObject.activeSelf && rb.linearVelocity.x < 0 && FootP.clip == GrassFootSFX )
             {
                 GrassBlades.gameObject.SetActive(true);
                 GrassBlades.gameObject.transform.localScale = new Vector3 (GrassBlades.gameObject.transform.localScale.x * -transform.localScale.x,GrassBlades.transform.localScale.y,GrassBlades.transform.localScale.z);
@@ -2205,7 +2203,7 @@ public class Movement : MonoBehaviour
             {
                 GrassBlades.gameObject.SetActive(false);
             }
-            if (rb.velocity.magnitude > 0.1f )
+            if (rb.linearVelocity.magnitude > 0.1f )
             {
                 if(BackFlip || isDashing || isSliding || PunchBool || isShooting)
                 {
@@ -2305,7 +2303,7 @@ public class Movement : MonoBehaviour
 
     public void AnimationKey_GainA_Little_Energy_While_Stunned()
     {
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
         StickHP.MegaCharge += 1.2f;
     }
 
@@ -2442,7 +2440,7 @@ public class Movement : MonoBehaviour
                     Grounded = true;
 
                     // Save only if player is nearly still vertically
-                    if (Mathf.Abs(rb.velocity.y) < 0.05f)
+                    if (Mathf.Abs(rb.linearVelocity.y) < 0.05f)
                     {
                         // Slightly offset upward so the player doesn't spawn "inside" the collider
                         SafePosition = new Vector3(transform.position.x, transform.position.y + 0.1f, 0);
@@ -2815,7 +2813,7 @@ public class Movement : MonoBehaviour
         float horizontalMomentum = 90;
 
 
-        rb.velocity = new Vector2(transform.localScale.x * (-1 * (horizontalMomentum)), 0);
+        rb.linearVelocity = new Vector2(transform.localScale.x * (-1 * (horizontalMomentum)), 0);
 
         rb.rotation = 0;
     }
@@ -2915,9 +2913,9 @@ public class Movement : MonoBehaviour
             StickHP.MegaCharge = 0;
             Grounded = false;
             float MaxPushSpeed = 0f;
-            if (rb.velocity.x < 120)
+            if (rb.linearVelocity.x < 120)
             {
-                rb.velocity = new Vector2(120, 0);
+                rb.linearVelocity = new Vector2(120, 0);
             }
             if (HasKilledYappers_Sciests_WithACart)
             {
@@ -2930,9 +2928,9 @@ public class Movement : MonoBehaviour
 
             }
             transform.localScale = new Vector3(1, 1, 1);
-            if (rb.velocity.magnitude > MaxPushSpeed)
+            if (rb.linearVelocity.magnitude > MaxPushSpeed)
             {
-                rb.velocity = Vector3.ClampMagnitude(rb.velocity, MaxPushSpeed);
+                rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, MaxPushSpeed);
             }
             rb.AddForce(AccelerationCart * rb.mass);
         }
@@ -3535,7 +3533,7 @@ public class Movement : MonoBehaviour
                 // Physics2D.IgnoreLayerCollision(StickLayer,WhatsTheBookLayer,true);
                 float originalGravity = rb.gravityScale;
                 rb.gravityScale = 0f;
-                rb.velocity = new Vector2(transform.localScale.x * dashPower, 0);
+                rb.linearVelocity = new Vector2(transform.localScale.x * dashPower, 0);
                 yield return new WaitForSeconds(dashTime);
                 rb.gravityScale = originalGravity;
                 isDashing = false;
@@ -3557,7 +3555,7 @@ public class Movement : MonoBehaviour
                 isDashing = true;
                 float originalGravity = rb.gravityScale;
                 rb.gravityScale = 0f;
-                rb.velocity = new Vector2(transform.localScale.x * dashPower, 0f);
+                rb.linearVelocity = new Vector2(transform.localScale.x * dashPower, 0f);
                 yield return new WaitForSeconds(dashTime);
                 rb.gravityScale = originalGravity;
                 isDashing = false;
@@ -3826,7 +3824,7 @@ public class Movement : MonoBehaviour
             {
                 horizontalMomentum = horizontalMomentum * -1;
             }
-            rb.velocity = new Vector2(transform.localScale.x * ((horizontalMomentum)), BackFlipForce);
+            rb.linearVelocity = new Vector2(transform.localScale.x * ((horizontalMomentum)), BackFlipForce);
             float flipTime = 0.7f;
             float elapsedTime = 0f;
             while (flipTime > elapsedTime && !InHeliCineBeatdown)
@@ -3838,12 +3836,12 @@ public class Movement : MonoBehaviour
                 if (StickDirection >= 0)
                 {
                    //rb.rotation += 10;
-                    rb.velocity = new Vector2(-Mathf.Abs(-horizontalMomentum), rb.velocity.y);
+                    rb.linearVelocity = new Vector2(-Mathf.Abs(-horizontalMomentum), rb.linearVelocity.y);
                 }
                 else
                 {
                     //rb.rotation -= 10;
-                    rb.velocity = new Vector2(Mathf.Abs(horizontalMomentum), rb.velocity.y);
+                    rb.linearVelocity = new Vector2(Mathf.Abs(horizontalMomentum), rb.linearVelocity.y);
                 }
                 elapsedTime += Time.deltaTime;
                 yield return null;
@@ -3990,7 +3988,7 @@ public class Movement : MonoBehaviour
         rb.gravityScale = 20;
         isJumping = true;
 
-        if (rb.velocity.magnitude > 5.1f && MaxSpeed >= 40 && StickHP.MegaCharge > 1)
+        if (rb.linearVelocity.magnitude > 5.1f && MaxSpeed >= 40 && StickHP.MegaCharge > 1)
         {
             motionBlurHandler.HandleMotionBlur();
         }
@@ -4042,8 +4040,8 @@ public class Movement : MonoBehaviour
                 {
                     JumpForce = 50; // this is how we limit the jump to not make it crazy
                 }
-                float horizontalMomentum = rb.velocity.x;
-                rb.velocity = new Vector2(horizontalMomentum, JumpForce);
+                float horizontalMomentum = rb.linearVelocity.x;
+                rb.linearVelocity = new Vector2(horizontalMomentum, JumpForce);
 
                 Grounded = false;
             }
@@ -4081,7 +4079,7 @@ public class Movement : MonoBehaviour
                 AudioPlayer.PlayOneShot(SlideSFX);
                 StartCoroutine(StickHP.DelayinMegaCharge());
 
-                if (rb.velocity.magnitude > 0.1f)
+                if (rb.linearVelocity.magnitude > 0.1f)
                 {
                     motionBlurHandler.HandleMotionBlur();
                 }
@@ -4094,7 +4092,7 @@ public class Movement : MonoBehaviour
                 float originalGravity = rb.gravityScale;
                 rb.gravityScale = SlideGravity;
 
-                rb.velocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.velocity.y);
+                rb.linearVelocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.linearVelocity.y);
 
                 while (isSliding)
                 {
@@ -4141,7 +4139,7 @@ public class Movement : MonoBehaviour
                         slideMomentum -= 90 * Time.deltaTime;
                     }
 
-                    rb.velocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.velocity.y);
+                    rb.linearVelocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.linearVelocity.y);
 
                     if (Input.GetKeyDown(KeyCode.Space) && AbleToJump && !isInPerfectDodge)
                     {
@@ -4195,7 +4193,7 @@ public class Movement : MonoBehaviour
                 float originalGravity = rb.gravityScale;
                 rb.gravityScale = SlideGravity;
 
-                rb.velocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.velocity.y);
+                rb.linearVelocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.linearVelocity.y);
 
                 while (isSliding)
                 {
@@ -4216,7 +4214,7 @@ public class Movement : MonoBehaviour
                             slideMomentum += SlideCancelSpeed * (MaxSpeed / SlideCancelSpeed) * Time.deltaTime;
 
                         }
-                        rb.velocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.velocity.y);
+                        rb.linearVelocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.linearVelocity.y);
 
                         if (Input.GetKeyDown(KeyCode.Space) && AbleToJump)
                         {
@@ -4228,7 +4226,7 @@ public class Movement : MonoBehaviour
                                 rb.gravityScale = slideMomentum >= MaxSlideSpeed ? 4 : 10;
 
                                 float jumpVelocityX = slideMomentum * Mathf.Sign(transform.localScale.x);
-                                rb.velocity = new Vector2(jumpVelocityX, JumpForce);
+                                rb.linearVelocity = new Vector2(jumpVelocityX, JumpForce);
 
                                 isSliding = false;
                                 SlideJump = true;
@@ -4249,7 +4247,7 @@ public class Movement : MonoBehaviour
 
 
                         slideMomentum += SlideCancelSpeed * Time.deltaTime;
-                        rb.velocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.velocity.y);
+                        rb.linearVelocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.linearVelocity.y);
                         slideMomentum = Mathf.Min(slideMomentum, MaxSlideMomentum);
 
                         if (Input.GetKeyDown(KeyCode.Space) && AbleToJump)
@@ -4263,14 +4261,14 @@ public class Movement : MonoBehaviour
                                 }
                                 float targetspeed = slideMomentum * Speed;
 
-                                float speeddif = targetspeed - rb.velocity.x;
+                                float speeddif = targetspeed - rb.linearVelocity.x;
 
                                 //float accelrate = (Mathf.Abs(targetspeed) > 0.01) ? Acceleration : Deacceleration;
 
-                                float slideVelocityX = rb.velocity.x;
+                                float slideVelocityX = rb.linearVelocity.x;
 
 
-                                rb.velocity = new Vector2(slideVelocityX, JumpForce);
+                                rb.linearVelocity = new Vector2(slideVelocityX, JumpForce);
 
                                 StickAnim.SetBool("Jump", true);
 
@@ -4297,7 +4295,7 @@ public class Movement : MonoBehaviour
                     if (!SlideVolume)
                     {
                         slideMomentum = Mathf.Max(0, slideMomentum - SlideCancelSpeed * Time.deltaTime);
-                        rb.velocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.velocity.y);
+                        rb.linearVelocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.linearVelocity.y);
                     }
 
                     yield return null;
@@ -4539,7 +4537,7 @@ public class Movement : MonoBehaviour
 
             Falling_KnockBack = true;
             StickAnim.CrossFade("StickKnockBack", 0, 0);
-            rb.velocity = new Vector2(horizontalForce * -dir, verticalForce);
+            rb.linearVelocity = new Vector2(horizontalForce * -dir, verticalForce);
             timer += Time.deltaTime;
             yield return null;
         }
@@ -4597,7 +4595,7 @@ public class Movement : MonoBehaviour
             //}
             Falling_KnockBack = true;
             StickAnim.CrossFade("StickKnockBack", 0, 0);
-            rb.velocity = new Vector2(horizontalForce * -dir, rb.velocity.y);
+            rb.linearVelocity = new Vector2(horizontalForce * -dir, rb.linearVelocity.y);
             timer += Time.deltaTime;
             if (GetDistanceToGround() <= 1.5f && Time.time >= ForceJumpKnockBackCD + LastForceJumpKnockBack)
             {
@@ -4607,8 +4605,8 @@ public class Movement : MonoBehaviour
                 float MinimizedForce = TempJumpForce / 2;
                 shake_AnimationKey.ShakeWithSpecificGivenAmount(90.5f, 0.1f);
                 JumpForce = MinimizedForce;
-                float horizontalMomentum = rb.velocity.x;
-                rb.velocity = new Vector2(horizontalMomentum, JumpForce);
+                float horizontalMomentum = rb.linearVelocity.x;
+                rb.linearVelocity = new Vector2(horizontalMomentum, JumpForce);
                 BackFlipAS.pitch = Random.Range(0.7f, 1.5f);
                 ObjectPooler.SpawnObj(GroundImpactFX.gameObject, LastGroundPos,Quaternion.identity,ObjectPooler.PoolType.Partcles);
                 BackFlipAS.PlayOneShot(GroundImpact);
@@ -4636,7 +4634,7 @@ public class Movement : MonoBehaviour
             StickAnim.SetBool("Friction", true);
             reducer += 8 * Time.deltaTime;
             Momentum -= reducer * Time.deltaTime;
-            rb.velocity = new Vector2(Momentum * Mathf.Sign(-transform.localScale.x), rb.velocity.y);
+            rb.linearVelocity = new Vector2(Momentum * Mathf.Sign(-transform.localScale.x), rb.linearVelocity.y);
             if(!BackFlip && !JumpDodge && StickHP.PlayerHP > 0)
             {
                 StickAnim.CrossFade("StickFriction", 0, 0);
@@ -4932,7 +4930,7 @@ public class Movement : MonoBehaviour
       
         if (CheckIfGrounded() && !JumpBoolAnim() && !AirAnim()  && !BackflipAnimBool() && AirborneInputDelay() && !isDashing && !isJumping)
         {
-            rb.velocity = new Vector2(rb.velocity.x, Mathf.Min(rb.velocity.y, 0));
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Min(rb.linearVelocity.y, 0));
 
             RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, 1.5f, WhatsGround);
             if (hit.collider != null)

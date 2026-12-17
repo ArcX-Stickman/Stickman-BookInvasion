@@ -60,7 +60,7 @@ public class AboveScientist : MonoBehaviour
         float velocityX = direction.x * beakerSpeed;
         float arcHeight = 0.9f;
         float velocityY = Mathf.Sqrt(2 * Mathf.Abs(Physics2D.gravity.y) * arcHeight);
-        rb.velocity = new Vector2(velocityX, velocityY);
+        rb.linearVelocity = new Vector2(velocityX, velocityY);
         rb.AddTorque(570f);
         beaker.isOG = false;
 

@@ -130,13 +130,13 @@ public class Astrology : MonoBehaviour
                 {
                     transform.localScale = new Vector3(-1, 1, 1);
 
-                    rb.velocity = new Vector2(speed, 0);
+                    rb.linearVelocity = new Vector2(speed, 0);
                 }
                 else
                 {
                     transform.localScale = new Vector3(1, 1, 1);
 
-                    rb.velocity = new Vector2(-speed, 0);
+                    rb.linearVelocity = new Vector2(-speed, 0);
                 }
 
                 if (Vector2.Distance(transform.position, currentPOS.position) < 1f)

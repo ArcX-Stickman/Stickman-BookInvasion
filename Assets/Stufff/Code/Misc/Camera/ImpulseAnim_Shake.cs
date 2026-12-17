@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,8 +6,8 @@ using UnityEngine;
 public class ImpulseAnim_Shake : MonoBehaviour
 {
 
-    public CinemachineImpulseSource _impulseSource;
-    public CinemachineImpulseSource[] impulseSourceList;
+    public Unity.Cinemachine.CinemachineImpulseSource _impulseSource;
+    public Unity.Cinemachine.CinemachineImpulseSource[] impulseSourceList;
 
     public float vel;
 

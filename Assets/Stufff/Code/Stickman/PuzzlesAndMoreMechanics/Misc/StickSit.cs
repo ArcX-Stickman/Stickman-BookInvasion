@@ -88,7 +88,7 @@ public class StickSit : MonoBehaviour
         AudioP.PlayOneShot(SitSFX);
 
         StickBoi.isSitting = true;
-        StickBoi.rb.velocity = Vector2.zero;
+        StickBoi.rb.linearVelocity = Vector2.zero;
         StickBoi.rb.simulated = false;
         StickBoi.enabled = false;
 

@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -40,7 +40,7 @@ public class MoveToPositionV2 : MonoBehaviour
     public GameObject Activate;
     public CameraSukugaCuts Cam;
     public float CamShake;
-    public CinemachineImpulseSource CamImpulseSource;
+    public Unity.Cinemachine.CinemachineImpulseSource CamImpulseSource;
     public Animator ActivateAnim;
     public string AnimName;
     private float Og_Z;
@@ -326,7 +326,7 @@ public class MoveToPositionV2 : MonoBehaviour
         ContactFilter2D filter = new ContactFilter2D();
         filter.NoFilter();
 
-        collider2d.OverlapCollider(filter, fake3DOverlapResults);
+        collider2d.Overlap(filter, fake3DOverlapResults);
 
         foreach (Collider2D targetCollider in fake3DOverlapResults)
         {

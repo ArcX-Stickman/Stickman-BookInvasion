@@ -32,7 +32,7 @@ public class SniperBullet : MonoBehaviour
         if (direction == Vector2.zero)
             direction = transform.right;
 
-        rb.velocity = direction * speed;
+        rb.linearVelocity = direction * speed;
 
         if (NotOG)
             Destroy(gameObject, LifeTime);
@@ -59,8 +59,8 @@ public class SniperBullet : MonoBehaviour
 
         // Homing behavior
         Vector2 toPlayer = ((Vector2)player.position - rb.position).normalized;
-        Vector2 newDir = Vector2.Lerp(rb.velocity.normalized, toPlayer, turnSpeed * Time.fixedDeltaTime);
-        rb.velocity = newDir.normalized * speed;
+        Vector2 newDir = Vector2.Lerp(rb.linearVelocity.normalized, toPlayer, turnSpeed * Time.fixedDeltaTime);
+        rb.linearVelocity = newDir.normalized * speed;
 
         float angle = Mathf.Atan2(newDir.y, newDir.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0, 0, angle);

@@ -126,7 +126,7 @@ public class PlayerDebuff : MonoBehaviour
             timer += Time.deltaTime;
             if(Time.time >= LastParalyzed + ParalyzeCD)
             {
-                Stickman.rb.velocity = new Vector2 (0,Stickman.rb.velocity.y);
+                Stickman.rb.linearVelocity = new Vector2 (0,Stickman.rb.linearVelocity.y);
                 LastParalyzed = Time.time;  
                 Stickman.enabled = false;
                 Stickman.StickAnim.CrossFade("Stick_Paralysis", 0, 0);
@@ -134,7 +134,7 @@ public class PlayerDebuff : MonoBehaviour
                 while(secondTimer < ParalyzeFreezeTime)
                 {
                     Debug.Log("Second timer Paralysis");
-                    Stickman.rb.velocity = new Vector2(0, Stickman.rb.velocity.y);
+                    Stickman.rb.linearVelocity = new Vector2(0, Stickman.rb.linearVelocity.y);
                     Stickman.ResetAllAnimationStates();
                     CurrentTimer = timer;
 

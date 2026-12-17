@@ -75,17 +75,17 @@ public class Helicopter : MonoBehaviour
                 {
                     if (DistanceFromStickBoi >= 100)
                     {
-                        Speed = Mathf.Abs(StickManager.rb.velocity.x + 20);
+                        Speed = Mathf.Abs(StickManager.rb.linearVelocity.x + 20);
 
                     }
                     else if (DistanceFromStickBoi >= MinDIS)
                     {
-                        Speed = Mathf.Abs(StickManager.rb.velocity.x - 5);
+                        Speed = Mathf.Abs(StickManager.rb.linearVelocity.x - 5);
 
                     }
                     else
                     {
-                        Speed = Mathf.Abs(StickManager.rb.velocity.x - 15);
+                        Speed = Mathf.Abs(StickManager.rb.linearVelocity.x - 15);
 
                     }
                 }

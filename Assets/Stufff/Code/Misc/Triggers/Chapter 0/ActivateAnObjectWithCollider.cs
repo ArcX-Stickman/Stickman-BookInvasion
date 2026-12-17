@@ -189,7 +189,7 @@ public class ActivateAnObjectWithCollider : MonoBehaviour
         {
             Stick.StopFootsteps();
             Stick.ResetAllAnimationStates();
-            Stick.rb.velocity = Vector2.zero;
+            Stick.rb.linearVelocity = Vector2.zero;
             Stick.enabled = false;
             yield return null;
         }

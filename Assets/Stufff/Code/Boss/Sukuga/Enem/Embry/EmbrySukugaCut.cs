@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -81,7 +81,7 @@ public class EmbrySukugaCut : MonoBehaviour
 
     private void Start()
     {
-        CinemachineVirtualCamera CVC = FindFirstObjectByType<CinemachineVirtualCamera>();
+        Unity.Cinemachine.CinemachineVirtualCamera CVC = FindFirstObjectByType<Unity.Cinemachine.CinemachineVirtualCamera>();
         SUPA_SECURE_FLOAT_CAMMMM = CVC.m_Lens.FieldOfView;
 
         SCALEX = transform.localScale.x;
@@ -104,7 +104,7 @@ public class EmbrySukugaCut : MonoBehaviour
     public void AnimShake(float sha)
     {
         CameraSukugaCuts CSC = FindAnyObjectByType<CameraSukugaCuts>();
-        CSC.CameraShake(gameObject.GetComponent<CinemachineImpulseSource>(), sha);
+        CSC.CameraShake(gameObject.GetComponent<Unity.Cinemachine.CinemachineImpulseSource>(), sha);
     }
     // Update is called once per frame
     void Update()
@@ -243,7 +243,7 @@ public class EmbrySukugaCut : MonoBehaviour
         OnceSM = true;
 
         StickManager.StickAnim.enabled = false;
-        StickManager.rb.velocity = Vector3.zero;
+        StickManager.rb.linearVelocity = Vector3.zero;
         SpriteRenderer StickR = StickManager.gameObject.GetComponentInChildren<SpriteRenderer>();
         StickR.sortingOrder = gameObject.GetComponentInChildren<SpriteRenderer>().sortingOrder + 10;
         StickManager.enabled = false;
@@ -275,7 +275,7 @@ public class EmbrySukugaCut : MonoBehaviour
 
 
         CameraSukugaCuts CSC = FindAnyObjectByType<CameraSukugaCuts>();
-        CSC.CameraShake(gameObject.GetComponent<CinemachineImpulseSource>(), CamShake * 2);
+        CSC.CameraShake(gameObject.GetComponent<Unity.Cinemachine.CinemachineImpulseSource>(), CamShake * 2);
 
         GameObject FX = Instantiate(ImpactFX_OBJ.gameObject, transform.position, Quaternion.identity);
         StartCoroutine(SlowlySlide());
@@ -299,7 +299,7 @@ public class EmbrySukugaCut : MonoBehaviour
         // stop embry
         StopCoroutine(SlowlySlide());
         rb.bodyType = RigidbodyType2D.Kinematic;
-        rb.velocity = Vector3.zero;
+        rb.linearVelocity = Vector3.zero;
         StickManager.StickAnim.enabled = true;
         // go player goo
         float dis = Vector2.Distance(StickManager.gameObject.transform.position, transform.position);
@@ -343,7 +343,7 @@ public class EmbrySukugaCut : MonoBehaviour
                     PunchAudioP.PlayOneShot(BludImpact);
                     EnemyAnim.CrossFade("EmbryFAR_STAG_HURT", 0.1f, 0);
                     CameraSukugaCuts CSC = FindAnyObjectByType<CameraSukugaCuts>();
-                    CSC.CameraShake(gameObject.GetComponent<CinemachineImpulseSource>(), 5);
+                    CSC.CameraShake(gameObject.GetComponent<Unity.Cinemachine.CinemachineImpulseSource>(), 5);
 
                     GameObject FX = Instantiate(FX_STAGG_BLUD.gameObject, transform.position, Quaternion.identity);
                     times += 1;
@@ -368,7 +368,7 @@ public class EmbrySukugaCut : MonoBehaviour
         float horizontalMomentum = 0.5f;
     
         rb.bodyType = RigidbodyType2D.Dynamic;
-        rb.velocity = new Vector2(transform.localScale.x * ((horizontalMomentum)), 0);
+        rb.linearVelocity = new Vector2(transform.localScale.x * ((horizontalMomentum)), 0);
 
         BoxCollider2D my = gameObject.GetComponent<BoxCollider2D>();
         BoxCollider2D Stick = StickManager.gameObject.GetComponent<BoxCollider2D>();
@@ -408,7 +408,7 @@ public class EmbrySukugaCut : MonoBehaviour
         float MinusThing = 67;
 
 
-        CinemachineVirtualCamera CVM = FindAnyObjectByType<CinemachineVirtualCamera>();
+        Unity.Cinemachine.CinemachineVirtualCamera CVM = FindAnyObjectByType<Unity.Cinemachine.CinemachineVirtualCamera>();
 
         while (CVM.m_Lens.FieldOfView > Max)
         {
@@ -429,7 +429,7 @@ public class EmbrySukugaCut : MonoBehaviour
         float MinusThing = 67;
 
 
-        CinemachineVirtualCamera CVM = FindAnyObjectByType<CinemachineVirtualCamera>();
+        Unity.Cinemachine.CinemachineVirtualCamera CVM = FindAnyObjectByType<Unity.Cinemachine.CinemachineVirtualCamera>();
 
         while (CVM.m_Lens.FieldOfView > Max)
         {
@@ -791,9 +791,9 @@ public class EmbrySukugaCut : MonoBehaviour
 
     public void ShakeCam()
     {
-        CinemachineImpulseManager.Instance.IgnoreTimeScale = true;
+        Unity.Cinemachine.CinemachineImpulseManager.Instance.IgnoreTimeScale = true;
 
         CameraSukugaCuts CSC = FindAnyObjectByType<CameraSukugaCuts>();
-        CSC.CameraShake(gameObject.GetComponent<CinemachineImpulseSource>(), CamShake);
+        CSC.CameraShake(gameObject.GetComponent<Unity.Cinemachine.CinemachineImpulseSource>(), CamShake);
     }
 }

@@ -38,13 +38,13 @@ public class Roaming : MonoBehaviour
         {
             transform.localScale = new Vector3(-1, 1, 1);
 
-            rb.velocity = new Vector2(speed, 0);
+            rb.linearVelocity = new Vector2(speed, 0);
         }
         if (collision.gameObject.CompareTag("LeftBorder"))
         {
             transform.localScale = new Vector3(1, 1, 1);
 
-            rb.velocity = new Vector2(-speed, 0);
+            rb.linearVelocity = new Vector2(-speed, 0);
         }
     }
 

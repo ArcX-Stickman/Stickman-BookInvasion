@@ -11,12 +11,12 @@ public class Flip : MonoBehaviour
         if (rb != null)
         {
             // Flip the sprite based on the direction of movement
-            if (rb.velocity.x > 0.01f)
+            if (rb.linearVelocity.x > 0.01f)
             {
                 // Facing right
                 transform.localScale = new Vector3(1, 1, 1);
             }
-            else if (rb.velocity.x < -0.01f)
+            else if (rb.linearVelocity.x < -0.01f)
             {
                 // Facing left
                 transform.localScale = new Vector3(-1, 1, 1);

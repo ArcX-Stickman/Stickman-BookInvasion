@@ -1,25 +1,25 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Cinemachine;
+
 public class CameraShakeBasics : MonoBehaviour
 {
     public CameraSukugaCuts Cam;
-    public CinemachineImpulseSource Jump;
-    public CinemachineImpulseSource Land;
-    public CinemachineImpulseSource Rumble;
-    private CinemachineBasicMultiChannelPerlin perlinNoise;
+    public Unity.Cinemachine.CinemachineImpulseSource Jump;
+    public Unity.Cinemachine.CinemachineImpulseSource Land;
+    public Unity.Cinemachine.CinemachineImpulseSource Rumble;
+    private Unity.Cinemachine.CinemachineBasicMultiChannelPerlin perlinNoise;
 
     void Start()
     {
-        perlinNoise = Cam.virtualCamera.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
+        perlinNoise = Cam.virtualCamera.GetCinemachineComponent<Unity.Cinemachine.CinemachineBasicMultiChannelPerlin>();
     }
 
     bool IsCameraShaking()
     {
         if (perlinNoise == null) return false;
 
-        return perlinNoise.m_AmplitudeGain > 0f || perlinNoise.m_FrequencyGain > 0f;
+        return perlinNoise.AmplitudeGain > 0f || perlinNoise.FrequencyGain > 0f;
     }
 
     public void JumpShake(float sha)

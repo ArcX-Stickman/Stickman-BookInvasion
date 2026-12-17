@@ -19,7 +19,7 @@ public class ExamFlee : MonoBehaviour
         {
             Stick.HeCanMove = false;
             Stick.Speed = 0;
-            Stick.rb.velocity = Vector2.zero;
+            Stick.rb.linearVelocity = Vector2.zero;
             Time.timeScale = 1;
             Stick.gameObject.isStatic = true;
         }

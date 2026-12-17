@@ -11,7 +11,7 @@ public class EnableIfPlayerAFK : MonoBehaviour
   
     void Update()
     {
-        if(Player.velocity == Vector2.zero)
+        if(Player.linearVelocity == Vector2.zero)
         {
             Timer += Time.deltaTime;
         }

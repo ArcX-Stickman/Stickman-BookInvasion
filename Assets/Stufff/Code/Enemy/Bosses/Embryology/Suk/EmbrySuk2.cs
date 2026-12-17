@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using System.Collections;
 using System.Collections.Generic;
 using System.Net;
@@ -70,7 +70,7 @@ public class EmbrySuk2 : MonoBehaviour
     public GameObject CutFin;
     public Transform MidPoint;
     public GameObject Game;
-    public CinemachineVirtualCamera VirtualCamera;
+    public Unity.Cinemachine.CinemachineVirtualCamera VirtualCamera;
     // Start is called before the first frame update
     void Start()
     {
@@ -352,10 +352,10 @@ public class EmbrySuk2 : MonoBehaviour
     public void AnimShake(float sha)
     {
         CameraSukugaCuts CSC = FindAnyObjectByType<CameraSukugaCuts>();
-        CSC.CameraShake(gameObject.GetComponent<CinemachineImpulseSource>(), sha);
+        CSC.CameraShake(gameObject.GetComponent<Unity.Cinemachine.CinemachineImpulseSource>(), sha);
     }
 
-    public CinemachineVirtualCamera VC;
+    public Unity.Cinemachine.CinemachineVirtualCamera VC;
     public void VunerableManager()
     {
         if ((!Vunerable && VC.m_Lens.OrthographicSize != 47.76f)) 

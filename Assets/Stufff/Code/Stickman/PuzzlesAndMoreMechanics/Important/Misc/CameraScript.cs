@@ -1,11 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Cinemachine;
+
 
 public class CameraScript : MonoBehaviour
 {
-    public CinemachineVirtualCamera StickCam;
+    public Unity.Cinemachine.CinemachineVirtualCamera StickCam;
     public float CamSize;
     public float shakeTime;
     private float IntensityStart;
@@ -13,7 +13,7 @@ public class CameraScript : MonoBehaviour
     private float tempCamSize;
     private bool inShake;
     public Movement StickManager;
-    public CinemachineFramingTransposer transposer;
+    public Unity.Cinemachine.CinemachineFramingTransposer transposer;
     private float AdditivePerspec = 90.6f;
     public float SizeForDeath;
     public float PlatformingBeforeceEcologySize; //102.2
@@ -33,15 +33,15 @@ public class CameraScript : MonoBehaviour
     // Glass QTE Casm size: 35.3
     void Start()
     {
-        CinemachineBrain brain = Camera.main.GetComponent<CinemachineBrain>();
-        brain.m_DefaultBlend.m_Time = 0f;
-        StickCam = GetComponent<CinemachineVirtualCamera>();
+        Unity.Cinemachine.CinemachineBrain brain = Camera.main.GetComponent<Unity.Cinemachine.CinemachineBrain>();
+        brain.DefaultBlend.Time = 0f;
+        StickCam = GetComponent<Unity.Cinemachine.CinemachineVirtualCamera>();
         if (OG_CAM_SIZE == 0)
         {
             OG_CAM_SIZE = CamSize;
 
         }
-        transposer = StickCam.GetCinemachineComponent<CinemachineFramingTransposer>();
+        transposer = StickCam.GetCinemachineComponent<Unity.Cinemachine.CinemachineFramingTransposer>();
     }
 
     private float elapsedTime;
@@ -308,20 +308,20 @@ public class CameraScript : MonoBehaviour
     {
         if (inShake) yield break;
         inShake = true;
-        CinemachineBasicMultiChannelPerlin perlin =
-            StickCam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
+        Unity.Cinemachine.CinemachineBasicMultiChannelPerlin perlin =
+            StickCam.GetCinemachineComponent<Unity.Cinemachine.CinemachineBasicMultiChannelPerlin>();
 
         float elapsed = 0f;
-        perlin.m_AmplitudeGain = intensity;
-        perlin.m_FrequencyGain = 2f;
+        perlin.AmplitudeGain = intensity;
+        perlin.FrequencyGain = 2f;
         while (elapsed < time)
         {
             elapsed += Time.unscaledDeltaTime;
-            perlin.m_AmplitudeGain = Mathf.Lerp(intensity, 0f, elapsed / time);
+            perlin.AmplitudeGain = Mathf.Lerp(intensity, 0f, elapsed / time);
             yield return null;
         }
-        perlin.m_AmplitudeGain = 0f;
-        perlin.m_FrequencyGain = 0f;
+        perlin.AmplitudeGain = 0f;
+        perlin.FrequencyGain = 0f;
 
         inShake = false;
     }
@@ -332,7 +332,7 @@ public class CameraScript : MonoBehaviour
         SpeicalShake = true;
 
         var vcam = StickCam;
-        var transposer = vcam.GetCinemachineComponent<CinemachineFramingTransposer>();
+        var transposer = vcam.GetCinemachineComponent<Unity.Cinemachine.CinemachineFramingTransposer>();
 
         Vector3 originalOffset = transposer.m_TrackedObjectOffset;
 
@@ -422,7 +422,7 @@ public class CameraScript : MonoBehaviour
         SpeicalShake = true;
 
         var vcam = StickCam;
-        var transposer = vcam.GetCinemachineComponent<CinemachineFramingTransposer>();
+        var transposer = vcam.GetCinemachineComponent<Unity.Cinemachine.CinemachineFramingTransposer>();
 
         Vector3 originalOffset = transposer.m_TrackedObjectOffset;
 

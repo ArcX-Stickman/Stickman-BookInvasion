@@ -27,7 +27,7 @@ public class PassablePlatforms : MonoBehaviour
 
     void Update()
     {
-        if(StickManager.rb.velocity.y > 0)
+        if(StickManager.rb.linearVelocity.y > 0)
         {
             StartCoroutine(PreventStickVisualGlitch_StickJump2(false)); 
         }

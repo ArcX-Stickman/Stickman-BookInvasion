@@ -8,7 +8,7 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using Unity.Netcode;
-using Cinemachine;
+
 using TMPro;
 
 public class StickOnlineManager : NetworkBehaviour
@@ -263,7 +263,7 @@ public class StickOnlineManager : NetworkBehaviour
 
 
 
-    [SerializeField] private CinemachineVirtualCamera cam;
+    [SerializeField] private Unity.Cinemachine.CinemachineVirtualCamera cam;
     [SerializeField] private AudioListener Listen;
 
 
@@ -364,7 +364,7 @@ public class StickOnlineManager : NetworkBehaviour
                 _combinedForce += new Vector2(inputDirection * inputForce, 0f);
             }
 
-            rb.velocity = _combinedForce;
+            rb.linearVelocity = _combinedForce;
 
             yield return new WaitForFixedUpdate();
         }
@@ -956,13 +956,13 @@ public class StickOnlineManager : NetworkBehaviour
             Vector2 direction = (Helicopter.position - CounterAimPoint.position).normalized;
             GameObject projectile = Instantiate(ExamBullet, CounterAimPoint.position, Quaternion.identity);
             Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
-            float enemySpeed = rb.velocity.x;
+            float enemySpeed = rb.linearVelocity.x;
             float distance = Vector2.Distance(CounterAimPoint.position, Helicopter.position);
             float baseThrowSpeed = 100;
             float velocityX = direction.x * baseThrowSpeed + enemySpeed;
             float arcHeight = 0.5f;
             float velocityY = Mathf.Atan(2 * arcHeight * Mathf.Abs(Physics2D.gravity.y));
-            rb.velocity = new Vector2(velocityX, velocityY);
+            rb.linearVelocity = new Vector2(velocityX, velocityY);
 
         }
 
@@ -984,13 +984,13 @@ public class StickOnlineManager : NetworkBehaviour
             Vector2 direction = (EmbryPOS.position - CounterAimPoint.position).normalized;
             GameObject projectile = Instantiate(EmbryProjectile, CounterAimPoint.position, Quaternion.identity);
             Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
-            float enemySpeed = rb.velocity.x;
+            float enemySpeed = rb.linearVelocity.x;
             float distance = Vector2.Distance(CounterAimPoint.position, EmbryPOS.position);
             float baseThrowSpeed = 100;
             float velocityX = direction.x * baseThrowSpeed + enemySpeed;
             float arcHeight = 0.5f;
             float velocityY = Mathf.Sqrt(2 * arcHeight * Mathf.Abs(Physics2D.gravity.y));
-            rb.velocity = new Vector2(velocityX, velocityY);
+            rb.linearVelocity = new Vector2(velocityX, velocityY);
             rb.AddTorque(570f);
         }
 
@@ -1060,8 +1060,8 @@ public class StickOnlineManager : NetworkBehaviour
                 StickAnim.SetBool("Jump", true);
 
 
-                float horizontalMomentum = rb.velocity.x;
-                rb.velocity = new Vector2(horizontalMomentum, JumpForce);
+                float horizontalMomentum = rb.linearVelocity.x;
+                rb.linearVelocity = new Vector2(horizontalMomentum, JumpForce);
 
                 Grounded = false;
             }
@@ -1173,11 +1173,11 @@ public class StickOnlineManager : NetworkBehaviour
 
             //BuildUp = true;
             float horizontalInput = Input.GetAxis("Horizontal");
-            rb.velocity = new Vector2(horizontalInput * Speed, rb.velocity.y);
+            rb.linearVelocity = new Vector2(horizontalInput * Speed, rb.linearVelocity.y);
 
             float targetspeed = horizontalInput * Speed;
 
-            float speeddif = targetspeed - rb.velocity.x;
+            float speeddif = targetspeed - rb.linearVelocity.x;
 
             float accelrate = (Mathf.Abs(targetspeed) > 0.01) ? Acceleration : Deacceleration;
 
@@ -1530,7 +1530,7 @@ public class StickOnlineManager : NetworkBehaviour
         float horizontalMomentum = 90;
 
 
-        rb.velocity = new Vector2(transform.localScale.x * (-1 * (horizontalMomentum)), 0);
+        rb.linearVelocity = new Vector2(transform.localScale.x * (-1 * (horizontalMomentum)), 0);
 
         rb.rotation = 0;
     }
@@ -1792,7 +1792,7 @@ public class StickOnlineManager : NetworkBehaviour
 
                 float originalGravity = rb.gravityScale;
                 rb.gravityScale = 0f;
-                rb.velocity = new Vector2(transform.localScale.x * dashPower, 3.5f);
+                rb.linearVelocity = new Vector2(transform.localScale.x * dashPower, 3.5f);
                 yield return new WaitForSeconds(dashTime);
                 rb.gravityScale = originalGravity;
                 isDashing = false;
@@ -1811,7 +1811,7 @@ public class StickOnlineManager : NetworkBehaviour
                 isDashing = true;
                 float originalGravity = rb.gravityScale;
                 rb.gravityScale = 0f;
-                rb.velocity = new Vector2(transform.localScale.x * dashPower, 0f);
+                rb.linearVelocity = new Vector2(transform.localScale.x * dashPower, 0f);
                 yield return new WaitForSeconds(dashTime);
                 rb.gravityScale = originalGravity;
                 isDashing = false;
@@ -1970,7 +1970,7 @@ public class StickOnlineManager : NetworkBehaviour
 
 
 
-        rb.velocity = new Vector2(transform.localScale.x * (-1 * (horizontalMomentum)), BackFlipForce/6);
+        rb.linearVelocity = new Vector2(transform.localScale.x * (-1 * (horizontalMomentum)), BackFlipForce/6);
 
 
         float flipTime = 0.5f;
@@ -1987,11 +1987,11 @@ public class StickOnlineManager : NetworkBehaviour
 
 
 
-                rb.velocity = new Vector2(-Mathf.Abs(-horizontalMomentum), 20);
+                rb.linearVelocity = new Vector2(-Mathf.Abs(-horizontalMomentum), 20);
             }
             else
             {
-                rb.velocity = new Vector2(Mathf.Abs(horizontalMomentum), 20);
+                rb.linearVelocity = new Vector2(Mathf.Abs(horizontalMomentum), 20);
             }
 
 
@@ -2150,7 +2150,7 @@ public class StickOnlineManager : NetworkBehaviour
             float originalGravity = rb.gravityScale;
             rb.gravityScale = SlideGravity;
 
-            rb.velocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.velocity.y);
+            rb.linearVelocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.linearVelocity.y);
 
             while (isSliding)
             {
@@ -2162,7 +2162,7 @@ public class StickOnlineManager : NetworkBehaviour
 
 
                     slideMomentum -= SlideCancelSpeed * (MaxSpeed / SlideCancelSpeed) * Time.deltaTime;
-                    rb.velocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.velocity.y);
+                    rb.linearVelocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.linearVelocity.y);
 
                     if (Input.GetKeyDown(KeyCode.Space) && AbleToJump)
                     {
@@ -2174,7 +2174,7 @@ public class StickOnlineManager : NetworkBehaviour
                             rb.gravityScale = slideMomentum >= MaxSlideSpeed ? 4 : 10;
 
                             float jumpVelocityX = slideMomentum * Mathf.Sign(transform.localScale.x);
-                            rb.velocity = new Vector2(jumpVelocityX, JumpForce);
+                            rb.linearVelocity = new Vector2(jumpVelocityX, JumpForce);
 
                             isSliding = false;
                             SlideJump = true;
@@ -2195,7 +2195,7 @@ public class StickOnlineManager : NetworkBehaviour
 
 
                     slideMomentum += SlideCancelSpeed * Time.deltaTime;
-                    rb.velocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.velocity.y);
+                    rb.linearVelocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.linearVelocity.y);
                     slideMomentum = Mathf.Min(slideMomentum, MaxSlideMomentum);
 
                     if (Input.GetKeyDown(KeyCode.Space) && AbleToJump)
@@ -2209,14 +2209,14 @@ public class StickOnlineManager : NetworkBehaviour
                             }
                             float targetspeed = slideMomentum * Speed;
 
-                            float speeddif = targetspeed - rb.velocity.x;
+                            float speeddif = targetspeed - rb.linearVelocity.x;
 
                             //float accelrate = (Mathf.Abs(targetspeed) > 0.01) ? Acceleration : Deacceleration;
 
-                            float slideVelocityX = rb.velocity.x;
+                            float slideVelocityX = rb.linearVelocity.x;
 
 
-                            rb.velocity = new Vector2(slideVelocityX, JumpForce);
+                            rb.linearVelocity = new Vector2(slideVelocityX, JumpForce);
 
                             StickAnim.SetBool("Jump", true);
 
@@ -2243,7 +2243,7 @@ public class StickOnlineManager : NetworkBehaviour
                 if (!SlideVolume)
                 {
                     slideMomentum = Mathf.Max(0, slideMomentum - SlideCancelSpeed * Time.deltaTime);
-                    rb.velocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.velocity.y);
+                    rb.linearVelocity = new Vector2(slideMomentum * Mathf.Sign(transform.localScale.x), rb.linearVelocity.y);
                 }
 
                 yield return null;

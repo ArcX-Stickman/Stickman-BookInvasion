@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -444,7 +444,7 @@ public class Embry_Attach : MonoBehaviour
         SetScriptedPhysicsLock(false);
         SetEnemyAIEnabled(true);
         IgnoreStickMelee(false);
-        rb.velocity = Vector3.zero;
+        rb.linearVelocity = Vector3.zero;
         isDodging = false;
     }
 
@@ -561,7 +561,7 @@ public class Embry_Attach : MonoBehaviour
 
         if (locked)
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             rb.angularVelocity = 0f;
             rb.isKinematic = true;
             rb.simulated = true;
@@ -569,7 +569,7 @@ public class Embry_Attach : MonoBehaviour
         else
         {
             rb.isKinematic = false;
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             rb.angularVelocity = 0f;
         }
     }
@@ -1063,8 +1063,8 @@ public class Embry_Attach : MonoBehaviour
     public void SwitchCam_1()
     {
         CineCam1.gameObject.SetActive(true);
-        CinemachineBrain brain = Camera.main.GetComponent<CinemachineBrain>();
-        brain.m_DefaultBlend.m_Time = 0f;
+        Unity.Cinemachine.CinemachineBrain brain = Camera.main.GetComponent<Unity.Cinemachine.CinemachineBrain>();
+        brain.DefaultBlend.Time = 0f;
         TimeManager tm = FindAnyObjectByType<TimeManager>();
         tm.enabled = false;
         Time.timeScale = 0;

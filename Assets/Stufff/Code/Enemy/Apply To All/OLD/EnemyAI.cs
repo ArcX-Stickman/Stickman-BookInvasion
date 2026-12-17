@@ -851,13 +851,13 @@ public class EnemyAI : MonoBehaviour
             Vector2 direction = (StickmanPOS.position - AimPoint.position).normalized;
             GameObject projectile = Instantiate(Fossil, AimPoint.position, Quaternion.identity);
             Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
-            float enemySpeed = rb.velocity.x;
+            float enemySpeed = rb.linearVelocity.x;
             float distance = Vector2.Distance(AimPoint.position, StickmanPOS.position);
             float baseThrowSpeed = FossilSpeed;
             float velocityX = direction.x * baseThrowSpeed + enemySpeed;
             float arcHeight = 0.01f;
             float velocityY = Mathf.Sqrt(2 * arcHeight * Mathf.Abs(Physics2D.gravity.y));
-            rb.velocity = new Vector2(velocityX, velocityY);
+            rb.linearVelocity = new Vector2(velocityX, velocityY);
             rb.AddTorque(570f);
         }
 
@@ -1079,13 +1079,13 @@ public class EnemyAI : MonoBehaviour
             Script.PerfectDodge = false;    
             Vector2 direction = (StickmanPOS.position - AimPoint.position).normalized;
             Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
-            float enemySpeed = rb.velocity.x;
+            float enemySpeed = rb.linearVelocity.x;
             float distance = Vector2.Distance(AimPoint.position, StickmanPOS.position);
             float baseThrowSpeed = FossilSpeed;
             float velocityX = direction.x * baseThrowSpeed + enemySpeed;
             float arcHeight = UnityEngine.Random.Range(0.4f, 0.9f);
             float velocityY = Mathf.Atan(2 * arcHeight * Mathf.Abs(Physics2D.gravity.y));
-            rb.velocity = new Vector2(velocityX, velocityY);
+            rb.linearVelocity = new Vector2(velocityX, velocityY);
             rb.AddTorque(570f);
 
         }
@@ -1136,13 +1136,13 @@ public class EnemyAI : MonoBehaviour
             Script.PerfectDodge = false;
             Vector2 direction = (StickmanPOS.position - AimPoint.position).normalized;
             Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
-            float enemySpeed = rb.velocity.x;
+            float enemySpeed = rb.linearVelocity.x;
             float distance = Vector2.Distance(AimPoint.position, StickmanPOS.position);
             float baseThrowSpeed = FossilSpeed;
             float velocityX = direction.x * baseThrowSpeed + enemySpeed;
             float arcHeight = UnityEngine.Random.Range(0.4f, 0.9f);
             float velocityY = Mathf.Atan(2 * arcHeight * Mathf.Abs(Physics2D.gravity.y));
-            rb.velocity = new Vector2(velocityX, velocityY);
+            rb.linearVelocity = new Vector2(velocityX, velocityY);
             rb.AddTorque(570f);
 
         }
@@ -2344,12 +2344,12 @@ public class EnemyAI : MonoBehaviour
 
                     rb.rotation += 1;
 
-                    rb.velocity = new Vector2(-Mathf.Abs(-horizontalMomentum), rb.velocity.y);
+                    rb.linearVelocity = new Vector2(-Mathf.Abs(-horizontalMomentum), rb.linearVelocity.y);
                 }
                 else
                 {
                     rb.rotation -= 1;
-                    rb.velocity = new Vector2(Mathf.Abs(horizontalMomentum), rb.velocity.y);
+                    rb.linearVelocity = new Vector2(Mathf.Abs(horizontalMomentum), rb.linearVelocity.y);
                 }
 
 
@@ -2359,7 +2359,7 @@ public class EnemyAI : MonoBehaviour
                 yield return null;
 
             }
-            rb.velocity = new Vector2(transform.localScale.x * (-1 * (horizontalMomentum)), DodgeForce);
+            rb.linearVelocity = new Vector2(transform.localScale.x * (-1 * (horizontalMomentum)), DodgeForce);
 
             LastDodgeCDTime = Time.time;
             Debug.Log("Dodge");
@@ -2431,13 +2431,13 @@ public class EnemyAI : MonoBehaviour
             BeakerProjectile projectileScript = projectile.GetComponent<BeakerProjectile>();
             projectileScript.WantCollisionCD = true;
             Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
-            float enemySpeed = rb.velocity.x;
+            float enemySpeed = rb.linearVelocity.x;
             float distance = Vector2.Distance(AimPointCounter.position, StickmanPOS.position);
             float baseThrowSpeed = CounterBulletSpeed;
             float velocityX = direction.x * baseThrowSpeed + enemySpeed;
             float arcHeight = UnityEngine.Random.Range(0.4f, 0.9f);
             float velocityY = Mathf.Atan(2 * arcHeight * Mathf.Abs(Physics2D.gravity.y));
-            rb.velocity = new Vector2(velocityX, velocityY);
+            rb.linearVelocity = new Vector2(velocityX, velocityY);
             ///rb.AddTorque(570f);
         }
     }

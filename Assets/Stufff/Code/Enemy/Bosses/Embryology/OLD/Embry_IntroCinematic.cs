@@ -49,7 +49,7 @@ public class Embry_IntroCinematic : MonoBehaviour
         BG_Theme.enabled = false;   
         BG_ThemeLow.enabled = false;
         StickScirpt.ResetAllAnimationStates();
-        StickScirpt.rb.velocity = Vector3.zero;
+        StickScirpt.rb.linearVelocity = Vector3.zero;
         StickScirpt.enabled = false;
         StickScirpt.transform.localScale = new Vector3(1, 1, 1);
         EnemyAI.enabled = false;

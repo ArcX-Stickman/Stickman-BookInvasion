@@ -91,7 +91,7 @@ public class GeoNeuro_First_Tutorial : MonoBehaviour
         StickManager.FootP.enabled = false;
         while (!finished)
         {
-            StickManager.rb.velocity = Vector2.zero;
+            StickManager.rb.linearVelocity = Vector2.zero;
             StickManager.rb.simulated = false;
             StickManager.ResetAllAnimationStates();
             StickManager.enabled = false;

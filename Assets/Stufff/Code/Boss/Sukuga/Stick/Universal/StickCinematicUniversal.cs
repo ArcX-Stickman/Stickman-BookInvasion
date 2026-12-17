@@ -12,6 +12,7 @@ public class StickCinematicUniversal : MonoBehaviour
     
     public float Health;
     public float Speed;
+    public float MaxSpeed;
     public float Stamina;
 
     [Header("Movement Conditions")]
@@ -44,6 +45,10 @@ public class StickCinematicUniversal : MonoBehaviour
     [Header("References")]
 
     public storeValue storeValue;
+    public Rigidbody2D rb;
+
+    [Header("Transforms")]
+    public Transform Handpoint4FX;
 
     [Header("Audio Sources")]
 
@@ -71,14 +76,13 @@ public class StickCinematicUniversal : MonoBehaviour
 
     private void OnEnable()
     {
-       
         StickCollider = gameObject.GetComponent<Collider2D>();
         if (storeValue == null) return;
         Health = storeValue.StoreFloatList[0];
     }
     void Start()
     {
-       
+        MaxSpeed = Speed;
         StickCollider = gameObject.GetComponent<Collider2D>();
         if (storeValue == null) return;
         Health = storeValue.StoreFloatList[0];
@@ -93,6 +97,7 @@ public class StickCinematicUniversal : MonoBehaviour
     
     public void mainStuff()
     {
+        Movement();
         InputManager();
     }
 
@@ -140,6 +145,18 @@ public class StickCinematicUniversal : MonoBehaviour
 
     }
 
+    public void Movement()
+    {
+        
+        float horizontalInput = Input.GetAxis("Horizontal");
+        rb.linearVelocity = new Vector2(horizontalInput * Speed, rb.linearVelocity.y);
+        float targetspeed = horizontalInput * Speed;
+        if (Grounded)
+        {
+            StickAnim.SetBool("Move", horizontalInput != 0);
+        }
+
+    }
     public bool CanAttack()
     {
         if (Time.time >= LastMeleeCD + MeleeCD)

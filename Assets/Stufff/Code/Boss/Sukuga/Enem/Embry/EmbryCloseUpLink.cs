@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -352,7 +352,7 @@ public class EmbryCloseUpLink : MonoBehaviour
                     GameObject FX = Instantiate(EnemyDamageFX, EnemyDMG_FX_POS.position, Quaternion.identity);
 
 
-                    StartCoroutine(CameraSukugaCuts.Zoom(45, true, GapForCamZoom * 1.2f, GetComponent<CinemachineImpulseSource>(), CamShake));
+                    StartCoroutine(CameraSukugaCuts.Zoom(45, true, GapForCamZoom * 1.2f, GetComponent<Unity.Cinemachine.CinemachineImpulseSource>(), CamShake));
 
 
                     ShakeCam(CamShake);
@@ -496,7 +496,7 @@ public class EmbryCloseUpLink : MonoBehaviour
     public void ShakeCam()
     {
        // CinemachineImpulseManager.Instance.IgnoreTimeScale = true;
-        GetComponent<CinemachineImpulseSource>().GenerateImpulse(CamShake);
+        GetComponent<Unity.Cinemachine.CinemachineImpulseSource>().GenerateImpulse(CamShake);
         //CameraSukugaCuts CSC = FindAnyObjectByType<CameraSukugaCuts>();
        // CameraSukugaCuts.CameraShake(gameObject.GetComponent<CinemachineImpulseSource>(), CamShake);
     }
@@ -504,7 +504,7 @@ public class EmbryCloseUpLink : MonoBehaviour
     {
         // CinemachineImpulseManager.Instance.IgnoreTimeScale = true;
        
-        GetComponent<CinemachineImpulseSource>().GenerateImpulse(s);
+        GetComponent<Unity.Cinemachine.CinemachineImpulseSource>().GenerateImpulse(s);
     }
 
 
@@ -521,7 +521,7 @@ public class EmbryCloseUpLink : MonoBehaviour
             }
         }
 
-        GetComponent<CinemachineImpulseSource>().GenerateImpulse(s);
+        GetComponent<Unity.Cinemachine.CinemachineImpulseSource>().GenerateImpulse(s);
     }
 
 

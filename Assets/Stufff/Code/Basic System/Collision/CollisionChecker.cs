@@ -63,7 +63,7 @@ public class CollisionChecker : MonoBehaviour
     {
         Tag = Check;
         var hits = new List<Collider2D>();
-        GetComponent<Collider2D>().OverlapCollider(new ContactFilter2D().NoFilter(), hits);
+        GetComponent<Collider2D>().Overlap(new ContactFilter2D().NoFilter(), hits);
 
         foreach (var h in hits)
         {

@@ -41,7 +41,7 @@ public class Blackhole : MonoBehaviour
         CirCD.enabled = true;
         if(rb != null)
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             rb.angularVelocity = 0;
             rb.rotation = 0;
             rb.WakeUp();
@@ -88,7 +88,7 @@ public class Blackhole : MonoBehaviour
             if(rb != null)
             {
                 rb.WakeUp();
-                Velocity = rb.velocity.x;
+                Velocity = rb.linearVelocity.x;
                 rb.AddForce(AppleAcceleration * rb.mass);
             }
            

@@ -19,7 +19,7 @@ public class StickMath : MonoBehaviour
         Vector2 Targettt = target - p1;
         Vector2 direction = Targettt.normalized;
         
-        return rb.velocity = direction * speed;
+        return rb.linearVelocity = direction * speed;
        
     }
 }

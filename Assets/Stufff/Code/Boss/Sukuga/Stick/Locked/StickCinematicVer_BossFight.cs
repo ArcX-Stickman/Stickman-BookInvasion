@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using System.Collections;
 using System.Collections.Generic;
 using System.Data.SqlTypes;
@@ -80,7 +80,7 @@ public class StickCinematicVer_BossFight : MonoBehaviour
 
    public float OGSpeed;
 
-   [SerializeField] private CinemachineImpulseSource CinemachineImpulseSource;
+   [SerializeField] private Unity.Cinemachine.CinemachineImpulseSource CinemachineImpulseSource;
     [SerializeField] private ContinousShakeCam ShakeCamManager;
     public CameraShakeBasics Basics;
     public bool ShakeCamOnMove;
@@ -403,7 +403,7 @@ public class StickCinematicVer_BossFight : MonoBehaviour
         horizontalInput = Input.GetAxis("Horizontal");
         float horizontalInputT = Input.GetAxis("Horizontal");
         StickAnim.SetBool("Move", horizontalInput != 0);
-        if (rb.velocity != (Vector2.zero) && CheckIfGrounded() || rb.velocity != Vector2.zero && Grounded)
+        if (rb.linearVelocity != (Vector2.zero) && CheckIfGrounded() || rb.linearVelocity != Vector2.zero && Grounded)
         {
             if(Basics != null && ShakeCamOnMove)
             {
@@ -416,7 +416,7 @@ public class StickCinematicVer_BossFight : MonoBehaviour
             Footsteps.enabled = false;
         }
 
-        rb.velocity = new Vector2(horizontalInput * Speed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(horizontalInput * Speed, rb.linearVelocity.y);
 
         if (horizontalInputT > 0.01)
         {
@@ -453,7 +453,7 @@ public class StickCinematicVer_BossFight : MonoBehaviour
     public float accelGain;
     public IEnumerator Acceleration()
     {
-        if(rb.velocity == Vector2.zero)
+        if(rb.linearVelocity == Vector2.zero)
         {
             yield return null;  
         }
@@ -461,12 +461,12 @@ public class StickCinematicVer_BossFight : MonoBehaviour
 
         while (Speed < OGSpeed)
         {
-            if (rb.velocity == Vector2.zero)
+            if (rb.linearVelocity == Vector2.zero)
             {
                 yield return null;
             }
 
-            if(rb.velocity != Vector2.zero)
+            if(rb.linearVelocity != Vector2.zero)
             {
                 Speed = Mathf.MoveTowards(Speed, OGSpeed, accelGain * Time.deltaTime);
             }
@@ -499,8 +499,8 @@ public class StickCinematicVer_BossFight : MonoBehaviour
         PunchAudioP.pitch = Random.Range(0.7f, 1.5f);
         Stamina -= 3;
         PunchAudioP.PlayOneShot(JumpSfx);
-        float horizontalMomentum = rb.velocity.x;
-        rb.velocity = new Vector2(horizontalMomentum, JumpForce);
+        float horizontalMomentum = rb.linearVelocity.x;
+        rb.linearVelocity = new Vector2(horizontalMomentum, JumpForce);
 
 
     }
@@ -701,7 +701,7 @@ public class StickCinematicVer_BossFight : MonoBehaviour
         {
             horizontalMomentum = horizontalMomentum * -1;
         }
-        rb.velocity = new Vector2(transform.localScale.x * ((horizontalMomentum)), BackFlipForce);
+        rb.linearVelocity = new Vector2(transform.localScale.x * ((horizontalMomentum)), BackFlipForce);
         float flipTime = 0.5f;
         float elapsedTime = 0f;
         while (flipTime > elapsedTime)
@@ -709,11 +709,11 @@ public class StickCinematicVer_BossFight : MonoBehaviour
 
             if (transform.localScale.x > 0)
             {
-                rb.velocity = new Vector2(-Mathf.Abs(-horizontalMomentum), rb.velocity.y);
+                rb.linearVelocity = new Vector2(-Mathf.Abs(-horizontalMomentum), rb.linearVelocity.y);
             }
             else
             {
-                rb.velocity = new Vector2(Mathf.Abs(horizontalMomentum), rb.velocity.y);
+                rb.linearVelocity = new Vector2(Mathf.Abs(horizontalMomentum), rb.linearVelocity.y);
             }
             elapsedTime += Time.deltaTime;
             yield return null;
@@ -752,7 +752,7 @@ public class StickCinematicVer_BossFight : MonoBehaviour
         {
             horizontalMomentum = horizontalMomentum * -1;
         }
-        rb.velocity = new Vector2(transform.localScale.x * ((horizontalMomentum)), y);
+        rb.linearVelocity = new Vector2(transform.localScale.x * ((horizontalMomentum)), y);
         float flipTime = 0.5f;
         float elapsedTime = 0f;
         while (flipTime > elapsedTime)
@@ -760,11 +760,11 @@ public class StickCinematicVer_BossFight : MonoBehaviour
 
             if (transform.localScale.x > 0)
             {
-                rb.velocity = new Vector2(-Mathf.Abs(-horizontalMomentum), rb.velocity.y);
+                rb.linearVelocity = new Vector2(-Mathf.Abs(-horizontalMomentum), rb.linearVelocity.y);
             }
             else
             {
-                rb.velocity = new Vector2(Mathf.Abs(horizontalMomentum), rb.velocity.y);
+                rb.linearVelocity = new Vector2(Mathf.Abs(horizontalMomentum), rb.linearVelocity.y);
             }
             elapsedTime += Time.deltaTime;
             yield return null;

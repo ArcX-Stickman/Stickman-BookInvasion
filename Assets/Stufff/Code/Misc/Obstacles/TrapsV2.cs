@@ -63,7 +63,7 @@ public class TrapsV2 : MonoBehaviour
         if (PlayerManager.SafePosition != Vector3.zero)
         {
 
-            PlayerManager.rb.velocity = Vector2.zero;
+            PlayerManager.rb.linearVelocity = Vector2.zero;
 
             PlayerManager.StopAllCoroutines();
 

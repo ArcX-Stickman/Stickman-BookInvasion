@@ -201,7 +201,7 @@ public class Meteorology : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
         }
         if (collision.CompareTag("StickMelee"))
         {
