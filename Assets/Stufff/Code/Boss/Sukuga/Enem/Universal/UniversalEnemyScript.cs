@@ -73,6 +73,8 @@ public class UniversalEnemyScript : MonoBehaviour
     public StickMath Math;
     public bool RbVelocityMinusFix;
     public bool GuardBased;
+    public float HitStop;
+    public TimeScale_MOD TimeMod;
 
     [Header("Audiuo")]
     public AudioSource AudioP_Alt;
@@ -162,17 +164,37 @@ public class UniversalEnemyScript : MonoBehaviour
     public void DamagePlayer(float DMG)
     {
         if(HoldAnim) return;
+
         if (PlayerDetector.CollisionCheck("Player") && !Stick.inBackflip && Stick.Grounded && !Parried)
         {
+            
             Stick.Health -= DMG;
             AnimationClip anim = Stick.HurtAnims[UnityEngine.Random.Range(0, Stick.HurtAnims.Length)];
             Stick.StickAnim.CrossFade(anim.name, 0, 0);
+
+            if (PushBack)
+            {
+                PushBackPlayer();
+            }
+            if (TimeMod == null) return;
+            StartCoroutine(CallHitStop());
             return;
         }
         if(FlinchDisPlayer >= Distance)
         {
             Stick.StickAnim.SetTrigger("Flinch");
         }
+    }
+
+    public IEnumerator CallHitStop()
+    {
+        float decide = 0;
+        if (PushBack)
+        {
+            decide = 0.25f;
+        }
+        yield return new WaitForSecondsRealtime(decide);
+        TimeMod.Stop(HitStop);
     }
 
     public void AnimationManager()
@@ -402,9 +424,10 @@ public class UniversalEnemyScript : MonoBehaviour
 
     public void Movement()
     {
+
         Grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, GroundWhat) && !inDodge;
 
-        if (inDodge || inAttack || !Grounded) return;
+        if (inDodge || inAttack || !Grounded || TimeSinceLastPunch() > Time.time + RecoveryTime) return;
         Distance = (Math.DistanceCalc(transform.position, PlayerPos.position));
         anim.SetBool("Move", (Distance > MinDis) && !inDodge && !inAttack);
         if (Distance > MinDis)
@@ -416,7 +439,28 @@ public class UniversalEnemyScript : MonoBehaviour
             // grrrrrr
         }
     }
+    public float RecoveryTime;
+    private float TimeSinceLastPunch()
+    {
+        return Time.time - LastMelee;
+    }
 
+
+    public float PushBackForce;
+    public bool PushBack;
+    public void PushBackPlayer()
+    {
+        float scaleBoi = Mathf.Sign(Stick.transform.localScale.x);
+        Stick.rb.linearVelocity = Vector2.zero;
+        Stick.rb.AddForce(Vector2.right * -scaleBoi * PushBackForce, ForceMode2D.Impulse);       
+    }
+
+    public void PushBackPlayer(float Force)
+    {
+        float scaleBoi = Mathf.Sign(Stick.transform.localScale.x);
+        Stick.rb.linearVelocity = Vector2.zero;
+        Stick.rb.AddForce(Vector2.right * -scaleBoi * Force, ForceMode2D.Impulse);
+    }
 
     public bool RNG_Generator()
     {

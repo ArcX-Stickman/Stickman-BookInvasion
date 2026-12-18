@@ -1991,7 +1991,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 880a464812c355b459bc1e0c006a7e1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Health: 1
+  Health: 3
   Speed: 224.1
   MaxSpeed: 0
   OG_SPEED: 0
@@ -2035,6 +2035,8 @@ MonoBehaviour:
   Math: {fileID: 888957316}
   RbVelocityMinusFix: 1
   GuardBased: 1
+  HitStop: 0.06
+  TimeMod: {fileID: 888957318}
   AudioP_Alt: {fileID: 452101257}
   AudioP: {fileID: 883149209}
   PunchWhoosh_Miss:
@@ -2061,6 +2063,9 @@ MonoBehaviour:
   GuardModeMaxParry: 3
   ParryFX: {fileID: 1053269605}
   ParryTimeFreeze: 1.12
+  RecoveryTime: 0
+  PushBackForce: 3000
+  PushBack: 1
   CheckAfterTimes_GuardAI: 3
   PlayerPunchTimesList: []
   Opening: 0
@@ -2195,6 +2200,7 @@ GameObject:
   - component: {fileID: 888957315}
   - component: {fileID: 888957316}
   - component: {fileID: 888957317}
+  - component: {fileID: 888957318}
   m_Layer: 0
   m_Name: Misc.
   m_TagString: Untagged
@@ -2245,6 +2251,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fps: 35
   pauseManager: {fileID: 0}
+--- !u!114 &888957318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 888957314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a188fc5e4004e6418e10ec36447163f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimeScale_MOD
 --- !u!1 &957104984
 GameObject:
   m_ObjectHideFlags: 0

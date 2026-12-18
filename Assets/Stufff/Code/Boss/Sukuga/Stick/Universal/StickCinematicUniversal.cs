@@ -147,16 +147,23 @@ public class StickCinematicUniversal : MonoBehaviour
 
     public void Movement()
     {
-        
         float horizontalInput = Input.GetAxis("Horizontal");
-        rb.linearVelocity = new Vector2(horizontalInput * Speed, rb.linearVelocity.y);
-        float targetspeed = horizontalInput * Speed;
+
         if (Grounded)
         {
             StickAnim.SetBool("Move", horizontalInput != 0);
         }
+        if (horizontalInput == 0) return;
+        rb.linearVelocity = new Vector2(horizontalInput * Speed, rb.linearVelocity.y);
+        float targetspeed = horizontalInput * Speed;
+        
 
     }
+
+
+
+
+
     public bool CanAttack()
     {
         if (Time.time >= LastMeleeCD + MeleeCD)
