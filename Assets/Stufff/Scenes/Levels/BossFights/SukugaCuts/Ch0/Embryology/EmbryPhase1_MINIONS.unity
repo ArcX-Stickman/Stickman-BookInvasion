@@ -442,7 +442,7 @@ Transform:
   m_GameObject: {fileID: 277812494}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -13.533269, y: 117.7, z: -23.8}
+  m_LocalPosition: {x: -13.533269, y: 117.7, z: -385.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -997,7 +997,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9cd10118fe17e9640875fa1429823e9a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2018,7 +2018,7 @@ MonoBehaviour:
   ParryTime: 0.29
   inDodge: 0
   JumpType: 0
-  JumpHeight: 108.5
+  JumpHeight: 76.8
   JumpSpeed: 133.8
   GroundWhat:
     serializedVersion: 2
@@ -2037,6 +2037,7 @@ MonoBehaviour:
   GuardBased: 1
   HitStop: 0.06
   TimeMod: {fileID: 888957318}
+  NeedKnockBackInParry: 0
   AudioP_Alt: {fileID: 452101257}
   AudioP: {fileID: 883149209}
   PunchWhoosh_Miss:
@@ -2054,6 +2055,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 73b1f0f957cb335408412068926eae89, type: 3}
   - {fileID: 8300000, guid: 68d34097528b82d47a4f6c8dc36f965b, type: 3}
   - {fileID: 8300000, guid: 45b68a2bffc93214694dac89c175367f, type: 3}
+  Punch_Hit:
+  - {fileID: 8300000, guid: 739e8e54a1846a3429e5c22123556704, type: 3}
+  - {fileID: 8300000, guid: e09e99d3176c38645bb8e06680a2a34a, type: 3}
+  - {fileID: 8300000, guid: a3f547026943a7c4ba507d3673b351c0, type: 3}
+  - {fileID: 8300000, guid: 9397a7b054e6dc0499d7d9041bbaacfa, type: 3}
+  - {fileID: 8300000, guid: 963169e60d31f70488e99767450ef84e, type: 3}
+  - {fileID: 8300000, guid: 7d69314e43b9e54448bc53a2f773382a, type: 3}
+  LandSFX: {fileID: 0}
   AudioMixer: {fileID: 436594973}
   ParrySFX: {fileID: 8300000, guid: b08c7503e1cfd2348860447d5073e8cc, type: 3}
   HoldAnim: 0
@@ -2189,6 +2198,32 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7411044380637886965, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
   m_PrefabInstance: {fileID: 3268892091235822325}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &883149212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883149203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4c20867e89d7924e8021ed97114ebd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UniversalEnemyScriptAttach_Movesets
+  AttackName: FetusJump_Kanada_Combo
+  AnimName: FetusJump_Kanada_Combo
+  CD: 2
+  LastAttack: -2.42
+  MainScript: {fileID: 883149208}
+  DMG: 12.12
+  NeedGrounded: 0
+  Knockback: 9000
+  SpecificStickAnim: StickKanadaAnimHurt4
+  AnimBoolFromMainAnim: Jump
+  ViewCanAttack: 0
+  JumpAttack: 1
+  AirTime: 7.35
+  gravMod: 20
 --- !u!1 &888957314
 GameObject:
   m_ObjectHideFlags: 0
@@ -2641,7 +2676,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 21fb87e531c614e558ed39b5936c4c16, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3057,7 +3092,13 @@ MonoBehaviour:
   - {fileID: 8300000, guid: ab5a267e3147c1a48ae59c1aa1d56d0f, type: 3}
   - {fileID: 8300000, guid: 2810b110f77f76344a5efbaa58bb7b21, type: 3}
   - {fileID: 8300000, guid: 612ce9d6838ba8a4f81d273f8cb3c595, type: 3}
-  PunchHit: []
+  PunchHit:
+  - {fileID: 8300000, guid: e09e99d3176c38645bb8e06680a2a34a, type: 3}
+  - {fileID: 8300000, guid: a3f547026943a7c4ba507d3673b351c0, type: 3}
+  - {fileID: 8300000, guid: 9397a7b054e6dc0499d7d9041bbaacfa, type: 3}
+  - {fileID: 8300000, guid: 963169e60d31f70488e99767450ef84e, type: 3}
+  - {fileID: 8300000, guid: 7d69314e43b9e54448bc53a2f773382a, type: 3}
+  - {fileID: 8300000, guid: 739e8e54a1846a3429e5c22123556704, type: 3}
   Jump: {fileID: 0}
   Backflip: {fileID: 0}
   Hurt: []
@@ -3108,6 +3149,7 @@ GameObject:
   - component: {fileID: 1053269608}
   - component: {fileID: 1053269607}
   - component: {fileID: 1053269606}
+  - component: {fileID: 1053269610}
   m_Layer: 0
   m_Name: FX_CHOPPY
   m_TagString: Untagged
@@ -3220,12 +3262,84 @@ Transform:
   m_GameObject: {fileID: 1053269605}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 57.9, y: -9.4, z: -42.07}
+  m_LocalPosition: {x: 4674, y: -1995, z: -42.07}
   m_LocalScale: {x: 31.581284, y: 31.30241, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1053269610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1053269605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 4
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_Light2DProvider:
+    rid: -2
+  m_SelectionSources:
+    rid: 6318953108334706688
+  m_FalloffIntensity: 0.091
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Intensity: 3.62
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: d132ca20833ddb647f42a69411a8eb1733488c529df1a78b3b17efff0000000015a98714a14ef06e07c65813571b71c323f59f62a7d0f91abb238d17af92d4d693a06bfdi
+  m_LightCookieSprite: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 1
+  m_ShadowIntensity: 1
+  m_ShadowSoftness: 0.341
+  m_ShadowSoftnessFalloffIntensity: 0.539
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_ShadowMaterial: {fileID: 0}
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_LocalBounds:
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 6.98
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6318953108334706688
+      type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_SelectedHashCode: 3
+        m_SelectedSource:
+          rid: -2
 --- !u!1 &1057494024
 GameObject:
   m_ObjectHideFlags: 0
@@ -4037,7 +4151,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4129,7 +4243,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9cd10118fe17e9640875fa1429823e9a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4221,7 +4335,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5812,7 +5926,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7411044380637886965, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -38.968338
+      value: -38.48869
       objectReference: {fileID: 0}
     - target: {fileID: 7411044380637886965, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5876,6 +5990,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 647475818741801136, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
       insertIndex: -1
       addedObject: {fileID: 883149209}
+    - targetCorrespondingSourceObject: {fileID: 647475818741801136, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 883149212}
   m_SourcePrefab: {fileID: 100100000, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

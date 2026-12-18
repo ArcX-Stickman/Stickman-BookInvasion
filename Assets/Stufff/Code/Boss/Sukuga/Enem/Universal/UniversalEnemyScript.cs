@@ -75,12 +75,16 @@ public class UniversalEnemyScript : MonoBehaviour
     public bool GuardBased;
     public float HitStop;
     public TimeScale_MOD TimeMod;
+    public bool NeedKnockBackInParry;
 
-    [Header("Audiuo")]
+    [Header("Audio")]
     public AudioSource AudioP_Alt;
     public AudioSource AudioP;
     public AudioClip[] PunchWhoosh_Miss;
     public AudioClip[] PunchWhoosh_Hit;
+    public AudioClip[] Punch_Hit;
+    public AudioClip LandSFX;
+
     public AudioMixing AudioMixer;
     public AudioClip ParrySFX;
 
@@ -167,7 +171,9 @@ public class UniversalEnemyScript : MonoBehaviour
 
         if (PlayerDetector.CollisionCheck("Player") && !Stick.inBackflip && Stick.Grounded && !Parried)
         {
-            
+            float pitch = UnityEngine.Random.Range(0.9f, 1);
+
+            AudioMixer.PlayAudio(AudioP_Alt, Punch_Hit, pitch);
             Stick.Health -= DMG;
             AnimationClip anim = Stick.HurtAnims[UnityEngine.Random.Range(0, Stick.HurtAnims.Length)];
             Stick.StickAnim.CrossFade(anim.name, 0, 0);
@@ -279,6 +285,9 @@ public class UniversalEnemyScript : MonoBehaviour
                 }
                 else if (!inAttack && !Parried && CanBeHit() && Stick.StickAnim.speed < 0 && PlayerHitCorrectly(Time.time) && !GuardBased)
                 {
+                    float pitch = UnityEngine.Random.Range(0.9f, 1);
+
+                    AudioMixer.PlayAudio(AudioP_Alt, Punch_Hit, pitch);
                     LastIFrame = Time.time;
                     Health -= Stick.DMG;
                     Debug.Log("Damage here");
@@ -373,6 +382,9 @@ public class UniversalEnemyScript : MonoBehaviour
                 GameObject FX = Instantiate(ParryFX, Stick.Handpoint4FX.position, Quaternion.identity);
                 LastIFrame = Time.time;
                 Debug.Log("Parried");
+                float pitch = UnityEngine.Random.Range(0.9f, 1);
+
+                AudioMixer.PlayAudio(AudioP_Alt, Punch_Hit, pitch);
                 AudioMixer.PlayAudio(AudioP, ParrySFX);
                 // Stick.StickAnim.speed = 0;
                 StartCoroutine(ParryFunc());
@@ -382,6 +394,10 @@ public class UniversalEnemyScript : MonoBehaviour
                 TimesParried++;
                 Stick.Speed = 0;
                 FrozePlayerWho = this;
+                if (NeedKnockBackInParry)
+                {
+                    PushBackPlayer();
+                }
                 //LastJump = Time.time;
             }
         }
@@ -490,11 +506,17 @@ public class UniversalEnemyScript : MonoBehaviour
         if (!PlayerDetector.CollisionCheck("Player")) return;
         if(Stick.PunchNorHitBox.CollisionCheck("Book") && TimesParried >= GuardModeMaxParry && Stick.inAttack)
         {
+            float pitch = UnityEngine.Random.Range(0.9f, 1);
+
+            AudioMixer.PlayAudio(AudioP_Alt, Punch_Hit, pitch);
             Debug.Log("He cooked fr");
             Health = 0;
         }
         if (Stick.PunchNorHitBox.CollisionCheck("Book") && Opening && Stick.inAttack)
         {
+            float pitch = UnityEngine.Random.Range(0.9f, 1);
+
+            AudioMixer.PlayAudio(AudioP_Alt, Punch_Hit, pitch);
             Health = 0; // if and only if the enemy is vunerable he can be damage
         }
         //else
