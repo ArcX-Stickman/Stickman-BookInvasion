@@ -9,7 +9,6 @@ using UnityEngine.Rendering;
 public class UniversalEnemyScript : MonoBehaviour
 {
     [Header("Normal stuff ")]
-
     public float Health;
     public float Speed;
     public float MaxSpeed;
@@ -19,7 +18,6 @@ public class UniversalEnemyScript : MonoBehaviour
     public bool Grounded;
 
     [Header("Distance")]
-
     public float Distance;
     public float MinDis;
     public Transform PlayerPos;
@@ -31,23 +29,29 @@ public class UniversalEnemyScript : MonoBehaviour
     public string JumpDodge;
     public string[] PunchAnims;
 
-
     [Header("Melee  stuff ")]
     public float MeleeCD;
     public float LastMelee;
     public float DMG;
+    public float RecoveryTime;
+    public bool inAttack;
     [SerializeField] private int AttackCount;
+    private int MeleeIndex;
 
     [Header("Parry stuff")]
-
     public bool ParryType;
     public float ParryWindow;
     public float ParryDecay;
+    public bool Parried;
+    public int TimesParried;
+    public int GuardModeMaxParry;
+    public GameObject ParryFX;
     [SerializeField] private float ParryTime;
+    [SerializeField] private float ParryTimeFreeze;
+    private float LastParryWindow;
+    private UniversalEnemyScript FrozePlayerWho;
 
     [Header("Dodge stuff")]
-    private int groundContacts;
-    private float lastJumpTime;
     public bool inDodge;
     public bool JumpType;
     public float JumpHeight;
@@ -55,6 +59,11 @@ public class UniversalEnemyScript : MonoBehaviour
     public LayerMask GroundWhat;
     public Transform groundCheck;
     public float groundCheckRadius;
+    [SerializeField] private float LastJump;
+    [SerializeField] private float JumpCD;
+    private int groundContacts;
+    private float lastJumpTime;
+
     [Header("HitBox")]
     public CollisionChecker PlayerDetector;
 
@@ -65,17 +74,27 @@ public class UniversalEnemyScript : MonoBehaviour
     private float IFram = 0.67f;
     private float LastIFrame;
 
-    [SerializeField] private float LastJump;
-    [SerializeField] private float JumpCD;
+    [Header("Push Back")]
+    public bool PushBack;
+    public float PushBackForce;
+
+    [Header("Guard AI")]
+    public bool GuardBased;
+    public bool HoldAnim;
+    public bool Opening;
+    public int CheckAfterTimes_GuardAI;
+    [SerializeField] private List<float> PlayerPunchTimesList;
+    private float Tick = 0.5f;
+    private float LastBuffer;
 
     [Header("Settings")]
     public int RNG_Decrease;
     public StickMath Math;
     public bool RbVelocityMinusFix;
-    public bool GuardBased;
     public float HitStop;
     public TimeScale_MOD TimeMod;
     public bool NeedKnockBackInParry;
+    public bool NeedExactFollow;
 
     [Header("Audio")]
     public AudioSource AudioP_Alt;
@@ -84,7 +103,6 @@ public class UniversalEnemyScript : MonoBehaviour
     public AudioClip[] PunchWhoosh_Hit;
     public AudioClip[] Punch_Hit;
     public AudioClip LandSFX;
-
     public AudioMixing AudioMixer;
     public AudioClip ParrySFX;
 
@@ -123,7 +141,6 @@ public class UniversalEnemyScript : MonoBehaviour
             Opening = false;
         }
     }
-    public bool HoldAnim;
 
     public void AttackManager()
     {
@@ -134,8 +151,6 @@ public class UniversalEnemyScript : MonoBehaviour
             MeleeAttack();
         }
     }
-    private int MeleeIndex;
-    public bool inAttack;
     public void MeleeAttack()
     {
         if (Grounded && !inAttack)
@@ -160,14 +175,14 @@ public class UniversalEnemyScript : MonoBehaviour
 
     public void NoAttack()
     {
-        
+
 
         inAttack = false;
     }
 
     public void DamagePlayer(float DMG)
     {
-        if(HoldAnim) return;
+        if (HoldAnim) return;
 
         if (PlayerDetector.CollisionCheck("Player") && !Stick.inBackflip && Stick.Grounded && !Parried)
         {
@@ -186,7 +201,7 @@ public class UniversalEnemyScript : MonoBehaviour
             StartCoroutine(CallHitStop());
             return;
         }
-        if(FlinchDisPlayer >= Distance)
+        if (FlinchDisPlayer >= Distance)
         {
             Stick.StickAnim.SetTrigger("Flinch");
         }
@@ -254,7 +269,7 @@ public class UniversalEnemyScript : MonoBehaviour
             }
 
         }
-        if (Stick.inAttack && Stick.PunchNorHitBox.CollisionCheck("Book"))
+        if (Stick.inAttack && Stick.PunchNorHitBox.CollisionCheck("Book", gameObject))
         {
             if (Time.time >= LastJump + JumpCD && RNG_Generator() && !Parried && !inAttack && ParryWindow <= 0.001 && Stick.StickAnim.speed > 0)
             {
@@ -327,8 +342,7 @@ public class UniversalEnemyScript : MonoBehaviour
         LastParryWindow = Time.time;
         ParryWindow = ParryTime;
     }
-    public bool Parried;
-    private float LastParryWindow;
+
 
     public bool CanBeHit()
     {
@@ -341,7 +355,7 @@ public class UniversalEnemyScript : MonoBehaviour
 
     public void UnFreezePlayer()
     {
-        if(FrozePlayerWho == this)
+        if (FrozePlayerWho == this)
         {
             FrozePlayerWho = null; // this just prevents any other enemy from unfreezing
         }
@@ -353,12 +367,10 @@ public class UniversalEnemyScript : MonoBehaviour
 
     }
 
-    public int TimesParried;
-    public int GuardModeMaxParry;
-    public GameObject ParryFX;
+
     public void ParryManager()
     {
-        if(Stick.PunchNorHitBox.CollisionCheck("Book") && TimesParried >= GuardModeMaxParry && Stick.PressedPunch > Time.time - 0.2f && Stick.Grounded && GuardBased && Stick.DisableKick) // why the actual hell is this so damn long
+        if (Stick.PunchNorHitBox.CollisionCheck("Book", gameObject) && TimesParried >= GuardModeMaxParry && Stick.PressedPunch > Time.time - 0.2f && Stick.Grounded && GuardBased && Stick.DisableKick) // why the actual hell is this so damn long
         {
             Stick.PunchIndex = 3;
             //Stick.DisableKick = false;
@@ -366,7 +378,7 @@ public class UniversalEnemyScript : MonoBehaviour
 
             return; // nah nah nah we cant be doin all this
         }
-        if(Stick.StickAnim.speed <= 0)
+        if (Stick.StickAnim.speed <= 0)
         {
             LastIFrame = Time.time; // prevents a spam boolean
         }
@@ -375,7 +387,7 @@ public class UniversalEnemyScript : MonoBehaviour
             ParryWindow -= Time.deltaTime;
             if (Stick.inAttack && Stick.PunchNorHitBox.CollisionCheck(Stick.PunchNorHitBox.Tag) && Time.time >= LastIFrame + IFram && !Parried)
             {
-                if(GuardBased && TimesParried >= GuardModeMaxParry)
+                if (GuardBased && TimesParried >= GuardModeMaxParry)
                 {
                     return;
                 }
@@ -409,8 +421,7 @@ public class UniversalEnemyScript : MonoBehaviour
 
         }
     }
-    [SerializeField]private float ParryTimeFreeze;
-    private UniversalEnemyScript FrozePlayerWho;
+
     public IEnumerator ParryFunc()
     {
         Stick.StickAnim.SetBool("Hold", true);
@@ -446,29 +457,49 @@ public class UniversalEnemyScript : MonoBehaviour
         if (inDodge || inAttack || !Grounded || TimeSinceLastPunch() > Time.time + RecoveryTime) return;
         Distance = (Math.DistanceCalc(transform.position, PlayerPos.position));
         anim.SetBool("Move", (Distance > MinDis) && !inDodge && !inAttack);
-        if (Distance > MinDis)
+        if (Distance > MinDis && !OneTimeFollow)
         {
-            Vector3 Playertemp = new Vector3(PlayerPos.position.x, transform.position.y, transform.position.z);
+            Vector3 Playertemp = Vector3.zero;
+
+            if (NeedExactFollow)
+            {
+                Playertemp = PlayerPos.position;
+            }
+            else
+            {
+                Playertemp = new Vector3(PlayerPos.position.x, transform.position.y, transform.position.z);
+
+            }
             Vector3 temp = Math.MovePositionToTarget(transform.position, Playertemp, Speed, rb);
             Vector2 finalV = new Vector2(temp.x, rb.linearVelocity.y);
             rb.linearVelocity = finalV;
+
             // grrrrrr
         }
+        else
+        {
+            if (OnceOnceFollow)
+            {
+                OneTimeFollow = true;
+            }
+        }
     }
-    public float RecoveryTime;
+
+    public bool OneTimeFollow;
+    public bool OnceOnceFollow;
+
     private float TimeSinceLastPunch()
     {
         return Time.time - LastMelee;
     }
 
 
-    public float PushBackForce;
-    public bool PushBack;
+
     public void PushBackPlayer()
     {
         float scaleBoi = Mathf.Sign(Stick.transform.localScale.x);
         Stick.rb.linearVelocity = Vector2.zero;
-        Stick.rb.AddForce(Vector2.right * -scaleBoi * PushBackForce, ForceMode2D.Impulse);       
+        Stick.rb.AddForce(Vector2.right * -scaleBoi * PushBackForce, ForceMode2D.Impulse);
     }
 
     public void PushBackPlayer(float Force)
@@ -497,14 +528,11 @@ public class UniversalEnemyScript : MonoBehaviour
         Gizmos.color = Grounded ? Color.green : Color.red;
         Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
     }
-    public int CheckAfterTimes_GuardAI;
-    [SerializeField] private List<float> PlayerPunchTimesList;
-    private float Tick = 0.5f;
-    private float LastBuffer;
+
     public void GuardBasedAI()
     {
         if (!PlayerDetector.CollisionCheck("Player")) return;
-        if(Stick.PunchNorHitBox.CollisionCheck("Book") && TimesParried >= GuardModeMaxParry && Stick.inAttack)
+        if (Stick.PunchNorHitBox.CollisionCheck("Book", gameObject) && TimesParried >= GuardModeMaxParry && Stick.inAttack)
         {
             float pitch = UnityEngine.Random.Range(0.9f, 1);
 
@@ -512,7 +540,7 @@ public class UniversalEnemyScript : MonoBehaviour
             Debug.Log("He cooked fr");
             Health = 0;
         }
-        if (Stick.PunchNorHitBox.CollisionCheck("Book") && Opening && Stick.inAttack)
+        if (Stick.PunchNorHitBox.CollisionCheck("Book", gameObject) && Opening && Stick.inAttack)
         {
             float pitch = UnityEngine.Random.Range(0.9f, 1);
 
@@ -597,7 +625,7 @@ public class UniversalEnemyScript : MonoBehaviour
 
     }
 
-    public bool Opening;
+
     public void GuardOpen()
     {
         Opening = true;
@@ -608,4 +636,3 @@ public class UniversalEnemyScript : MonoBehaviour
         Opening = false;
     }
 }
-
