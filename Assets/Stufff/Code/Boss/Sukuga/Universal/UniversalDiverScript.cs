@@ -33,13 +33,13 @@ public class UniversalDiverScript : MonoBehaviour
 
     public void AnimationManager()
     {
-        if(PlayerDetec.CollisionCheck("Player"))
+        if (PlayerDetec.CollisionCheck("Player"))
         {
-          //  Debug.Log("Touch Player");
-            if(CloseAnim != null && !CloseAnimPlayed)
+            //  Debug.Log("Touch Player");
+            if (CloseAnim != null && !CloseAnimPlayed)
             {
                 CloseAnimPlayed = true;
-                anim.CrossFade(CloseAnim.name,0,0);
+                anim.CrossFade(CloseAnim.name, 0, 0);
             }
         }
     }
