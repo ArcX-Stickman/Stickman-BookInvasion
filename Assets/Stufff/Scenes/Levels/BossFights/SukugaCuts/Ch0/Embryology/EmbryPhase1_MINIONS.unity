@@ -2424,7 +2424,8 @@ MonoBehaviour:
   Buffer: 0.28
   RNG: 100
   PushBack: 1
-  PushBackForce: 3000
+  PushBackForce: 6000
+  PushBackForceEnem: 646.2
   GuardBased: 1
   HoldAnim: 0
   Opening: 0
@@ -2435,7 +2436,7 @@ MonoBehaviour:
   RbVelocityMinusFix: 1
   HitStop: 0.06
   TimeMod: {fileID: 888957318}
-  NeedKnockBackInParry: 0
+  NeedKnockBackInParry: 1
   NeedExactFollow: 0
   AudioP_Alt: {fileID: 452101257}
   AudioP: {fileID: 883149209}
@@ -2575,11 +2576,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 775aca0f57434084da865e4c00ec65b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AudioP: {fileID: 883149209}
+  AudioP: {fileID: 888957319}
   Sound: {fileID: 8300000, guid: 6e310db5445170f4a86113db3802e278, type: 3}
   SoundV2:
-  - {fileID: 8300000, guid: e123dc16844eb1b43a7bcf734b9fdedb, type: 3}
   - {fileID: 8300000, guid: 35e00dacbcdcc0248acf4c225d41494e, type: 3}
+  - {fileID: 8300000, guid: e123dc16844eb1b43a7bcf734b9fdedb, type: 3}
   WantDifferentPitches: 1
 --- !u!4 &883149211 stripped
 Transform:
@@ -4980,6 +4981,7 @@ MonoBehaviour:
   RNG: 100
   PushBack: 1
   PushBackForce: 3000
+  PushBackForceEnem: 0
   GuardBased: 1
   HoldAnim: 0
   Opening: 0
@@ -5374,7 +5376,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 647475818741801136, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1553877997119523729, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
       propertyPath: m_Size.y
@@ -5706,8 +5708,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UniversalDiverScript
   DiveSpeed: 136.03
   Damage: 3.98
-  Speed: 589
-  AudioP: {fileID: 452101257}
+  Speed: 837.8
+  AudioP: {fileID: 888957319}
   AudioClip: {fileID: 0}
   DeathClip: {fileID: 7400000, guid: 7a02ecc13e11e77458bcdf9abf2161d6, type: 2}
   anim: {fileID: 1397823038}

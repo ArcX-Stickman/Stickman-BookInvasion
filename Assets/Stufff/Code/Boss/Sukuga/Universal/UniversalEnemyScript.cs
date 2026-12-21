@@ -77,6 +77,7 @@ public class UniversalEnemyScript : MonoBehaviour
     [Header("Push Back")]
     public bool PushBack;
     public float PushBackForce;
+    public float PushBackForceEnem;
 
     [Header("Guard AI")]
     public bool GuardBased;
@@ -408,7 +409,7 @@ public class UniversalEnemyScript : MonoBehaviour
                 FrozePlayerWho = this;
                 if (NeedKnockBackInParry)
                 {
-                    PushBackPlayer();
+                    PushBackPlayer(true);
                 }
                 //LastJump = Time.time;
             }
@@ -500,6 +501,22 @@ public class UniversalEnemyScript : MonoBehaviour
         float scaleBoi = Mathf.Sign(Stick.transform.localScale.x);
         Stick.rb.linearVelocity = Vector2.zero;
         Stick.rb.AddForce(Vector2.right * -scaleBoi * PushBackForce, ForceMode2D.Impulse);
+    }
+
+
+    public void PushBackPlayer(bool WantEnemyAsWell)
+    {
+
+        float scaleBoi = Mathf.Sign(Stick.transform.localScale.x);
+        Stick.rb.linearVelocity = Vector2.zero;
+        Stick.rb.AddForce(Vector2.right * -scaleBoi * PushBackForce, ForceMode2D.Impulse);
+
+        if (WantEnemyAsWell)
+        {
+            float scaleBoi3 = Mathf.Sign(transform.localScale.x);
+            rb.linearVelocity = Vector2.zero;
+            rb.AddForce(Vector2.right * -scaleBoi * PushBackForceEnem, ForceMode2D.Impulse);
+        }
     }
 
     public void PushBackPlayer(float Force)
