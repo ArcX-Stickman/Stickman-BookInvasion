@@ -96,6 +96,7 @@ public class UniversalEnemyScript : MonoBehaviour
     public TimeScale_MOD TimeMod;
     public bool NeedKnockBackInParry;
     public bool NeedExactFollow;
+    [SerializeField] private bool WantFXFollowPos;
 
     [Header("Audio")]
     public AudioSource AudioP_Alt;
@@ -106,6 +107,7 @@ public class UniversalEnemyScript : MonoBehaviour
     public AudioClip LandSFX;
     public AudioMixing AudioMixer;
     public AudioClip ParrySFX;
+    public AudioSource Footsteps;
 
     // Start is called before the first frame update
     void Start()
@@ -392,7 +394,18 @@ public class UniversalEnemyScript : MonoBehaviour
                 {
                     return;
                 }
-                GameObject FX = Instantiate(ParryFX, Stick.Handpoint4FX.position, Quaternion.identity);
+                if (!WantFXFollowPos)
+                {
+                    GameObject FX = Instantiate(ParryFX, Stick.Handpoint4FX.position, Quaternion.identity);
+
+                }
+                else
+                {
+                    GameObject FX = Instantiate(ParryFX, Stick.Handpoint4FX.position, Quaternion.identity);
+                    StartCoroutine(FX_FollowFX_POS(FX));
+
+
+                }
                 LastIFrame = Time.time;
                 Debug.Log("Parried");
                 float pitch = UnityEngine.Random.Range(0.9f, 1);
@@ -423,6 +436,28 @@ public class UniversalEnemyScript : MonoBehaviour
         }
     }
 
+    public void LeapForwardWhenAttack(float leapStrength)
+    {
+        if(Distance >= MinDis - (0.10 * MinDis))
+        {
+            leapStrength *= 2;
+        }
+        float scaleBoi = Mathf.Sign(transform.localScale.x);
+        rb.linearVelocity = Vector2.zero;
+        rb.AddForce(Vector2.right * -scaleBoi * leapStrength, ForceMode2D.Impulse);
+    }
+
+
+    public IEnumerator FX_FollowFX_POS(GameObject FX)
+    {
+        while(FX != null)
+        {
+            FX.transform.position = Stick.Handpoint4FX.position;
+            yield return null;
+        }
+        FX = null; // make sure the john is null fr
+        yield break;
+    }
     public IEnumerator ParryFunc()
     {
         Stick.StickAnim.SetBool("Hold", true);
@@ -458,6 +493,7 @@ public class UniversalEnemyScript : MonoBehaviour
         if (inDodge || inAttack || !Grounded || TimeSinceLastPunch() > Time.time + RecoveryTime) return;
         Distance = (Math.DistanceCalc(transform.position, PlayerPos.position));
         anim.SetBool("Move", (Distance > MinDis) && !inDodge && !inAttack);
+        Footsteps.enabled = anim.GetBool("Move");
         if (Distance > MinDis && !OneTimeFollow)
         {
             Vector3 Playertemp = Vector3.zero;
