@@ -55,7 +55,7 @@ public class StickCinematicUniversal : MonoBehaviour
     public AudioSource AudioP;
     public AudioSource AudioP_pitch;
     public AudioSource AudioP_Alt;
-    public AudioSource GrassFootsteps;
+    public AudioSource Footsteps;
     public AudioMixing AudioMixer;
 
     [Header("SFX")]
@@ -152,11 +152,16 @@ public class StickCinematicUniversal : MonoBehaviour
         if (Grounded)
         {
             StickAnim.SetBool("Move", horizontalInput != 0);
+            
         }
+        //if (Footsteps == null) return;
+        Footsteps.enabled = StickAnim.GetBool("Move");
         if (horizontalInput == 0) return;
         rb.linearVelocity = new Vector2(horizontalInput * Speed, rb.linearVelocity.y);
         float targetspeed = horizontalInput * Speed;
+
         
+
 
     }
 

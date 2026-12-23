@@ -10,9 +10,7 @@ public class UniversalEnemyScript : MonoBehaviour
 {
     [Header("Normal stuff ")]
     public float Health;
-    public float Speed;
     public float MaxSpeed;
-    public float OG_SPEED;
     public StickCinematicUniversal Stick;
     public Rigidbody2D rb;
     public bool Grounded;
@@ -98,6 +96,13 @@ public class UniversalEnemyScript : MonoBehaviour
     public bool NeedExactFollow;
     [SerializeField] private bool WantFXFollowPos;
 
+    [Header("Movement Settings")]
+    public float Speed;
+    public float OG_SPEED;
+    public bool WantSupaFastAfterJumpKick;
+    private bool WantSupaFast;
+    public float SupaFastMultiplier;
+
     [Header("Audio")]
     public AudioSource AudioP_Alt;
     public AudioSource AudioP;
@@ -108,6 +113,7 @@ public class UniversalEnemyScript : MonoBehaviour
     public AudioMixing AudioMixer;
     public AudioClip ParrySFX;
     public AudioSource Footsteps;
+    public AudioSource FootStepsSupaFast;
 
     // Start is called before the first frame update
     void Start()
@@ -122,6 +128,8 @@ public class UniversalEnemyScript : MonoBehaviour
         HealthManager();
         if (Health <= 0) return;
         DodgeManager();
+        SupaFast();
+
         AnimationManager();
         AttackManager();
         Movement();
@@ -483,6 +491,11 @@ public class UniversalEnemyScript : MonoBehaviour
         anim.SetBool(JumpDodge, true);
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, JumpSpeed);
         rb.AddForce(Vector2.up * JumpHeight, ForceMode2D.Impulse);
+        if (WantSupaFastAfterJumpKick)
+        {
+            WantSupaFast = true;    
+        }
+
     }
 
     public void Movement()
@@ -493,9 +506,11 @@ public class UniversalEnemyScript : MonoBehaviour
         if (inDodge || inAttack || !Grounded || TimeSinceLastPunch() > Time.time + RecoveryTime) return;
         Distance = (Math.DistanceCalc(transform.position, PlayerPos.position));
         anim.SetBool("Move", (Distance > MinDis) && !inDodge && !inAttack);
-        Footsteps.enabled = anim.GetBool("Move");
+        Footsteps.enabled = anim.GetBool("Move") && !WantSupaFast;
+        FootStepsSupaFast.enabled = anim.GetBool("SupaFast");
         if (Distance > MinDis && !OneTimeFollow)
         {
+            
             Vector3 Playertemp = Vector3.zero;
 
             if (NeedExactFollow)
@@ -515,6 +530,7 @@ public class UniversalEnemyScript : MonoBehaviour
         }
         else
         {
+            WantSupaFast = false;
             if (OnceOnceFollow)
             {
                 OneTimeFollow = true;
@@ -531,7 +547,19 @@ public class UniversalEnemyScript : MonoBehaviour
     }
 
 
+    private void SupaFast()
+    {
+        anim.SetBool("SupaFast", WantSupaFast);
+        if (WantSupaFast)
+        {
+            Speed = OG_SPEED * SupaFastMultiplier;
 
+        }
+        else
+        {
+            Speed = OG_SPEED;
+        }
+    }
     public void PushBackPlayer()
     {
         float scaleBoi = Mathf.Sign(Stick.transform.localScale.x);
