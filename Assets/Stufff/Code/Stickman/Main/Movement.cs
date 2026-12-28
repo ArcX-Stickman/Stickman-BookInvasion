@@ -2181,7 +2181,7 @@ public class Movement : MonoBehaviour
             float horizontalInput = Input.GetAxis("Horizontal");
 
             bool hasInput = Mathf.Abs(horizontalInput) <= 0.01f;
-
+            Debug.Log("horizontal input: " + horizontalInput);
             if (hasInput && !wasMoving && isMoving)
             {
                 BackFlipAS.pitch = UnityEngine.Random.Range(0.8f, 1.7f);
@@ -2191,10 +2191,11 @@ public class Movement : MonoBehaviour
 
             // movement crap right heere
 
+            rb.linearVelocity = new Vector2(horizontalInput * Speed, rb.linearVelocity.y);
+            float targetspeed = horizontalInput * Speed;
 
-            
 
-            if(Grounded && FootP.gameObject.activeSelf && rb.linearVelocity.x > 0 && FootP.clip == GrassFootSFX||Grounded && FootP.gameObject.activeSelf && rb.linearVelocity.x < 0 && FootP.clip == GrassFootSFX )
+            if (Grounded && FootP.gameObject.activeSelf && rb.linearVelocity.x > 0 && FootP.clip == GrassFootSFX||Grounded && FootP.gameObject.activeSelf && rb.linearVelocity.x < 0 && FootP.clip == GrassFootSFX )
             {
                 GrassBlades.gameObject.SetActive(true);
                 GrassBlades.gameObject.transform.localScale = new Vector3 (GrassBlades.gameObject.transform.localScale.x * -transform.localScale.x,GrassBlades.transform.localScale.y,GrassBlades.transform.localScale.z);

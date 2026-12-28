@@ -147,6 +147,7 @@ public class StickCinematicUniversal : MonoBehaviour
 
     public void Movement()
     {
+        if (inPunchAnimation) return;
         float horizontalInput = Input.GetAxis("Horizontal");
 
         if (Grounded)
@@ -158,16 +159,24 @@ public class StickCinematicUniversal : MonoBehaviour
         Footsteps.enabled = StickAnim.GetBool("Move");
         if (horizontalInput == 0) return;
         rb.linearVelocity = new Vector2(horizontalInput * Speed, rb.linearVelocity.y);
-        float targetspeed = horizontalInput * Speed;
+      //  float targetspeed = horizontalInput * Speed;
 
         
 
 
     }
 
+    private bool inPunchAnimation;
 
+    public void PunchAnimationON()
+    {
+        inPunchAnimation = true;
+    }
 
-
+    public void PunchAnimationOFF()
+    {
+        inPunchAnimation = false;
+    }
 
     public bool CanAttack()
     {

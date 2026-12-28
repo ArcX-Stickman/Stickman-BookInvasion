@@ -94,6 +94,13 @@ AnimationClip:
     intParameter: 0
     messageOptions: 0
   - time: 0
+    functionName: StallInAir
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0
     functionName: InDodge
     data: 
     objectReferenceParameter: {fileID: 0}
@@ -116,6 +123,13 @@ AnimationClip:
     messageOptions: 0
   - time: 0
     functionName: UnFreezePlayer
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0.05
+    functionName: StallInAir
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

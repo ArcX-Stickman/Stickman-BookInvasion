@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Diagnostics.Contracts;
 using System.Threading;
+using Unity.GraphToolkit.Editor;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -23,6 +24,8 @@ public class UniversalEnemyScriptAttach_Movesets : MonoBehaviour
     public string AnimBoolFromMainAnim;
     public bool ViewCanAttack;
     public bool JumpAttack;
+    public bool NeedToBeClose;
+
     
     void Update()
     {
@@ -61,7 +64,15 @@ public class UniversalEnemyScriptAttach_Movesets : MonoBehaviour
 
     public bool CanAttack()
     {
-        if (MainScript.inAttack || Time.time < LastAttack + CD)
+        if(MainScript.Health <= 0)
+        {
+            return false;
+        }
+        if(NeedToBeClose && !MainScript.PlayerDetector.CollisionCheck("Player"))
+        {
+            return false;
+        }
+        if (MainScript.inAttack || Time.time < LastAttack + CD - 2)
         {
             return false;
         }
@@ -130,17 +141,31 @@ public class UniversalEnemyScriptAttach_Movesets : MonoBehaviour
         rb.gravityScale = gravMod;
         while(timer <= AirTime)
         {
+            if(MainScript.WantRealisticGravity && rb.linearVelocityY <= 0)
+            {
+                RunningStall = false;
+
+                yield break;
+            }
             timer += Time.deltaTime;
             rb.gravityScale = gravMod;
            
             yield return null;
         }
-       // rb.mass = mass;
+        // rb.mass = mass;
+        if (MainScript.WantRealisticGravity && rb.linearVelocityY <= 0)
+        {
+            RunningStall = false;
 
+            yield break;
+        }
         rb.gravityScale = og;
         RunningStall = false;   
         yield break;
 
     }
+
+
+   
 
 }

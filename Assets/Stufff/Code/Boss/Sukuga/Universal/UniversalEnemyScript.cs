@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
@@ -65,6 +66,12 @@ public class UniversalEnemyScript : MonoBehaviour
     [Header("HitBox")]
     public CollisionChecker PlayerDetector;
 
+    [Header("Gravity and idk")]
+
+    public float ogMass;
+    public float ogGravity;
+    
+
     [Header("Timings")]
     public float LastGrounded;
     public float Buffer;
@@ -118,6 +125,8 @@ public class UniversalEnemyScript : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        ogGravity= rb.gravityScale;
+        ogMass = rb.mass;
         OG_SPEED = Speed;
         AttackCount = PunchAnims.Length;
     }
@@ -385,6 +394,8 @@ public class UniversalEnemyScript : MonoBehaviour
         {
             Stick.PunchIndex = 3;
             //Stick.DisableKick = false;
+            MeleeCD = 9999999;
+            anim.CrossFade("PreDeath", 0, 0);
             Stick.StickAnim.CrossFade("Kick", 0, 0);
 
             return; // nah nah nah we cant be doin all this
@@ -426,7 +437,7 @@ public class UniversalEnemyScript : MonoBehaviour
                 Stick.inAttack = false;
                 Parried = true;
                 TimesParried++;
-                Stick.Speed = 0;
+                
                 FrozePlayerWho = this;
                 if (NeedKnockBackInParry)
                 {
@@ -485,22 +496,56 @@ public class UniversalEnemyScript : MonoBehaviour
     public void Jump()
     {
         if (!Grounded || inDodge || inAttack) return;
+        rb.mass = ogMass / 2;
         lastJumpTime = Time.time;
         inDodge = true;
         Grounded = false;
         anim.SetBool(JumpDodge, true);
-        rb.linearVelocity = new Vector2(rb.linearVelocity.x, JumpSpeed);
+        //rb.linearVelocity = new Vector2(rb.linearVelocityX, JumpSpeed);
         rb.AddForce(Vector2.up * JumpHeight, ForceMode2D.Impulse);
         if (WantSupaFastAfterJumpKick)
         {
             WantSupaFast = true;    
         }
-
+        if (WantRealisticGravity && !InFall_Real)
+        {
+            InFall_Real = true;
+            StartCoroutine(RealisticFall());
+        }
     }
+    private bool InFall_Real;
+    public bool WantRealisticGravity;
+    public float FallSpeedMultiply;
+    public IEnumerator RealisticFall()
+    {
+        while(rb.linearVelocityY > 0)
+        {
+            yield return null;
+        }
+        while (rb.linearVelocityY < 0 && !Grounded)
+        {
+            if(FallSpeedMultiply < 1)
+            {
+                Debug.LogError("Yo ArcX you bafoon if you multiply with a decimal gravity gonna get lower dumbahh");
+                FallSpeedMultiply += 1;
+                Debug.LogError("Gravity modified +1 :" + FallSpeedMultiply);
+            }
+            float timeBruhruhurhurhurhur = FallSpeedMultiply * Time.deltaTime; 
+            rb.gravityScale += rb.gravityScale * timeBruhruhurhurhurhur;
+            yield return null;
+        }
+        rb.gravityScale = ogGravity;
+        InFall_Real = false;
+        yield break;
+    }
+
 
     public void Movement()
     {
-
+        if (Grounded)
+        {
+            rb.mass = ogMass;
+        }
         Grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, GroundWhat) && !inDodge;
 
         if (inDodge || inAttack || !Grounded || TimeSinceLastPunch() > Time.time + RecoveryTime) return;
@@ -562,6 +607,10 @@ public class UniversalEnemyScript : MonoBehaviour
     }
     public void PushBackPlayer()
     {
+        if (Health - 1 <= 0 || GuardBased && TimesParried >= GuardModeMaxParry)
+        {
+            return;
+        }
         float scaleBoi = Mathf.Sign(Stick.transform.localScale.x);
         Stick.rb.linearVelocity = Vector2.zero;
         Stick.rb.AddForce(Vector2.right * -scaleBoi * PushBackForce, ForceMode2D.Impulse);
@@ -570,7 +619,10 @@ public class UniversalEnemyScript : MonoBehaviour
 
     public void PushBackPlayer(bool WantEnemyAsWell)
     {
-
+        if(Health - 1 <= 0 || GuardBased && TimesParried >= GuardModeMaxParry)
+        {
+            return;
+        }
         float scaleBoi = Mathf.Sign(Stick.transform.localScale.x);
         Stick.rb.linearVelocity = Vector2.zero;
         Stick.rb.AddForce(Vector2.right * -scaleBoi * PushBackForce, ForceMode2D.Impulse);

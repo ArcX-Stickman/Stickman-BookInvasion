@@ -583,6 +583,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &253393965
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 253393966}
+  m_Layer: 13
+  m_Name: HandPoint (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &253393966
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 253393965}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.81, y: -2.19, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 979434970}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &269721722
 GameObject:
   m_ObjectHideFlags: 0
@@ -2947,10 +2978,10 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 2.97
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 67
+  m_GravityScale: 68.5
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -3006,8 +3037,8 @@ MonoBehaviour:
   ParryTimeFreeze: 0.56
   inDodge: 0
   JumpType: 0
-  JumpHeight: 76.8
-  JumpSpeed: 133.8
+  JumpHeight: 339.2
+  JumpSpeed: 243.6
   GroundWhat:
     serializedVersion: 2
     m_Bits: 2048
@@ -3016,6 +3047,8 @@ MonoBehaviour:
   LastJump: -1.57
   JumpCD: 2.75
   PlayerDetector: {fileID: 1933534688}
+  ogMass: 0
+  ogGravity: 0
   LastGrounded: -3.04
   Buffer: 0.28
   RNG: 100
@@ -3068,6 +3101,8 @@ MonoBehaviour:
   ParrySFX: {fileID: 8300000, guid: b08c7503e1cfd2348860447d5073e8cc, type: 3}
   Footsteps: {fileID: 297679123}
   FootStepsSupaFast: {fileID: 875370677}
+  WantRealisticGravity: 1
+  FallSpeedMultiply: 9.6
   OneTimeFollow: 0
   OnceOnceFollow: 0
 --- !u!82 &883149209
@@ -3184,6 +3219,7 @@ MonoBehaviour:
   SoundV2:
   - {fileID: 8300000, guid: f27592d7562f60a45b1de55a1e136b5a, type: 3}
   - {fileID: 8300000, guid: e123dc16844eb1b43a7bcf734b9fdedb, type: 3}
+  - {fileID: 8300000, guid: c718a24b623dc954bb23b1b8e593ee28, type: 3}
   WantDifferentPitches: 1
 --- !u!4 &883149211 stripped
 Transform:
@@ -3214,7 +3250,8 @@ MonoBehaviour:
   AnimBoolFromMainAnim: Jump
   ViewCanAttack: 0
   JumpAttack: 1
-  AirTime: 7.35
+  NeedToBeClose: 1
+  AirTime: 1.74
   gravMod: 20
 --- !u!1 &888957314
 GameObject:
@@ -3277,7 +3314,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbc8b4aef05d1624190b44c1593a7209, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fps: 35
+  fps: 24
   pauseManager: {fileID: 0}
 --- !u!114 &888957318
 MonoBehaviour:
@@ -3643,6 +3680,7 @@ Transform:
   m_Children:
   - {fileID: 1811786213}
   - {fileID: 1998556178}
+  - {fileID: 253393966}
   - {fileID: 2065604999}
   - {fileID: 1567449307}
   - {fileID: 635101734}
@@ -4163,7 +4201,7 @@ MonoBehaviour:
   HitBoxSearchTag: Book
   storeValue: {fileID: 0}
   rb: {fileID: 1041517901}
-  Handpoint4FX: {fileID: 635101734}
+  Handpoint4FX: {fileID: 253393966}
   AudioP: {fileID: 0}
   AudioP_pitch: {fileID: 1041517899}
   AudioP_Alt: {fileID: 452101257}
@@ -5587,6 +5625,8 @@ MonoBehaviour:
   LastJump: -1.57
   JumpCD: 2.75
   PlayerDetector: {fileID: 651985683}
+  ogMass: 0
+  ogGravity: 0
   LastGrounded: -3.04
   Buffer: 0.28
   RNG: 100
@@ -5639,6 +5679,8 @@ MonoBehaviour:
   ParrySFX: {fileID: 8300000, guid: b08c7503e1cfd2348860447d5073e8cc, type: 3}
   Footsteps: {fileID: 0}
   FootStepsSupaFast: {fileID: 0}
+  WantRealisticGravity: 0
+  FallSpeedMultiply: 0
   OneTimeFollow: 0
   OnceOnceFollow: 0
 --- !u!1 &1216802483
@@ -5994,7 +6036,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 647475818741801136, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1553877997119523729, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
       propertyPath: m_Size.y
@@ -6042,11 +6084,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7411044380637886965, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2616
+      value: 1447
       objectReference: {fileID: 0}
     - target: {fileID: 7411044380637886965, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 464
+      value: 38
       objectReference: {fileID: 0}
     - target: {fileID: 7411044380637886965, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6255,7 +6297,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4289876607
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -8309,7 +8351,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 647475818741801136, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1553877997119523729, guid: 3e4994cf124f8124581d31d0d8805c73, type: 3}
       propertyPath: m_Size.y
